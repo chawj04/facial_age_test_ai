@@ -5,7 +5,7 @@ description: "Using an AI app to test my facial age."
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 flutter_app_name:
-  name: "몇 살처럼 보일까?"
+  name: "몇 살처럼 보일까??"
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
 # followed by an optional build number separated by a +.
