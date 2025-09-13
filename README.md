@@ -1,6 +1,6 @@
 # facial_age_test_ai
 
-A new Flutter project.
+Using an AI app to test my facial age..
 
 ## Getting Started
 
