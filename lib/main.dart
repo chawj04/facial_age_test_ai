@@ -24,10 +24,10 @@ class MyApp extends StatelessWidget {
       title: '몇 살처럼 보일까?',
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1565C0), // Deep Blue
-          brightness: Brightness.light,
-        ),
+        // colorScheme: ColorScheme.fromSeed(
+        //   seedColor: const Color(0xFF1565C0),
+        //   brightness: Brightness.light,
+        // ),
         fontFamily: 'NotoSansKR',
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
@@ -52,6 +52,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+// 메인 화면
 class IntroScreen extends StatelessWidget {
   const IntroScreen({super.key});
 
@@ -72,139 +73,131 @@ class IntroScreen extends StatelessWidget {
             ],
           ),
         ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // 아이콘 영역
-                // Container(
-                //   width: 120,
-                //   height: 120,
-                //   decoration: BoxDecoration(
-                //     color: theme.colorScheme.primary.withOpacity(0.1),
-                //     shape: BoxShape.circle,
-                //   ),
-                //   child: Icon(
-                //     Icons.face_retouching_natural,
-                //     size: 80,
-                //     color: theme.colorScheme.primary,
-                //   ),
-                // ),
-                Container(
-                  width: 180,
-                  height: 180,
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primary.withOpacity(0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: ClipOval(
-                    child: Image.asset(
-                      'assets/images/logo.png',
-                      fit: BoxFit.cover,
+        // Column을 SingleChildScrollView로 감싸서 내용이 넘칠 때 스크롤 가능
+        child: SingleChildScrollView(
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: Column(
+                // mainAxisAlignment를 제거하거나 start로 변경하여 스크롤 뷰의 시작 부분에 맞춰 정렬합니다.
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 40), // 상단 여백 추가
+                  Container(
+                    width: 180,
+                    height: 180,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primary.withOpacity(0.1),
+                      shape: BoxShape.circle,
                     ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-
-                // 제목
-                Text(
-                  '몇 살처럼 보일까?',
-                  style: theme.textTheme.headlineLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: theme.colorScheme.onSurface,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 24),
-
-                // 설명 카드
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(20.0),
-                    child: Column(
-                      children: [
-                        Icon(
-                          Icons.psychology,
-                          size: 32,
-                          color: const Color.fromARGB(255, 140, 91, 1),
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          'AI 기반 나이 추정 서비스',
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: theme.colorScheme.onSurface,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          '결과는 참고용이며 실제와 차이가 있을 수 있습니다.\n\n*의료 목적으로 사용 불가',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 40),
-
-                // 시작 버튼
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const FaceRecognitionApp(),
-                        ),
-                      );
-                    },
-                    icon: const Icon(Icons.camera_alt),
-                    label: const Text(
-                      '나의 외모 나이 알아보기',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: const Color.fromARGB(255, 81, 34, 13),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 18),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                    child: ClipOval(
+                      child: Image.asset(
+                        'assets/images/logo.png',
+                        fit: BoxFit.cover,
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 20),
+                  const SizedBox(height: 32),
 
-                // 보안 안내
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.security,
-                      size: 16,
-                      color: const Color.fromARGB(255, 140, 91, 1),
+                  // 제목
+                  Text(
+                    '몇 살처럼 보일까?',
+                    style: theme.textTheme.headlineLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: theme.colorScheme.onSurface,
                     ),
-                    const SizedBox(width: 8),
-                    Text(
-                      '사진은 기기에서만 처리되며 저장되지 않습니다',
-                      style: theme.textTheme.bodySmall?.copyWith(
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 24),
+
+                  // 설명 카드
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20.0),
+                      child: Column(
+                        children: [
+                          Icon(
+                            Icons.psychology,
+                            size: 32,
+                            color: const Color.fromARGB(255, 140, 91, 1),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            'AI 기반 나이 추정 서비스',
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: theme.colorScheme.onSurface,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            '결과는 참고용이며 실제와 차이가 있을 수 있습니다.\n\n*의료 목적으로 사용 불가',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 40),
+
+                  // 시작 버튼
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const FaceRecognitionApp(),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.camera_alt),
+                      label: const Text(
+                        '나의 외모 나이 알아보기',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color.fromARGB(255, 81, 34, 13),
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 18),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+
+                  // 보안 안내
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.security,
+                        size: 16,
                         color: const Color.fromARGB(255, 140, 91, 1),
-                        fontWeight: FontWeight.w500,
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                      const SizedBox(width: 8),
+                      Text(
+                        '사진은 기기에서만 처리되며 별도로 저장되지 않습니다',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: const Color.fromARGB(255, 140, 91, 1),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 40), // 하단 여백 추가
+                ],
+              ),
             ),
           ),
         ),
@@ -369,7 +362,7 @@ class _FaceRecognitionAppState extends State<FaceRecognitionApp> {
     }
   }
 
-  // async 키워드를 추가했습니다.
+  // _showAgeDialog 모달창
   Future<void> _showAgeDialog(BuildContext context) async {
     if (_agePopupText != null) {
       // 10개의 명언 리스트를 정의합니다.
@@ -410,6 +403,7 @@ class _FaceRecognitionAppState extends State<FaceRecognitionApp> {
       final random = Random();
       final randomQuote = ageQuotes[random.nextInt(ageQuotes.length)];
 
+      // showDialog - 모달창 내부 영역
       await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -430,52 +424,54 @@ class _FaceRecognitionAppState extends State<FaceRecognitionApp> {
                 ),
               ],
             ),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // 나이 표시 카드
-                Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: const Color.fromARGB(255, 81, 34, 13),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Text(
-                    _agePopupText!,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.displaySmall?.copyWith(
-                      color: const Color.fromARGB(255, 238, 238, 238),
-                      fontWeight: FontWeight.bold,
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // 나이 표시 카드
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: const Color.fromARGB(255, 81, 34, 13),
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 20),
-
-                // 명언 카드
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.secondaryContainer.withAlpha(50),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: theme.colorScheme.outline.withAlpha(100),
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 8),
-                      Text(
-                        randomQuote,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          fontStyle: FontStyle.italic,
-                          color: theme.colorScheme.onSecondaryContainer,
-                        ),
+                    child: Text(
+                      _agePopupText!,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.displaySmall?.copyWith(
+                        color: const Color.fromARGB(255, 238, 238, 238),
+                        fontWeight: FontWeight.bold,
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 20),
+
+                  // 명언 카드
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.secondaryContainer.withAlpha(50),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: theme.colorScheme.outline.withAlpha(100),
+                      ),
+                    ),
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 8),
+                        Text(
+                          randomQuote,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontStyle: FontStyle.italic,
+                            color: theme.colorScheme.onSecondaryContainer,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
             actions: [
               Row(
@@ -491,13 +487,8 @@ class _FaceRecognitionAppState extends State<FaceRecognitionApp> {
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
                     style: FilledButton.styleFrom(
-                      // ✅ 여기에서 배경색을 설정합니다.
                       backgroundColor: const Color.fromARGB(255, 255, 232, 24),
-
-                      // ✅ 아이콘과 텍스트의 색상을 통일성 있게 설정합니다.
                       foregroundColor: const Color.fromARGB(255, 81, 34, 13),
-
-                      // Padding, shape 등 다른 스타일도 여기서 설정할 수 있습니다.
                     ),
                   ),
                 ],
@@ -925,7 +916,7 @@ class _FaceRecognitionAppState extends State<FaceRecognitionApp> {
                 const SizedBox(height: 12), // 간격 줄임
                 // 하단 안내 문구
                 Text(
-                  "*최종 학습된 AI 모델을 사용하므로 사진은 저장되지 않습니다.",
+                  "*최종 학습된 AI 모델을 사용하므로 사진은 별도로 저장되지 않습니다.",
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: const Color.fromARGB(255, 81, 34, 13),
                     fontSize: 13, // 폰트 크기 줄임
