@@ -44,7 +44,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "別の写真を選んでください。",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
-      "別の写真を選んでください。 \n\n動物や背景は診断に含まれません。",
+      "別の写真を選んでください。 \n\n不適切なコンテンツは分析できません。",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage("代と診断されました。"),
     "savePic": MessageLookupByLibrary.simpleMessage("画像を保存"),
@@ -54,6 +54,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(タップして選択)"),
     "specificAgeButton": MessageLookupByLibrary.simpleMessage("詳細な年齢を見る"),
     "subTitle": MessageLookupByLibrary.simpleMessage("AI顔年齢診断サービス"),
+    "warning": MessageLookupByLibrary.simpleMessage(
+      "このアプリは、すべてのユーザーに安全な環境を提供するため、\n成人向け、暴力的な、または嫌悪的なコンテンツを分析しません。",
+    ),
     "wiseSayingButton": MessageLookupByLibrary.simpleMessage("時間に関する名言を見る"),
     "wiseSaying_1": MessageLookupByLibrary.simpleMessage(
       "人間は年をとるのではなく、良いワインのように熟成していくのだ。",

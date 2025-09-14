@@ -48,7 +48,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please select a different photo.",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
-      "Please select another photo. \n\nAnimals and backgrounds are not included in the estimation.",
+      "Please select another photo. \n\nWe cannot analyze inappropriate content.",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage(
       "s - Estimated Age",
@@ -71,6 +71,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "subTitle": MessageLookupByLibrary.simpleMessage(
       "AI-Based Age Estimation Service.",
+    ),
+    "warning": MessageLookupByLibrary.simpleMessage(
+      "To ensure a safe environment for all users, \nthis app does not analyze adult, violent, or hateful content.",
     ),
     "wiseSayingButton": MessageLookupByLibrary.simpleMessage(
       "View quotes about time.",

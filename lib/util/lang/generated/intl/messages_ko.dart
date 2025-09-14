@@ -32,7 +32,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("확인"),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
-      "결과는 참고용이며 실제와 차이가 있을 수 있습니다.\n\n*의료 목적으로 사용 불가",
+      "결과는 참고용이며 실제와 차이가 있을 수 있습니다.\n\n*의료 목적으로 사용 불가.",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("추정 나이"),
     "mainButton": MessageLookupByLibrary.simpleMessage("나의 외모 나이 알아보기"),
@@ -46,11 +46,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "사진을 다시 선택해주세요.",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
-      "사진을 다시 선택해주세요. \n\n동물 및 배경은 추정 범위에 포함되지 않습니다.",
+      "사진을 다시 선택해주세요. \n\n부적절한 이미지는 분석할 수 없습니다.",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage("대로 추정됩니다."),
     "savePic": MessageLookupByLibrary.simpleMessage("결과 이미지 저장"),
-    "savePicMsg": MessageLookupByLibrary.simpleMessage("갤러리에 저장되었습니다."),
+    "savePicMsg": MessageLookupByLibrary.simpleMessage("이미지가 갤러리에 저장되었습니다."),
     "selectAgainPic": MessageLookupByLibrary.simpleMessage("사진 다시 선택하기"),
     "selectPicture": MessageLookupByLibrary.simpleMessage("사진을 선택해주세요."),
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(터치하여 선택)"),
@@ -58,6 +58,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "정확한 나이를 알고 싶으신가요?",
     ),
     "subTitle": MessageLookupByLibrary.simpleMessage("AI 기반 나이 추정 서비스"),
+    "warning": MessageLookupByLibrary.simpleMessage(
+      "이 앱은 모든 사용자에게 안전한 환경을 제공하기 위해 \n성인, 폭력, 혐오성 콘텐츠는 분석하지 않습니다.",
+    ),
     "wiseSayingButton": MessageLookupByLibrary.simpleMessage("시간과 관련된 명언 보기"),
     "wiseSaying_1": MessageLookupByLibrary.simpleMessage(
       "사람은 나이를 먹는 것이 아니라, 좋은 포도주처럼 익어가는 것이다.",

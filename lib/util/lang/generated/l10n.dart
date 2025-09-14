@@ -209,10 +209,10 @@ class S {
     );
   }
 
-  /// `Please select another photo. \n\nAnimals and backgrounds are not included in the estimation.`
+  /// `Please select another photo. \n\nWe cannot analyze inappropriate content.`
   String get plsAnotherPicForNature {
     return Intl.message(
-      'Please select another photo. \n\nAnimals and backgrounds are not included in the estimation.',
+      'Please select another photo. \n\nWe cannot analyze inappropriate content.',
       name: 'plsAnotherPicForNature',
       desc: '',
       args: [],
@@ -242,6 +242,16 @@ class S {
   /// `Confirm`
   String get confirm {
     return Intl.message('Confirm', name: 'confirm', desc: '', args: []);
+  }
+
+  /// `To ensure a safe environment for all users, \nthis app does not analyze adult, violent, or hateful content.`
+  String get warning {
+    return Intl.message(
+      'To ensure a safe environment for all users, \nthis app does not analyze adult, violent, or hateful content.',
+      name: 'warning',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `We do not grow old. We grow riper.`

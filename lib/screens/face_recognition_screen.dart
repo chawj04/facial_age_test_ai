@@ -82,7 +82,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         if (maxIndex >= 0 && maxIndex < ageGroups.length) {
           if (maxIndex == 0) {
             _resultText =
-                "${S.of(context)!.plsAnotherPicForNature}"; //동물_자연-사진을 다시 선택해주세요!
+                "${S.of(context)!.plsAnotherPicForNature}"; //부적절한 이미지는 분석할 수 없습니다.
             _agePopupText = null;
           } else if (maxIndex == 8) {
             _resultText =
@@ -349,7 +349,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                           color: const Color.fromARGB(
                                             255,
                                             81,
-                                            75,
+                                            34,
                                             13,
                                           ),
                                         ),
@@ -409,6 +409,28 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                         ),
                     ],
                   ),
+                ),
+              ),
+            ),
+          ),
+
+          // 경고문
+          Card(
+            color: const Color.fromARGB(255, 255, 255, 255),
+            margin: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 1.0),
+            elevation: 4, // 그림자 깊이
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Text(
+                //  "warning": "이 앱은 모든 사용자에게 안전한 환경을 제공하기 위해 \n성인, 폭력, 혐오성 콘텐츠는 분석하지 않습니다.",
+                S.of(context)!.warning,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: const Color.fromARGB(223, 139, 137, 137),
+                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
