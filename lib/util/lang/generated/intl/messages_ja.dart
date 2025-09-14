@@ -22,6 +22,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "adviceMsg": MessageLookupByLibrary.simpleMessage(
+      "より正確な結果を得るには、\n顔を大きくトリミングまたは拡大してください。",
+    ),
     "age": MessageLookupByLibrary.simpleMessage("歳"),
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage("AIが顔を分析中です..."),
     "appTitle": MessageLookupByLibrary.simpleMessage("私は何歳だっけ？"),
@@ -35,7 +38,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "estimatedAge": MessageLookupByLibrary.simpleMessage("推定年齢"),
     "mainButton": MessageLookupByLibrary.simpleMessage("顔年齢を診断する"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
-      "お写真は端末で処理され、他には保存されません。",
+      "*お写真は端末で処理され、他には保存されません。",
     ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "別の写真を選んでください。 \n\n乳幼児の年齢は推定できません。",
@@ -44,7 +47,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "別の写真を選んでください。",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
-      "別の写真を選んでください。 \n\n不適切なコンテンツは分析できません。",
+      "別の写真を選んでください。 \n\n提供された画像は分析に適していません。",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage("代と診断されました。"),
     "savePic": MessageLookupByLibrary.simpleMessage("画像を保存"),

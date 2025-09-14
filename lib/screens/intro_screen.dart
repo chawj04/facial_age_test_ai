@@ -67,7 +67,7 @@ class IntroScreen extends StatelessWidget {
                     child: Column(
                       children: [
                         Icon(
-                          Icons.psychology,
+                          Icons.smart_toy,
                           size: 32,
                           color: const Color.fromARGB(255, 100, 64, 11),
                         ),
@@ -109,7 +109,7 @@ class IntroScreen extends StatelessWidget {
                         ),
                       );
                     },
-                    icon: const Icon(Icons.camera_alt),
+                    // icon: const Icon(Icons.camera_alt),
                     label: Text(
                       // '나의 외모 나이 알아보기!',
                       S.of(context)!.mainButton,
@@ -134,11 +134,11 @@ class IntroScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
-                      Icons.security,
-                      size: 16,
-                      color: const Color.fromARGB(255, 81, 34, 13),
-                    ),
+                    // Icon(
+                    //   Icons.security,
+                    //   size: 16,
+                    //   color: const Color.fromARGB(255, 81, 34, 13),
+                    // ),
                     const SizedBox(width: 8),
                     Text(
                       //"사진은 기기에서만 처리되며 별도로 저장되지 않습니다.",

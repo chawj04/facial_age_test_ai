@@ -132,6 +132,53 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     await ImageService.takeScreenshotAndSave(_screenshotKey, context);
   }
 
+  // 정보 다이얼로그 표시
+  void _showInfoDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.tips_and_updates_outlined,
+                size: 40,
+                color: const Color.fromARGB(255, 81, 34, 13),
+              ),
+              SizedBox(height: 20),
+              Text(
+                S.of(context)!.adviceMsg,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center, // 이 부분이 핵심입니다.
+              children: [
+                TextButton(
+                  child: Text(
+                    S.of(context)!.confirm,
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color.fromARGB(255, 255, 232, 24),
+                    foregroundColor: const Color.fromARGB(255, 81, 34, 13),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   void dispose() {
     _tfliteService.dispose();
@@ -156,6 +203,15 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         iconTheme: const IconThemeData(
           color: Color.fromARGB(255, 255, 255, 255), // 원하는 색상으로 변경
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(
+              Icons.info_outline,
+              color: Color.fromARGB(255, 255, 255, 255),
+            ),
+            onPressed: () => _showInfoDialog(context),
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -257,7 +313,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                           child: Card(
                             child: SingleChildScrollView(
                               child: Padding(
-                                padding: const EdgeInsets.all(20.0), // 패딩 줄임
+                                padding: const EdgeInsets.all(18.0), // 패딩 줄임
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -313,23 +369,19 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                         )
                       else if (_resultText != "AI model is ready!" &&
                           _resultText != "Loading model...")
-                        Container(
-                          width: double.infinity,
+                        ConstrainedBox(
                           constraints: const BoxConstraints(
-                            maxHeight: 180, // 결과 카드 높이 제한
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16),
+                            maxHeight: 240, // 결과 카드 높이 제한 추가 증가
                           ),
                           child: Card(
                             child: SingleChildScrollView(
                               // 결과 카드에 스크롤 추가
-                              padding: const EdgeInsets.all(16.0), // 패딩 줄임
+                              padding: const EdgeInsets.all(20.0), // 패딩 줄임
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Icon(
-                                    Icons.analytics,
+                                    Icons.insights,
                                     size: 28, // 아이콘 크기 줄임
                                     color: const Color.fromARGB(
                                       255,
@@ -397,8 +449,6 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                           232,
                                           24,
                                         ),
-
-                                        // Padding, shape 등 다른 스타일도 여기서 설정할 수 있습니다.
                                       ),
                                     ),
                                   ],
@@ -417,10 +467,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
           // 경고문
           Card(
             color: const Color.fromARGB(255, 255, 255, 255),
-            margin: const EdgeInsets.symmetric(
-              horizontal: 20.0,
-              vertical: 12.0,
-            ),
+            margin: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 1.0),
             elevation: 4, // 그림자 깊이
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
@@ -429,7 +476,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
               padding: const EdgeInsets.only(
                 left: 31.0, // 왼쪽
                 right: 31.0, // 오른쪽
-                top: 10.0, // 위쪽
+                top: 5.0, // 위쪽
                 bottom: 10.0, // 아래쪽
               ),
               child: Text(

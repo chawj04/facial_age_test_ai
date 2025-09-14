@@ -22,6 +22,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "adviceMsg": MessageLookupByLibrary.simpleMessage(
+      "정확한 나이 추정을 위해서, \n얼굴이 잘 보이도록 사진을 크롭하거나 확대해 보세요.",
+    ),
     "age": MessageLookupByLibrary.simpleMessage("살"),
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage(
       "AI가 외모를 분석 중입니다...",
@@ -37,7 +40,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "estimatedAge": MessageLookupByLibrary.simpleMessage("추정 나이"),
     "mainButton": MessageLookupByLibrary.simpleMessage("나의 외모 나이 알아보기"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
-      "사진은 기기에서만 처리되며 별도로 저장되지 않습니다.",
+      "*사진은 기기에서만 처리되며 별도로 저장되지 않습니다.",
     ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "사진을 다시 선택해주세요. \n\n영유아의 나이는 추정되지 않습니다.",
@@ -46,7 +49,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "사진을 다시 선택해주세요.",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
-      "사진을 다시 선택해주세요. \n\n부적절한 이미지는 분석할 수 없습니다.",
+      "사진을 다시 선택해주세요. \n\n제공된 이미지는 분석에 적합하지 않습니다.",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage("대로 추정됩니다."),
     "savePic": MessageLookupByLibrary.simpleMessage("결과 이미지 저장"),

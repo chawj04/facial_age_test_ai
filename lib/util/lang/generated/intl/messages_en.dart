@@ -22,6 +22,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "adviceMsg": MessageLookupByLibrary.simpleMessage(
+      "For a more accurate age estimate, please crop or zoom in on the face in your photo.",
+    ),
     "age": MessageLookupByLibrary.simpleMessage(" years old."),
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage(
       "AI is analyzing your face...",
@@ -39,7 +42,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Analyze My Facial Age.",
     ),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
-      "Photos are processed on device only.",
+      "*Photos are processed on device only.",
     ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "Please select a different photo. \n\nInfant and toddler ages are not estimated.",
@@ -48,7 +51,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please select a different photo.",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
-      "Please select another photo. \n\nWe cannot analyze inappropriate content.",
+      "Please select another photo. \n\nThe provided image is not suitable for analysis.",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage(
       "s - Estimated Age",

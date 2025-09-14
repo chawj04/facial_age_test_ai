@@ -59,10 +59,10 @@ class S {
     return Intl.message('How old am I?', name: 'appTitle', desc: '', args: []);
   }
 
-  /// `Photos are processed on device only.`
+  /// `*Photos are processed on device only.`
   String get mainCaution {
     return Intl.message(
-      'Photos are processed on device only.',
+      '*Photos are processed on device only.',
       name: 'mainCaution',
       desc: '',
       args: [],
@@ -209,10 +209,10 @@ class S {
     );
   }
 
-  /// `Please select another photo. \n\nWe cannot analyze inappropriate content.`
+  /// `Please select another photo. \n\nThe provided image is not suitable for analysis.`
   String get plsAnotherPicForNature {
     return Intl.message(
-      'Please select another photo. \n\nWe cannot analyze inappropriate content.',
+      'Please select another photo. \n\nThe provided image is not suitable for analysis.',
       name: 'plsAnotherPicForNature',
       desc: '',
       args: [],
@@ -249,6 +249,16 @@ class S {
     return Intl.message(
       'This app does not analyze inappropriate content (e.g., adult, violent, or hateful) for user safety. ',
       name: 'warning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For a more accurate age estimate, please crop or zoom in on the face in your photo.`
+  String get adviceMsg {
+    return Intl.message(
+      'For a more accurate age estimate, please crop or zoom in on the face in your photo.',
+      name: 'adviceMsg',
       desc: '',
       args: [],
     );
