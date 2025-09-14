@@ -28,18 +28,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appTitle": MessageLookupByLibrary.simpleMessage("How old am I?"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
-      "*The final trained AI model is used, so the photo is not saved.",
+      "*The final trained AI model is used, \nso the photo is not saved.",
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
-      "Results are for reference only and may differ from reality. \n\n*Not for medical use.",
+      "Results are for reference only, \nand may differ from reality. \n\n*Not for medical use.",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("Estimated Age"),
     "mainButton": MessageLookupByLibrary.simpleMessage(
       "Analyze My Facial Age.",
     ),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
-      "Your photos are processed on the device and are not stored elsewhere.",
+      "Photos are processed on device only.",
     ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "Please select a different photo. \n\nInfant and toddler ages are not estimated.",
@@ -51,14 +51,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please select another photo. \n\nAnimals and backgrounds are not included in the estimation.",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage(
-      "s is the estimated age.",
+      "s - Estimated Age",
     ),
     "savePic": MessageLookupByLibrary.simpleMessage("Save image"),
     "savePicMsg": MessageLookupByLibrary.simpleMessage(
       "Image saved to gallery.",
     ),
     "selectAgainPic": MessageLookupByLibrary.simpleMessage(
-      "Select photo again",
+      "Select another photo",
     ),
     "selectPicture": MessageLookupByLibrary.simpleMessage(
       "Please select a photo.",
@@ -157,7 +157,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "He that is a prodigal of his time will be a prodigal of his other possessions.",
     ),
     "wiseSaying_7": MessageLookupByLibrary.simpleMessage(
-      "Learn in your youth, understand in your old age.h",
+      "Learn in your youth, understand in your old age.",
     ),
     "wiseSaying_8": MessageLookupByLibrary.simpleMessage(
       "The most important thing is to decide how to use your time.",

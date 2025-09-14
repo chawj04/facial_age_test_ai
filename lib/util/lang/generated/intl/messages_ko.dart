@@ -40,13 +40,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "사진은 기기에서만 처리되며 별도로 저장되지 않습니다.",
     ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
-      "사진을 다시 선택해주세요! \n\n영유아의 나이는 추정되지 않습니다.",
+      "사진을 다시 선택해주세요. \n\n영유아의 나이는 추정되지 않습니다.",
     ),
     "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage(
-      "사진을 다시 선택해주세요!",
+      "사진을 다시 선택해주세요.",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
-      "사진을 다시 선택해주세요! \n\n동물 및 배경은 추정 범위에 포함되지 않습니다.",
+      "사진을 다시 선택해주세요. \n\n동물 및 배경은 추정 범위에 포함되지 않습니다.",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage("대로 추정됩니다."),
     "savePic": MessageLookupByLibrary.simpleMessage("결과 이미지 저장"),
@@ -55,7 +55,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectPicture": MessageLookupByLibrary.simpleMessage("사진을 선택해주세요."),
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(터치하여 선택)"),
     "specificAgeButton": MessageLookupByLibrary.simpleMessage(
-      "구체적인 나이를 알고 싶으신가요?",
+      "정확한 나이를 알고 싶으신가요?",
     ),
     "subTitle": MessageLookupByLibrary.simpleMessage("AI 기반 나이 추정 서비스"),
     "wiseSayingButton": MessageLookupByLibrary.simpleMessage("시간과 관련된 명언 보기"),

@@ -26,11 +26,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage("AIが顔を分析中です..."),
     "appTitle": MessageLookupByLibrary.simpleMessage("私は何歳だっけ？"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
-      "*最終的に学習されたAIモデルを使用するため、写真が保存されることはありません。",
+      "*最終的に学習されたAIモデルを使用するため、\n写真が保存されることはありません。",
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("確認"),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
-      "結果はあくまで目安であり、現実と異なる場合があります。\n\n*医療用ではありません。",
+      "結果は参考としてご利用ください。               \n\n*医療用ではありません。",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("推定年齢"),
     "mainButton": MessageLookupByLibrary.simpleMessage("顔年齢を診断する"),
@@ -38,15 +38,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "お写真は端末で処理され、他には保存されません。",
     ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
-      "別の写真を選んでください！ \n\n乳幼児の年齢は推定できません。",
+      "別の写真を選んでください。 \n\n乳幼児の年齢は推定できません。",
     ),
     "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage(
-      "別の写真を選んでください！",
+      "別の写真を選んでください。",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
-      "別の写真を選んでください！ \n\n動物や背景は診断に含まれません。",
+      "別の写真を選んでください。 \n\n動物や背景は診断に含まれません。",
     ),
-    "predictAgeRange": MessageLookupByLibrary.simpleMessage("推定年齢は...歳です。"),
+    "predictAgeRange": MessageLookupByLibrary.simpleMessage("代と診断されました。"),
     "savePic": MessageLookupByLibrary.simpleMessage("画像を保存"),
     "savePicMsg": MessageLookupByLibrary.simpleMessage("ギャラリーに保存しました。"),
     "selectAgainPic": MessageLookupByLibrary.simpleMessage("写真をもう一度選択"),

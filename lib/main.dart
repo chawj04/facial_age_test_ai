@@ -468,6 +468,7 @@ class _FaceRecognitionAppState extends State<FaceRecognitionApp> {
                       style: theme.textTheme.displaySmall?.copyWith(
                         color: const Color.fromARGB(255, 238, 238, 238),
                         fontWeight: FontWeight.bold,
+                        fontSize: 28,
                       ),
                     ),
                   ),
@@ -561,7 +562,7 @@ class _FaceRecognitionAppState extends State<FaceRecognitionApp> {
                 content: Text(
                   S.of(context)!.savePicMsg, // "갤러리에 저장되었습니다.",
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
                 backgroundColor: Color.fromARGB(255, 118, 67, 4),
               ),
@@ -822,6 +823,7 @@ class _FaceRecognitionAppState extends State<FaceRecognitionApp> {
                                         ?.copyWith(
                                           // titleLarge에서 변경
                                           fontWeight: FontWeight.bold,
+                                          fontSize: 18,
                                           color: const Color.fromARGB(
                                             255,
                                             81,

@@ -59,30 +59,30 @@ class S {
     return Intl.message('How old am I?', name: 'appTitle', desc: '', args: []);
   }
 
-  /// `Your photos are processed on the device and are not stored elsewhere.`
+  /// `Photos are processed on device only.`
   String get mainCaution {
     return Intl.message(
-      'Your photos are processed on the device and are not stored elsewhere.',
+      'Photos are processed on device only.',
       name: 'mainCaution',
       desc: '',
       args: [],
     );
   }
 
-  /// `*The final trained AI model is used, so the photo is not saved.`
+  /// `*The final trained AI model is used, \nso the photo is not saved.`
   String get bottomCaution {
     return Intl.message(
-      '*The final trained AI model is used, so the photo is not saved.',
+      '*The final trained AI model is used, \nso the photo is not saved.',
       name: 'bottomCaution',
       desc: '',
       args: [],
     );
   }
 
-  /// `Results are for reference only and may differ from reality. \n\n*Not for medical use.`
+  /// `Results are for reference only, \nand may differ from reality. \n\n*Not for medical use.`
   String get dscriptCaution {
     return Intl.message(
-      'Results are for reference only and may differ from reality. \n\n*Not for medical use.',
+      'Results are for reference only, \nand may differ from reality. \n\n*Not for medical use.',
       name: 'dscriptCaution',
       desc: '',
       args: [],
@@ -139,10 +139,10 @@ class S {
     );
   }
 
-  /// `s is the estimated age.`
+  /// `s - Estimated Age`
   String get predictAgeRange {
     return Intl.message(
-      's is the estimated age.',
+      's - Estimated Age',
       name: 'predictAgeRange',
       desc: '',
       args: [],
@@ -174,10 +174,10 @@ class S {
     );
   }
 
-  /// `Select photo again`
+  /// `Select another photo`
   String get selectAgainPic {
     return Intl.message(
-      'Select photo again',
+      'Select another photo',
       name: 'selectAgainPic',
       desc: '',
       args: [],
@@ -304,10 +304,10 @@ class S {
     );
   }
 
-  /// `Learn in your youth, understand in your old age.h`
+  /// `Learn in your youth, understand in your old age.`
   String get wiseSaying_7 {
     return Intl.message(
-      'Learn in your youth, understand in your old age.h',
+      'Learn in your youth, understand in your old age.',
       name: 'wiseSaying_7',
       desc: '',
       args: [],
