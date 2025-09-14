@@ -1,0 +1,499 @@
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'dart:io';
+import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
+import 'package:facial_age_test_ai/services/tflite_service.dart';
+import 'package:facial_age_test_ai/services/image_service.dart';
+import 'package:facial_age_test_ai/widgets/age_dialog.dart';
+
+class FaceRecognitionScreen extends StatefulWidget {
+  const FaceRecognitionScreen({super.key});
+
+  @override
+  State<FaceRecognitionScreen> createState() => _FaceRecognitionScreenState();
+}
+
+class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
+  final TFLiteService _tfliteService = TFLiteService();
+  File? _image;
+  String _resultText = 'Loading model...';
+  String? _agePopupText;
+  bool _isLoading = false; // 로딩 상태를 관리하는 변수
+  double _loadingProgress = 0.0; // 로딩 진행률을 관리하는 변수
+  bool _isImageSelected = false; // 이미지 선택 상태를 관리하는 변수 추가
+  bool _canShareScreenshot = false; // 스크린샷 공유 가능 여부를 관리하는 변수
+  bool _hasViewedAge = false;
+
+  // 스크린샷을 위한 GlobalKey 추가
+  final GlobalKey _screenshotKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadModel();
+  }
+
+  // 모델 로딩
+  Future<void> _loadModel() async {
+    final result = await _tfliteService.loadModel(context);
+    setState(() {
+      _resultText = result;
+    });
+  }
+
+  Future<void> _pickImageAndRunInference() async {
+    if (!_tfliteService.isModelLoaded || _isLoading) return;
+
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile == null) return;
+
+    setState(() {
+      _image = File(pickedFile.path);
+      _resultText = 'Recognizing...';
+      _isLoading = true; // 로딩 시작
+      _loadingProgress = 0.0;
+      _isImageSelected = true;
+      _agePopupText = null; // 새로운 이미지 선택 시 팝업 텍스트 초기화
+      _canShareScreenshot = false; // 새로운 이미지 선택 시 스크린샷 공유 불가능으로 설정
+      _hasViewedAge = false; // 새 이미지 선택 시 초기화
+    });
+
+    // 로딩 진행률을 0.2초마다 5%씩 업데이트하여 100%까지 채웁니다.
+    for (int i = 1; i <= 20; i++) {
+      await Future.delayed(const Duration(milliseconds: 230));
+      if (!mounted) return;
+      setState(() {
+        _loadingProgress = i / 20.0;
+      });
+    }
+
+    try {
+      final result = await _tfliteService.runInference(_image!, context);
+
+      final int maxIndex = result['maxIndex'];
+      final double confidence = result['confidence'];
+      final List<String> ageGroups = result['ageGroups'];
+      final int randomDigit = result['randomDigit'];
+
+      setState(() {
+        _isLoading = false; // 로딩 종료
+
+        if (maxIndex >= 0 && maxIndex < ageGroups.length) {
+          if (maxIndex == 0) {
+            _resultText =
+                "${S.of(context)!.plsAnotherPicForNature}"; //동물_자연-사진을 다시 선택해주세요!
+            _agePopupText = null;
+          } else if (maxIndex == 8) {
+            _resultText =
+                "${S.of(context)!.plsAnotherPicForBaby}"; //영유아-사진을 다시 선택해주세요!
+            _agePopupText = null;
+          } else if (confidence > 0.4) {
+            final decade = int.parse(ageGroups[maxIndex].substring(0, 2));
+            final estimatedAge = decade + randomDigit;
+            _resultText =
+                "${ageGroups[maxIndex]}${S.of(context)!.predictAgeRange}"; //"대로 추정됩니다.",
+            _agePopupText = "$estimatedAge${S.of(context)!.age}"; //"살"
+          } else {
+            _resultText =
+                "${S.of(context)!.plsAnotherPicForEtc}"; //etc-사진을 다시 선택해주세요!
+            _agePopupText = null;
+          }
+        } else {
+          _resultText = "Recognition error: The predicted index is invalid.";
+          _agePopupText = null;
+        }
+      });
+    } catch (e) {
+      setState(() {
+        _resultText = "Recognition error: $e";
+        _isLoading = false;
+      });
+    }
+  }
+
+  // 나이 다이얼로그 표시
+  Future<void> _showAgeDialog(BuildContext context) async {
+    if (_agePopupText != null) {
+      await AgeDialog.showAgeDialog(context, _agePopupText!);
+
+      // 모달창이 닫힌 후, _resultText를 구체적인 나이로 업데이트하고 스크린샷 공유 가능으로 설정
+      setState(() {
+        _resultText = '${S.of(context)!.estimatedAge}: $_agePopupText';
+        _canShareScreenshot = true; // 모달창이 닫힌 후 스크린샷 공유 가능
+        // _agePopupText = null; // 버튼이 다시 나타나지 않도록 초기화
+        _hasViewedAge = true; // 나이를 봤다고 표시
+      });
+    }
+  }
+
+  // 스크린샷 저장
+  Future<void> _takeScreenshotAndSave() async {
+    await ImageService.takeScreenshotAndSave(_screenshotKey, context);
+  }
+
+  @override
+  void dispose() {
+    _tfliteService.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          // "내가 몇 살이더라?"
+          S.of(context)!.appTitle,
+          style: TextStyle(color: const Color.fromARGB(255, 255, 255, 255)),
+        ),
+        centerTitle: true,
+        // elevation: 0,
+        backgroundColor: const Color.fromARGB(255, 81, 34, 13),
+        surfaceTintColor: Colors.white,
+        iconTheme: const IconThemeData(
+          color: Color.fromARGB(255, 255, 255, 255), // 원하는 색상으로 변경
+        ),
+      ),
+      body: Column(
+        children: [
+          // 스크린샷 영역 - Expanded로 유연하게 조정
+          Expanded(
+            child: RepaintBoundary(
+              key: _screenshotKey,
+              child: Container(
+                color: theme.colorScheme.surface,
+                width: double.infinity,
+                padding: const EdgeInsets.all(16),
+                child: SingleChildScrollView(
+                  // 전체 영역을 스크롤 가능하게
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // 이미지 카드
+                      if (_image != null)
+                        Card(
+                          clipBehavior: Clip.antiAlias,
+                          child: Container(
+                            constraints: const BoxConstraints(
+                              maxHeight: 250, // 이미지 크기 줄임
+                              maxWidth: 250,
+                            ),
+                            child: Image.file(_image!, fit: BoxFit.cover),
+                          ),
+                        )
+                      else
+                        Card(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            onTap: _tfliteService.isModelLoaded && !_isLoading
+                                ? _pickImageAndRunInference
+                                : null,
+                            child: Container(
+                              height: 180, // 높이 줄임
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: const Color.fromARGB(255, 255, 255, 255),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.add_photo_alternate,
+                                    size: 40, // 아이콘 크기 줄임
+                                    color: const Color.fromARGB(
+                                      255,
+                                      81,
+                                      34,
+                                      13,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12), // 간격 줄임
+                                  Text(
+                                    // "사진을 선택해주세요.",
+                                    S.of(context)!.selectPicture,
+                                    style: theme.textTheme.titleLarge?.copyWith(
+                                      color: const Color.fromARGB(
+                                        255,
+                                        73,
+                                        25,
+                                        4,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6), // 간격 줄임
+                                  Text(
+                                    // "(터치하여 선택)",
+                                    S.of(context)!.selectPictureDesc,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: const Color.fromARGB(
+                                        255,
+                                        33,
+                                        19,
+                                        4,
+                                      ),
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 18, // 폰트 크기 줄임
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 16), // 간격 줄임
+                      // 로딩 또는 결과 표시
+                      if (_isLoading)
+                        Container(
+                          width: double.infinity,
+                          constraints: const BoxConstraints(
+                            maxHeight: 150, // 로딩 카드 높이 제한
+                          ),
+                          child: Card(
+                            child: SingleChildScrollView(
+                              child: Padding(
+                                padding: const EdgeInsets.all(20.0), // 패딩 줄임
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    CircularProgressIndicator(
+                                      value: _loadingProgress,
+                                      strokeWidth: 5, // 두께 줄임
+                                      backgroundColor: const Color.fromARGB(
+                                        255,
+                                        255,
+                                        238,
+                                        3,
+                                      ),
+                                      valueColor:
+                                          const AlwaysStoppedAnimation<Color>(
+                                            Color.fromARGB(255, 37, 13, 3),
+                                          ),
+                                    ),
+                                    const SizedBox(height: 12), // 간격 줄임
+                                    Text(
+                                      //"AI가 외모를 분석 중입니다...",
+                                      S.of(context)!.aiProcessingMsg,
+                                      style: theme.textTheme.titleLarge
+                                          ?.copyWith(
+                                            // 💡여기에 색상 속성을 추가합니다.
+                                            color: const Color.fromARGB(
+                                              255,
+                                              81,
+                                              34,
+                                              13,
+                                            ),
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 6), // 간격 줄임
+                                    Text(
+                                      '${(_loadingProgress * 100).toInt()}%',
+                                      style: theme.textTheme.bodyLarge
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: const Color.fromARGB(
+                                              255,
+                                              102,
+                                              42,
+                                              14,
+                                            ),
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                      else if (_resultText != "AI model is ready!" &&
+                          _resultText != "Loading model...")
+                        Container(
+                          width: double.infinity,
+                          constraints: const BoxConstraints(
+                            maxHeight: 180, // 결과 카드 높이 제한
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Card(
+                            child: SingleChildScrollView(
+                              // 결과 카드에 스크롤 추가
+                              padding: const EdgeInsets.all(16.0), // 패딩 줄임
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.analytics,
+                                    size: 28, // 아이콘 크기 줄임
+                                    color: const Color.fromARGB(
+                                      255,
+                                      81,
+                                      34,
+                                      13,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12), // 간격 줄임
+                                  Text(
+                                    _resultText,
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          // titleLarge에서 변경
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 18,
+                                          color: const Color.fromARGB(
+                                            255,
+                                            81,
+                                            75,
+                                            13,
+                                          ),
+                                        ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  if (_agePopupText != null) ...[
+                                    const SizedBox(height: 12),
+                                    FilledButton.tonalIcon(
+                                      onPressed: () => _showAgeDialog(context),
+                                      icon: Icon(
+                                        _hasViewedAge
+                                            ? Icons.visibility
+                                            : Icons.visibility,
+                                        size: 15,
+                                        color: const Color.fromARGB(
+                                          255,
+                                          71,
+                                          38,
+                                          22,
+                                        ),
+                                      ),
+                                      label: Text(
+                                        _hasViewedAge
+                                            ? S
+                                                  .of(context)!
+                                                  .wiseSayingButton //"시간과 관련된 명언 보기"
+                                            : S
+                                                  .of(context)!
+                                                  .specificAgeButton, //"구체적인 나이를 알고 싶으신가요?"
+                                        style: const TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color.fromARGB(
+                                            255,
+                                            71,
+                                            38,
+                                            22,
+                                          ),
+                                        ),
+                                      ),
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor: const Color.fromARGB(
+                                          255,
+                                          255,
+                                          232,
+                                          24,
+                                        ),
+
+                                        // Padding, shape 등 다른 스타일도 여기서 설정할 수 있습니다.
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // 하단 버튼 영역 - 높이 최적화
+          Container(
+            width: double.infinity,
+            // 하단 색상
+            // color: const Color.fromARGB(255, 230, 230, 230),
+            padding: EdgeInsets.fromLTRB(
+              30.0,
+              20.0, // 상단 패딩 줄임
+              30.0,
+              MediaQuery.of(context).padding.bottom + 15.0, // 하단 패딩 줄임
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min, // 최소 크기로 설정
+              children: [
+                if (_isImageSelected) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: _tfliteService.isModelLoaded && !_isLoading
+                          ? _pickImageAndRunInference
+                          : null,
+                      icon: const Icon(Icons.refresh),
+                      label: Text(
+                        // '사진 다시 선택하기',
+                        S.of(context)!.selectAgainPic,
+                        style: TextStyle(
+                          fontSize: 15, // 폰트 크기 줄임
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      style: FilledButton.styleFrom(
+                        // ✅ 여기에서 배경색을 설정합니다.
+                        backgroundColor: const Color.fromARGB(255, 71, 38, 22),
+
+                        // Padding, shape 등 다른 스타일도 여기서 설정할 수 있습니다.
+                      ),
+                    ),
+                  ),
+                ],
+
+                // 저장 버튼 (조건부 표시)
+                if (_canShareScreenshot) ...[
+                  const SizedBox(height: 10), // 간격 줄임
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.tonalIcon(
+                      onPressed: _takeScreenshotAndSave,
+                      icon: const Icon(Icons.save_alt),
+                      label: Text(
+                        // '결과 이미지 저장',
+                        S.of(context)!.savePic,
+                        style: TextStyle(
+                          fontSize: 15, // 폰트 크기 줄임
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color.fromARGB(255, 255, 230, 7),
+                        foregroundColor: const Color.fromARGB(255, 81, 34, 13),
+                      ),
+                    ),
+                  ),
+                ],
+
+                const SizedBox(height: 12), // 간격 줄임
+                // 하단 안내 문구
+                Text(
+                  //"*최종 학습된 AI 모델을 사용하므로 사진은 저장되지 않습니다."
+                  S.of(context)!.bottomCaution,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: const Color.fromARGB(255, 81, 34, 13),
+                    fontSize: 13, // 폰트 크기 줄임
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
