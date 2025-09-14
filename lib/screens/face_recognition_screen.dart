@@ -425,8 +425,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             child: Padding(
               padding: const EdgeInsets.all(12.0),
               child: Text(
-                //  "warning": "이 앱은 모든 사용자에게 안전한 환경을 제공하기 위해 \n성인, 폭력, 혐오성 콘텐츠는 분석하지 않습니다.",
+                //  "warning": "성인, 폭력, 혐오성 콘텐츠는 분석하지 않습니다.",
                 S.of(context)!.warning,
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
                   color: const Color.fromARGB(223, 139, 137, 137),

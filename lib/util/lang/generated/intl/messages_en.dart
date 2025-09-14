@@ -73,7 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "AI-Based Age Estimation Service.",
     ),
     "warning": MessageLookupByLibrary.simpleMessage(
-      "To ensure a safe environment for all users, \nthis app does not analyze adult, violent, or hateful content.",
+      "This app does not analyze inappropriate content (e.g., adult, violent, or hateful) for user safety. ",
     ),
     "wiseSayingButton": MessageLookupByLibrary.simpleMessage(
       "View quotes about time.",

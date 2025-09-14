@@ -55,7 +55,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "specificAgeButton": MessageLookupByLibrary.simpleMessage("詳細な年齢を見る"),
     "subTitle": MessageLookupByLibrary.simpleMessage("AI顔年齢診断サービス"),
     "warning": MessageLookupByLibrary.simpleMessage(
-      "このアプリは、すべてのユーザーに安全な環境を提供するため、\n成人向け、暴力的な、または嫌悪的なコンテンツを分析しません。",
+      "健全な利用のため、\n成人や暴力的な内容は分析対象外となります。",
     ),
     "wiseSayingButton": MessageLookupByLibrary.simpleMessage("時間に関する名言を見る"),
     "wiseSaying_1": MessageLookupByLibrary.simpleMessage(

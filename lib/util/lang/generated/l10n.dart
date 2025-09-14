@@ -244,10 +244,10 @@ class S {
     return Intl.message('Confirm', name: 'confirm', desc: '', args: []);
   }
 
-  /// `To ensure a safe environment for all users, \nthis app does not analyze adult, violent, or hateful content.`
+  /// `This app does not analyze inappropriate content (e.g., adult, violent, or hateful) for user safety. `
   String get warning {
     return Intl.message(
-      'To ensure a safe environment for all users, \nthis app does not analyze adult, violent, or hateful content.',
+      'This app does not analyze inappropriate content (e.g., adult, violent, or hateful) for user safety. ',
       name: 'warning',
       desc: '',
       args: [],
