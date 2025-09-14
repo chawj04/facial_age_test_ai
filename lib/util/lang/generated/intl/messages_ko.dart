@@ -23,7 +23,7 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "adviceMsg": MessageLookupByLibrary.simpleMessage(
-      "정확한 나이 추정을 위해서, \n얼굴이 잘 보이도록 사진을 크롭하거나 확대해 보세요.",
+      "정확한 나이 추정을 위해서, \n얼굴이 잘 보이도록 \n사진을 크롭하거나 확대하세요.",
     ),
     "age": MessageLookupByLibrary.simpleMessage("살"),
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage(
@@ -35,7 +35,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("확인"),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
-      "결과는 참고용이며 실제와 차이가 있을 수 있습니다.\n\n*의료 목적으로 사용 불가.",
+      "결과는 참고용이며 실제와 차이가 있을 수 있습니다.\n\n(의료 목적으로 사용 불가)",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("추정 나이"),
     "mainButton": MessageLookupByLibrary.simpleMessage("나의 외모 나이 알아보기"),

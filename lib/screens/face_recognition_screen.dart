@@ -167,7 +167,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                     Navigator.of(context).pop();
                   },
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color.fromARGB(255, 255, 232, 24),
+                    backgroundColor: const Color.fromARGB(255, 233, 211, 22),
                     foregroundColor: const Color.fromARGB(255, 81, 34, 13),
                   ),
                 ),
@@ -319,12 +319,12 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                   children: [
                                     CircularProgressIndicator(
                                       value: _loadingProgress,
-                                      strokeWidth: 5, // 두께 줄임
+                                      strokeWidth: 6, // 두께 줄임
                                       backgroundColor: const Color.fromARGB(
                                         255,
-                                        255,
-                                        238,
-                                        3,
+                                        244,
+                                        222,
+                                        22,
                                       ),
                                       valueColor:
                                           const AlwaysStoppedAnimation<Color>(

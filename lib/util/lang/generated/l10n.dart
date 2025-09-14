@@ -79,10 +79,10 @@ class S {
     );
   }
 
-  /// `Results are for reference only, \nand may differ from reality. \n\n*Not for medical use.`
+  /// `Results are for reference only, \nand may differ from reality. \n\n(Not for medical use)`
   String get dscriptCaution {
     return Intl.message(
-      'Results are for reference only, \nand may differ from reality. \n\n*Not for medical use.',
+      'Results are for reference only, \nand may differ from reality. \n\n(Not for medical use)',
       name: 'dscriptCaution',
       desc: '',
       args: [],
@@ -99,10 +99,10 @@ class S {
     );
   }
 
-  /// `Analyze My Facial Age.`
+  /// `Analyze My Facial Age`
   String get mainButton {
     return Intl.message(
-      'Analyze My Facial Age.',
+      'Analyze My Facial Age',
       name: 'mainButton',
       desc: '',
       args: [],

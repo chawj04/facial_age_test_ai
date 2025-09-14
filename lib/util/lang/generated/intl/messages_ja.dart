@@ -33,7 +33,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("確認"),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
-      "結果は参考としてご利用ください。               \n\n*医療用ではありません。",
+      "結果は参考としてご利用ください。               \n\n(医療用ではありません)",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("推定年齢"),
     "mainButton": MessageLookupByLibrary.simpleMessage("顔年齢を診断する"),

@@ -35,12 +35,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
-      "Results are for reference only, \nand may differ from reality. \n\n*Not for medical use.",
+      "Results are for reference only, \nand may differ from reality. \n\n(Not for medical use)",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("Estimated Age"),
-    "mainButton": MessageLookupByLibrary.simpleMessage(
-      "Analyze My Facial Age.",
-    ),
+    "mainButton": MessageLookupByLibrary.simpleMessage("Analyze My Facial Age"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
       "*Photos are processed on device only.",
     ),
