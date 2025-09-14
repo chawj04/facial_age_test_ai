@@ -8,7 +8,10 @@ import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 
 class ImageService {
   // 스크린샷을 찍고 갤러리에 저장하는 함수
-  static Future<void> takeScreenshotAndSave(GlobalKey screenshotKey, BuildContext context) async {
+  static Future<void> takeScreenshotAndSave(
+    GlobalKey screenshotKey,
+    BuildContext context,
+  ) async {
     try {
       RenderRepaintBoundary boundary =
           screenshotKey.currentContext!.findRenderObject()
@@ -34,7 +37,7 @@ class ImageService {
                   textAlign: TextAlign.center,
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
-                backgroundColor: Color.fromARGB(255, 118, 67, 4),
+                backgroundColor: Color.fromARGB(255, 81, 34, 13),
               ),
             );
           }

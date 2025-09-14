@@ -417,13 +417,21 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
           // 경고문
           Card(
             color: const Color.fromARGB(255, 255, 255, 255),
-            margin: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 1.0),
+            margin: const EdgeInsets.symmetric(
+              horizontal: 20.0,
+              vertical: 12.0,
+            ),
             elevation: 4, // 그림자 깊이
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
             ),
             child: Padding(
-              padding: const EdgeInsets.all(12.0),
+              padding: const EdgeInsets.only(
+                left: 31.0, // 왼쪽
+                right: 31.0, // 오른쪽
+                top: 10.0, // 위쪽
+                bottom: 10.0, // 아래쪽
+              ),
               child: Text(
                 //  "warning": "성인, 폭력, 혐오성 콘텐츠는 분석하지 않습니다.",
                 S.of(context)!.warning,
