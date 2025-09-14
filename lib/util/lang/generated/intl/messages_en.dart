@@ -22,8 +22,148 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "age": MessageLookupByLibrary.simpleMessage(" years old."),
+    "aiProcessingMsg": MessageLookupByLibrary.simpleMessage(
+      "AI is analyzing your face...",
+    ),
     "appTitle": MessageLookupByLibrary.simpleMessage("How old am I?"),
-    "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
-    "delete": MessageLookupByLibrary.simpleMessage("Delete"),
+    "bottomCaution": MessageLookupByLibrary.simpleMessage(
+      "*The final trained AI model is used, so the photo is not saved.",
+    ),
+    "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+    "dscriptCaution": MessageLookupByLibrary.simpleMessage(
+      "Results are for reference only and may differ from reality. \n\n*Not for medical use.",
+    ),
+    "estimatedAge": MessageLookupByLibrary.simpleMessage("Estimated Age"),
+    "mainButton": MessageLookupByLibrary.simpleMessage(
+      "Analyze My Facial Age.",
+    ),
+    "mainCaution": MessageLookupByLibrary.simpleMessage(
+      "Your photos are processed on the device and are not stored elsewhere.",
+    ),
+    "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
+      "Please select a different photo. \n\nInfant and toddler ages are not estimated.",
+    ),
+    "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage(
+      "Please select a different photo.",
+    ),
+    "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
+      "Please select another photo. \n\nAnimals and backgrounds are not included in the estimation.",
+    ),
+    "predictAgeRange": MessageLookupByLibrary.simpleMessage(
+      "s is the estimated age.",
+    ),
+    "savePic": MessageLookupByLibrary.simpleMessage("Save image"),
+    "savePicMsg": MessageLookupByLibrary.simpleMessage(
+      "Image saved to gallery.",
+    ),
+    "selectAgainPic": MessageLookupByLibrary.simpleMessage(
+      "Select photo again",
+    ),
+    "selectPicture": MessageLookupByLibrary.simpleMessage(
+      "Please select a photo.",
+    ),
+    "selectPictureDesc": MessageLookupByLibrary.simpleMessage(
+      "(Tap to select)",
+    ),
+    "specificAgeButton": MessageLookupByLibrary.simpleMessage(
+      "View Specific Age.",
+    ),
+    "subTitle": MessageLookupByLibrary.simpleMessage(
+      "AI-Based Age Estimation Service.",
+    ),
+    "wiseSayingButton": MessageLookupByLibrary.simpleMessage(
+      "View quotes about time.",
+    ),
+    "wiseSaying_1": MessageLookupByLibrary.simpleMessage(
+      "We do not grow old. We grow riper.",
+    ),
+    "wiseSaying_10": MessageLookupByLibrary.simpleMessage(
+      "We measure the length of life not by the number of years, but by the moments we live.",
+    ),
+    "wiseSaying_11": MessageLookupByLibrary.simpleMessage(
+      "When one page of life ends, another begins. Growing old is starting a new chapter.",
+    ),
+    "wiseSaying_12": MessageLookupByLibrary.simpleMessage(
+      "Age is an issue of mind over matter. If you don\'t mind, it doesn\'t matter.",
+    ),
+    "wiseSaying_13": MessageLookupByLibrary.simpleMessage(
+      "Youth is a gift of nature, but age is a work of art.",
+    ),
+    "wiseSaying_14": MessageLookupByLibrary.simpleMessage(
+      "Time is originally long, but the busy shorten it themselves. Heaven and earth are originally wide, but the vulgar narrow it themselves.",
+    ),
+    "wiseSaying_15": MessageLookupByLibrary.simpleMessage(
+      "Every person\'s future is determined by how they use the time given to them.",
+    ),
+    "wiseSaying_16": MessageLookupByLibrary.simpleMessage(
+      "Trust no future, however pleasant! Let the dead past bury its dead! Act, act in the living present!",
+    ),
+    "wiseSaying_17": MessageLookupByLibrary.simpleMessage(
+      "People value money more than time, but the time lost cannot be bought with money.",
+    ),
+    "wiseSaying_18": MessageLookupByLibrary.simpleMessage(
+      "The time you enjoy wasting is not wasted time.",
+    ),
+    "wiseSaying_19": MessageLookupByLibrary.simpleMessage(
+      "There is no time so far away as a minute ago.",
+    ),
+    "wiseSaying_2": MessageLookupByLibrary.simpleMessage(
+      "Growing old is mandatory, but growing up is optional.",
+    ),
+    "wiseSaying_20": MessageLookupByLibrary.simpleMessage(
+      "A person who can control time can control life.",
+    ),
+    "wiseSaying_21": MessageLookupByLibrary.simpleMessage(
+      "The busiest man has the most leisure. A man who works hard in the end gets a great reward.",
+    ),
+    "wiseSaying_22": MessageLookupByLibrary.simpleMessage(
+      "Time is a capital given to everyone equally. The one who uses this capital well will be victorious.",
+    ),
+    "wiseSaying_23": MessageLookupByLibrary.simpleMessage(
+      "Time does not change us. It just unfolds us.",
+    ),
+    "wiseSaying_24": MessageLookupByLibrary.simpleMessage(
+      "A man who is 40 years old is responsible for his own face.",
+    ),
+    "wiseSaying_25": MessageLookupByLibrary.simpleMessage(
+      "As one gets older, joy decreases but interest increases.",
+    ),
+    "wiseSaying_26": MessageLookupByLibrary.simpleMessage(
+      "We do not stop playing because we grow old; we grow old because we stop playing.",
+    ),
+    "wiseSaying_27": MessageLookupByLibrary.simpleMessage(
+      "Just because you\'re getting older doesn\'t mean you\'re getting wiser. You just get more cautious.",
+    ),
+    "wiseSaying_28": MessageLookupByLibrary.simpleMessage(
+      "Youth is a gift of nature, but age is a work of art.",
+    ),
+    "wiseSaying_29": MessageLookupByLibrary.simpleMessage(
+      "Wrinkles should merely indicate where smiles have been.",
+    ),
+    "wiseSaying_3": MessageLookupByLibrary.simpleMessage(
+      "Dost thou love life? Then do not squander time, for that\'s the stuff life is made of.",
+    ),
+    "wiseSaying_30": MessageLookupByLibrary.simpleMessage(
+      "The best thing about getting older is that you don\'t lose all the other ages you\'ve been.",
+    ),
+    "wiseSaying_4": MessageLookupByLibrary.simpleMessage(
+      "Age is a case of mind over matter. If you don\'t mind, it doesn\'t matter.",
+    ),
+    "wiseSaying_5": MessageLookupByLibrary.simpleMessage(
+      "As we get older, we don\'t lose things, we gain more. Wisdom, experience, and peace.",
+    ),
+    "wiseSaying_6": MessageLookupByLibrary.simpleMessage(
+      "He that is a prodigal of his time will be a prodigal of his other possessions.",
+    ),
+    "wiseSaying_7": MessageLookupByLibrary.simpleMessage(
+      "Learn in your youth, understand in your old age.h",
+    ),
+    "wiseSaying_8": MessageLookupByLibrary.simpleMessage(
+      "The most important thing is to decide how to use your time.",
+    ),
+    "wiseSaying_9": MessageLookupByLibrary.simpleMessage(
+      "The world begins to look more mysterious and beautiful as we get older.",
+    ),
   };
 }

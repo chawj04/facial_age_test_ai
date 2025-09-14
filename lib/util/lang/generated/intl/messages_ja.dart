@@ -22,8 +22,124 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "age": MessageLookupByLibrary.simpleMessage("歳"),
+    "aiProcessingMsg": MessageLookupByLibrary.simpleMessage("AIが顔を分析中です..."),
     "appTitle": MessageLookupByLibrary.simpleMessage("私は何歳だっけ？"),
-    "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
-    "delete": MessageLookupByLibrary.simpleMessage("削除"),
+    "bottomCaution": MessageLookupByLibrary.simpleMessage(
+      "*最終的に学習されたAIモデルを使用するため、写真が保存されることはありません。",
+    ),
+    "confirm": MessageLookupByLibrary.simpleMessage("確認"),
+    "dscriptCaution": MessageLookupByLibrary.simpleMessage(
+      "結果はあくまで目安であり、現実と異なる場合があります。\n\n*医療用ではありません。",
+    ),
+    "estimatedAge": MessageLookupByLibrary.simpleMessage("推定年齢"),
+    "mainButton": MessageLookupByLibrary.simpleMessage("顔年齢を診断する"),
+    "mainCaution": MessageLookupByLibrary.simpleMessage(
+      "お写真は端末で処理され、他には保存されません。",
+    ),
+    "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
+      "別の写真を選んでください！ \n\n乳幼児の年齢は推定できません。",
+    ),
+    "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage(
+      "別の写真を選んでください！",
+    ),
+    "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
+      "別の写真を選んでください！ \n\n動物や背景は診断に含まれません。",
+    ),
+    "predictAgeRange": MessageLookupByLibrary.simpleMessage("推定年齢は...歳です。"),
+    "savePic": MessageLookupByLibrary.simpleMessage("画像を保存"),
+    "savePicMsg": MessageLookupByLibrary.simpleMessage("ギャラリーに保存しました。"),
+    "selectAgainPic": MessageLookupByLibrary.simpleMessage("写真をもう一度選択"),
+    "selectPicture": MessageLookupByLibrary.simpleMessage("写真を選んでください。"),
+    "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(タップして選択)"),
+    "specificAgeButton": MessageLookupByLibrary.simpleMessage("詳細な年齢を見る"),
+    "subTitle": MessageLookupByLibrary.simpleMessage("AI顔年齢診断サービス"),
+    "wiseSayingButton": MessageLookupByLibrary.simpleMessage("時間に関する名言を見る"),
+    "wiseSaying_1": MessageLookupByLibrary.simpleMessage(
+      "人間は年をとるのではなく、良いワインのように熟成していくのだ。",
+    ),
+    "wiseSaying_10": MessageLookupByLibrary.simpleMessage(
+      "私たちは生きた年数ではなく、その瞬間をどれだけ意味あるものにしたかで人生の長さを測る。",
+    ),
+    "wiseSaying_11": MessageLookupByLibrary.simpleMessage(
+      "人生の一つのページが終われば、また新しいページが始まる。年を取ることは、新しい章を始めることだ。",
+    ),
+    "wiseSaying_12": MessageLookupByLibrary.simpleMessage(
+      "年齢は心の持ちようだ。気にしなければどうということはない。",
+    ),
+    "wiseSaying_13": MessageLookupByLibrary.simpleMessage(
+      "青春は自然の贈り物だが、老齢は芸術作品だ。",
+    ),
+    "wiseSaying_14": MessageLookupByLibrary.simpleMessage(
+      "歳月はもとより長いが、多忙な者は自ら短くし、天地はもとより広いが、卑しい者は自ら狭くする。",
+    ),
+    "wiseSaying_15": MessageLookupByLibrary.simpleMessage(
+      "全ての人間は、与えられた人生の時間をどう努力したかによって、自身の将来が決定される。",
+    ),
+    "wiseSaying_16": MessageLookupByLibrary.simpleMessage(
+      "どんなに快いものでも未来を信じるな。死んだ過去は埋めてしまえ。そして生きている現在に行動せよ。",
+    ),
+    "wiseSaying_17": MessageLookupByLibrary.simpleMessage(
+      "人々は金銭を時間より重んじるが、それによって失った時間は金銭で買うことはできない。",
+    ),
+    "wiseSaying_18": MessageLookupByLibrary.simpleMessage(
+      "無駄な時間に対する後悔は、さらなる時間の無駄である。",
+    ),
+    "wiseSaying_19": MessageLookupByLibrary.simpleMessage("一分前ほど遠い時間はない。"),
+    "wiseSaying_2": MessageLookupByLibrary.simpleMessage(
+      "老いることは義務だが、成長することは選択である。",
+    ),
+    "wiseSaying_20": MessageLookupByLibrary.simpleMessage(
+      "時間を支配する人は、人生を支配する人だ。",
+    ),
+    "wiseSaying_21": MessageLookupByLibrary.simpleMessage(
+      "最も忙しい人が最も多くの時間を持つ。熱心に努力する人が結局多くの報酬を得る。",
+    ),
+    "wiseSaying_22": MessageLookupByLibrary.simpleMessage(
+      "時間は誰にでも公平に与えられた資本金だ。この資本をうまく利用した者には勝利がある。",
+    ),
+    "wiseSaying_23": MessageLookupByLibrary.simpleMessage(
+      "時間は私たちを変えない。時間をかけて私たちは自分自身を明らかにするだけだ。",
+    ),
+    "wiseSaying_24": MessageLookupByLibrary.simpleMessage(
+      "40歳を過ぎたら、人は自分の顔に責任を持たなければならない。",
+    ),
+    "wiseSaying_25": MessageLookupByLibrary.simpleMessage(
+      "年を取るにつれて、喜びは減るが、関心は増える。",
+    ),
+    "wiseSaying_26": MessageLookupByLibrary.simpleMessage(
+      "私たちは老いたから遊ぶのをやめるのではない。遊ぶのをやめるから老いるのだ。",
+    ),
+    "wiseSaying_27": MessageLookupByLibrary.simpleMessage(
+      "年を取るからといって賢くなるわけではない。ただ、用心深くなるだけだ。",
+    ),
+    "wiseSaying_28": MessageLookupByLibrary.simpleMessage(
+      "若さは自然の贈り物だが、老齢は芸術作品だ。",
+    ),
+    "wiseSaying_29": MessageLookupByLibrary.simpleMessage(
+      "しわは、そこに笑顔があったことを示す痕跡に過ぎない。",
+    ),
+    "wiseSaying_3": MessageLookupByLibrary.simpleMessage(
+      "人生を愛するか？ならば時間を無駄にするな。人生は時間でできているのだから。",
+    ),
+    "wiseSaying_30": MessageLookupByLibrary.simpleMessage(
+      "年を重ねることの最も良い点は、これまでに生きてきた他の全ての年齢を失わないことだ。",
+    ),
+    "wiseSaying_4": MessageLookupByLibrary.simpleMessage(
+      "年齢は気の持ちようだ。気にしなければどうということはない。",
+    ),
+    "wiseSaying_5": MessageLookupByLibrary.simpleMessage(
+      "年を重ねるごとに、人は失うのではなく、得るものが増える。知恵、経験、そして平穏だ。",
+    ),
+    "wiseSaying_6": MessageLookupByLibrary.simpleMessage(
+      "時間を浪費する者は、他のものも浪費する。",
+    ),
+    "wiseSaying_7": MessageLookupByLibrary.simpleMessage("若いうちに学び、老いてから理解せよ。"),
+    "wiseSaying_8": MessageLookupByLibrary.simpleMessage(
+      "最も重要なのは、時間をどう使うかを決めることだ。",
+    ),
+    "wiseSaying_9": MessageLookupByLibrary.simpleMessage(
+      "年を取るにつれて、世界はより神秘的で美しく見え始める。",
+    ),
   };
 }

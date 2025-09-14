@@ -22,8 +22,130 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "age": MessageLookupByLibrary.simpleMessage("살"),
+    "aiProcessingMsg": MessageLookupByLibrary.simpleMessage(
+      "AI가 외모를 분석 중입니다...",
+    ),
     "appTitle": MessageLookupByLibrary.simpleMessage("내가 몇 살이더라?"),
-    "cancel": MessageLookupByLibrary.simpleMessage("취소"),
-    "delete": MessageLookupByLibrary.simpleMessage("삭제"),
+    "bottomCaution": MessageLookupByLibrary.simpleMessage(
+      "*최종 학습된 AI 모델을 사용하므로 사진은 저장되지 않습니다.",
+    ),
+    "confirm": MessageLookupByLibrary.simpleMessage("확인"),
+    "dscriptCaution": MessageLookupByLibrary.simpleMessage(
+      "결과는 참고용이며 실제와 차이가 있을 수 있습니다.\n\n*의료 목적으로 사용 불가",
+    ),
+    "estimatedAge": MessageLookupByLibrary.simpleMessage("추정 나이"),
+    "mainButton": MessageLookupByLibrary.simpleMessage("나의 외모 나이 알아보기"),
+    "mainCaution": MessageLookupByLibrary.simpleMessage(
+      "사진은 기기에서만 처리되며 별도로 저장되지 않습니다.",
+    ),
+    "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
+      "사진을 다시 선택해주세요! \n\n영유아의 나이는 추정되지 않습니다.",
+    ),
+    "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage(
+      "사진을 다시 선택해주세요!",
+    ),
+    "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
+      "사진을 다시 선택해주세요! \n\n동물 및 배경은 추정 범위에 포함되지 않습니다.",
+    ),
+    "predictAgeRange": MessageLookupByLibrary.simpleMessage("대로 추정됩니다."),
+    "savePic": MessageLookupByLibrary.simpleMessage("결과 이미지 저장"),
+    "savePicMsg": MessageLookupByLibrary.simpleMessage("갤러리에 저장되었습니다."),
+    "selectAgainPic": MessageLookupByLibrary.simpleMessage("사진 다시 선택하기"),
+    "selectPicture": MessageLookupByLibrary.simpleMessage("사진을 선택해주세요."),
+    "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(터치하여 선택)"),
+    "specificAgeButton": MessageLookupByLibrary.simpleMessage(
+      "구체적인 나이를 알고 싶으신가요?",
+    ),
+    "subTitle": MessageLookupByLibrary.simpleMessage("AI 기반 나이 추정 서비스"),
+    "wiseSayingButton": MessageLookupByLibrary.simpleMessage("시간과 관련된 명언 보기"),
+    "wiseSaying_1": MessageLookupByLibrary.simpleMessage(
+      "사람은 나이를 먹는 것이 아니라, 좋은 포도주처럼 익어가는 것이다.",
+    ),
+    "wiseSaying_10": MessageLookupByLibrary.simpleMessage(
+      "우리는 살아있는 순간들을 세는 것이 아니라, 그 순간들을 얼마나 의미 있게 보냈는가로 인생의 길이를 잰다.",
+    ),
+    "wiseSaying_11": MessageLookupByLibrary.simpleMessage(
+      "삶의 한 페이지가 끝나면, 또 다른 페이지가 시작된다. 나이를 먹는다는 것은 새로운 장을 시작하는 일이다.",
+    ),
+    "wiseSaying_12": MessageLookupByLibrary.simpleMessage(
+      "나이는 숫자에 불과하다. 중요한 것은 당신이 어떻게 살아가느냐이다.",
+    ),
+    "wiseSaying_13": MessageLookupByLibrary.simpleMessage(
+      "젊음은 인생의 한 시기지만, 늙음은 마음의 상태다.",
+    ),
+    "wiseSaying_14": MessageLookupByLibrary.simpleMessage(
+      "세월은 본래 길건만 바쁜 자는 스스로 줄이고, 천지는 본래 넓건만 천한 자는 스스로 좁힌다.",
+    ),
+    "wiseSaying_15": MessageLookupByLibrary.simpleMessage(
+      "모든 사람은 자기에게 주어진 인생의 시간을 어떻게 노력했느냐에 따라 자신의 장래가 결정된다.",
+    ),
+    "wiseSaying_16": MessageLookupByLibrary.simpleMessage(
+      "미래를 신뢰하지 마라, 죽은 과거는 묻어버려라, 그리고 살아있는 현재에 행동하라.",
+    ),
+    "wiseSaying_17": MessageLookupByLibrary.simpleMessage(
+      "사람들은 금전을 시간보다 중히 여기지만, 그로 인해 잃어버린 시간은 금전으로 살 수 없다.",
+    ),
+    "wiseSaying_18": MessageLookupByLibrary.simpleMessage(
+      "낭비한 시간에 대한 후회는 더 큰 시간 낭비이다.",
+    ),
+    "wiseSaying_19": MessageLookupByLibrary.simpleMessage("일 분 전만큼 먼 시간은 없다."),
+    "wiseSaying_2": MessageLookupByLibrary.simpleMessage(
+      "늙어가는 것은 의무지만, 성장하는 것은 선택이다.",
+    ),
+    "wiseSaying_20": MessageLookupByLibrary.simpleMessage(
+      "시간을 지배할 줄 아는 사람은 인생을 지배할 줄 아는 사람이다.",
+    ),
+    "wiseSaying_21": MessageLookupByLibrary.simpleMessage(
+      "가장 바쁜 사람이 가장 많은 시간을 갖는다. 부지런히 노력하는 사람이 결국 많은 대가를 얻는다.",
+    ),
+    "wiseSaying_22": MessageLookupByLibrary.simpleMessage(
+      "세월은 누구에게나 공평하게 주어진 자본금이다. 이 자본을 잘 이용한 사람에겐 승리가 있다.",
+    ),
+    "wiseSaying_23": MessageLookupByLibrary.simpleMessage(
+      "시간은 우리를 변화시키지 않는다. 시간은 단지 우리를 펼쳐 보일 뿐이다.",
+    ),
+    "wiseSaying_24": MessageLookupByLibrary.simpleMessage(
+      "사람은 40이 지나면 자신의 얼굴에 책임을 져야 한다.",
+    ),
+    "wiseSaying_25": MessageLookupByLibrary.simpleMessage(
+      "나이가 들수록 사람은 기쁨은 감소하지만 관심은 증가된다.",
+    ),
+    "wiseSaying_26": MessageLookupByLibrary.simpleMessage(
+      "우리는 늙어서 놀기를 멈추는 것이 아니라, 놀기를 멈추기 때문에 늙는 것이다.",
+    ),
+    "wiseSaying_27": MessageLookupByLibrary.simpleMessage(
+      "나이를 먹는다고 해서 현명해지는 것은 아니다. 다만, 조심성이 많아질 뿐이다.",
+    ),
+    "wiseSaying_28": MessageLookupByLibrary.simpleMessage(
+      "젊음은 자연의 선물이고, 나이는 예술 작품이다.",
+    ),
+    "wiseSaying_29": MessageLookupByLibrary.simpleMessage(
+      "주름살은 미소가 있었던 곳을 알려주는 흔적일 뿐이다.",
+    ),
+    "wiseSaying_3": MessageLookupByLibrary.simpleMessage(
+      "시간을 소중히 여겨라, 왜냐하면 인생을 만들어 내는 재료가 바로 시간이기 때문이다.",
+    ),
+    "wiseSaying_30": MessageLookupByLibrary.simpleMessage(
+      "나이 드는 것의 가장 좋은 점은, 당신이 겪어온 다른 모든 나이들을 잃지 않는다는 것이다.",
+    ),
+    "wiseSaying_4": MessageLookupByLibrary.simpleMessage(
+      "나이는 우리가 가진 것이 아니라, 우리가 만들어 가는 것이다.",
+    ),
+    "wiseSaying_5": MessageLookupByLibrary.simpleMessage(
+      "우리는 나이를 먹을수록 잃는 것이 아니라, 얻는 것이 더 많다. 지혜와 경험, 그리고 평온함이다.",
+    ),
+    "wiseSaying_6": MessageLookupByLibrary.simpleMessage(
+      "시간을 낭비하는 것은 가장 큰 죄악이다. 그 시간으로 삶을 창조할 수 있었기 때문이다.",
+    ),
+    "wiseSaying_7": MessageLookupByLibrary.simpleMessage(
+      "젊어서는 배우고, 늙어서는 이해하라.",
+    ),
+    "wiseSaying_8": MessageLookupByLibrary.simpleMessage(
+      "가장 중요한 것은 시간을 어떻게 쓸 것인가를 결정하는 것이다.",
+    ),
+    "wiseSaying_9": MessageLookupByLibrary.simpleMessage(
+      "나이가 들수록 세상은 더욱 신비롭고 아름답게 보이기 시작한다.",
+    ),
   };
 }
