@@ -22,19 +22,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "appTitle": MessageLookupByLibrary.simpleMessage("내가 몇 살이더라?"),
     "cancel": MessageLookupByLibrary.simpleMessage("취소"),
-    "dark": MessageLookupByLibrary.simpleMessage("다크"),
     "delete": MessageLookupByLibrary.simpleMessage("삭제"),
-    "deleteDialogDesc": MessageLookupByLibrary.simpleMessage(
-      "선택한 {텍스트에 외부변수 넣고 싶을떄}을 삭제할까요??",
-    ),
-    "deleteDialogSuccessToast": MessageLookupByLibrary.simpleMessage(
-      "성공적으로 구매되었어요.",
-    ),
-    "en": MessageLookupByLibrary.simpleMessage("영어"),
-    "ko": MessageLookupByLibrary.simpleMessage("한국어"),
-    "language": MessageLookupByLibrary.simpleMessage("언어"),
-    "light": MessageLookupByLibrary.simpleMessage("라이트"),
-    "theme": MessageLookupByLibrary.simpleMessage("테마"),
   };
 }

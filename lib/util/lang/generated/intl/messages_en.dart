@@ -22,19 +22,8 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "appTitle": MessageLookupByLibrary.simpleMessage("How old am I?"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
-    "dark": MessageLookupByLibrary.simpleMessage("Dark"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
-    "deleteDialogDesc": MessageLookupByLibrary.simpleMessage(
-      "Do you want to delete the selected product?",
-    ),
-    "deleteDialogSuccessToast": MessageLookupByLibrary.simpleMessage(
-      "The selected items has been deleted.",
-    ),
-    "en": MessageLookupByLibrary.simpleMessage("English"),
-    "ko": MessageLookupByLibrary.simpleMessage("Korean"),
-    "language": MessageLookupByLibrary.simpleMessage("Language"),
-    "light": MessageLookupByLibrary.simpleMessage("Light"),
-    "theme": MessageLookupByLibrary.simpleMessage("Theme"),
   };
 }

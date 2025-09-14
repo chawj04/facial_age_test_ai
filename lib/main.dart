@@ -12,6 +12,8 @@ import 'dart:ui' as ui;
 import 'package:path_provider/path_provider.dart';
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/material.dart';
+import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 
 void main() {
   runApp(const MyApp());
@@ -30,10 +32,8 @@ class MyApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate, // 위젯들의 기본 텍스트 방향 등을 지원.
         GlobalCupertinoLocalizations.delegate, // iOS 스타일 위젯들의 현지화를 지원.
       ],
-      supportedLocales:
-          S.delegate.supportedLocales, // .arb 파일에 정의된 모든 언어 목록을 지원.
-
-      title: '몇 살처럼 보일까?',
+      supportedLocales: [Locale('en'), Locale('ko'), Locale('ja')],
+      title: 'How old am I?', // 앱내부 식별용도
       theme: ThemeData(
         useMaterial3: true,
         // colorScheme: ColorScheme.fromSeed(
@@ -113,7 +113,8 @@ class IntroScreen extends StatelessWidget {
 
                   // 제목
                   Text(
-                    '몇 살처럼 보일까?',
+                    // '몇 살처럼 보일까?',
+                    S.of(context)!.appTitle,
                     style: theme.textTheme.headlineLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: theme.colorScheme.onSurface,

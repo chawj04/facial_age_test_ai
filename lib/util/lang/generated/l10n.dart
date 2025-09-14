@@ -54,34 +54,9 @@ class S {
     return Localizations.of<S>(context, S);
   }
 
-  /// `Theme`
-  String get theme {
-    return Intl.message('Theme', name: 'theme', desc: '', args: []);
-  }
-
-  /// `Light`
-  String get light {
-    return Intl.message('Light', name: 'light', desc: '', args: []);
-  }
-
-  /// `Dark`
-  String get dark {
-    return Intl.message('Dark', name: 'dark', desc: '', args: []);
-  }
-
-  /// `Language`
-  String get language {
-    return Intl.message('Language', name: 'language', desc: '', args: []);
-  }
-
-  /// `English`
-  String get en {
-    return Intl.message('English', name: 'en', desc: '', args: []);
-  }
-
-  /// `Korean`
-  String get ko {
-    return Intl.message('Korean', name: 'ko', desc: '', args: []);
+  /// `How old am I?`
+  String get appTitle {
+    return Intl.message('How old am I?', name: 'appTitle', desc: '', args: []);
   }
 
   /// `Delete`
@@ -92,26 +67,6 @@ class S {
   /// `Cancel`
   String get cancel {
     return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
-  }
-
-  /// `Do you want to delete the selected product?`
-  String get deleteDialogDesc {
-    return Intl.message(
-      'Do you want to delete the selected product?',
-      name: 'deleteDialogDesc',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `The selected items has been deleted.`
-  String get deleteDialogSuccessToast {
-    return Intl.message(
-      'The selected items has been deleted.',
-      name: 'deleteDialogSuccessToast',
-      desc: '',
-      args: [],
-    );
   }
 }
 

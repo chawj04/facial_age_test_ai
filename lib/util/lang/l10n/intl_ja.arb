@@ -1,11 +1,6 @@
 {
   "@@locale": "ja",
-  "theme": "Theme",
-  "light": "Light",
-  "dark": "Dark",
-  "language": "Language",
-  "en": "English",
-  "ko": "Korean",
+  "appTitle": "私は何歳だっけ？",
   "delete": "削除",
   "cancel": "Cancel",
   "deleteDialogDesc": "選択した商品を削除しますか？",
