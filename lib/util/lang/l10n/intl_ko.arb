@@ -1,0 +1,13 @@
+{
+  "@@locale": "ko",
+  "theme": "테마",
+  "light": "라이트",
+  "dark": "다크",
+  "language": "언어",
+  "en": "영어",
+  "ko": "한국어",
+  "delete": "삭제",
+  "cancel": "취소",
+  "deleteDialogDesc": "선택한 {텍스트에 외부변수 넣고 싶을떄}을 삭제할까요??",
+  "deleteDialogSuccessToast": "성공적으로 구매되었어요."
+}

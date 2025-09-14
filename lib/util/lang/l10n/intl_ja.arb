@@ -1,0 +1,13 @@
+{
+  "@@locale": "ja",
+  "theme": "Theme",
+  "light": "Light",
+  "dark": "Dark",
+  "language": "Language",
+  "en": "English",
+  "ko": "Korean",
+  "delete": "削除",
+  "cancel": "Cancel",
+  "deleteDialogDesc": "選択した商品を削除しますか？",
+  "deleteDialogSuccessToast": "選択した項目を削除しました。"
+}

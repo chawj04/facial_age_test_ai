@@ -1,4 +1,6 @@
+import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
@@ -21,6 +23,16 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      // 다국어 설정
+      localizationsDelegates: const [
+        S.delegate, // S.delegate를 통해 .arb 파일의 현지화된 문자열에 접근.
+        GlobalMaterialLocalizations.delegate, // Material Design 위젯들의 현지화를 지원.
+        GlobalWidgetsLocalizations.delegate, // 위젯들의 기본 텍스트 방향 등을 지원.
+        GlobalCupertinoLocalizations.delegate, // iOS 스타일 위젯들의 현지화를 지원.
+      ],
+      supportedLocales:
+          S.delegate.supportedLocales, // .arb 파일에 정의된 모든 언어 목록을 지원.
+
       title: '몇 살처럼 보일까?',
       theme: ThemeData(
         useMaterial3: true,
@@ -327,7 +339,10 @@ class _FaceRecognitionAppState extends State<FaceRecognitionApp> {
       ];
 
       final random = Random();
-      final randomDigit = random.nextInt(10);
+      // final randomDigit = random.nextInt(10);
+      final randomDigit = (random.nextInt(10) < 2)
+          ? random.nextInt(2) + 8
+          : random.nextInt(6) + 2;
 
       setState(() {
         _isLoading = false; // 로딩 종료
@@ -342,7 +357,7 @@ class _FaceRecognitionAppState extends State<FaceRecognitionApp> {
           } else if (confidence > 0.4) {
             final decade = int.parse(ageGroups[maxIndex].substring(0, 2));
             final estimatedAge = decade + randomDigit;
-            _resultText = "${ageGroups[maxIndex]}로 추정됩니다."; // 문구 변경
+            _resultText = "${ageGroups[maxIndex]}로 추정됩니다.";
             _agePopupText = "$estimatedAge살";
           } else {
             _resultText = "사진을 다시 선택해주세요! \n얼굴을 인식할 수 없습니다.";
