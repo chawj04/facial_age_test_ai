@@ -37,6 +37,8 @@
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
+		<key>NSAllowsLocalNetworking</key>
+		<false/>
 	</dict>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Access to your photo gallery is required to select a picture for age analysis. The selected photo is processed only on your device and is not transmitted externally.</string>

@@ -84,7 +84,7 @@ class ImageService {
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white),
                 ),
-                const SizedBox(width: 8), // 텍스트와 버튼 사이에 여백 추가
+                const SizedBox(width: 20), // 텍스트와 버튼 사이에 여백 추가
                 ElevatedButton(
                   onPressed: () => openAppSettings(),
                   style: ElevatedButton.styleFrom(
