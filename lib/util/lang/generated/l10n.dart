@@ -244,6 +244,21 @@ class S {
     return Intl.message('Confirm', name: 'confirm', desc: '', args: []);
   }
 
+  /// `Settings`
+  String get openSetting {
+    return Intl.message('Settings', name: 'openSetting', desc: '', args: []);
+  }
+
+  /// `To save the image to the gallery, \npermission is required.`
+  String get permitMsg {
+    return Intl.message(
+      'To save the image to the gallery, \npermission is required.',
+      name: 'permitMsg',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `This app does not analyze inappropriate content (e.g., adult, violent, or hateful) for user safety. `
   String get warning {
     return Intl.message(

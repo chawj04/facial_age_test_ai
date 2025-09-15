@@ -40,6 +40,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "mainCaution": MessageLookupByLibrary.simpleMessage(
       "*お写真は端末で処理され、他には保存されません。",
     ),
+    "openSetting": MessageLookupByLibrary.simpleMessage("設定を開く"),
+    "permitMsg": MessageLookupByLibrary.simpleMessage(
+      "画像をギャラリーに保存するには、\n権限が必要です。",
+    ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "別の写真を選んでください。 \n\n乳幼児の年齢は推定できません。",
     ),

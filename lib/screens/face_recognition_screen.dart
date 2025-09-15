@@ -132,6 +132,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     await ImageService.takeScreenshotAndSave(_screenshotKey, context);
   }
 
+
   // 정보 다이얼로그 표시
   void _showInfoDialog(BuildContext context) {
     showDialog(
@@ -156,7 +157,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
           ),
           actions: <Widget>[
             Row(
-              mainAxisAlignment: MainAxisAlignment.center, // 이 부분이 핵심입니다.
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 TextButton(
                   child: Text(

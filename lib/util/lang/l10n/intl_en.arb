@@ -21,6 +21,8 @@
   "plsAnotherPicForBaby": "Please select a different photo. \n\nInfant and toddler ages are not estimated.",
   "plsAnotherPicForEtc": "Please select a different photo.",
   "confirm": "Confirm",
+  "openSetting": "Settings",
+  "permitMsg": "To save the image to the gallery, \npermission is required.",
   "warning": "This app does not analyze inappropriate content (e.g., adult, violent, or hateful) for user safety. ",
   "adviceMsg": "For a more accurate age estimate, please crop or zoom in on the face in your photo.",
   "wiseSaying_1": "We do not grow old. We grow riper.",

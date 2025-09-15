@@ -42,6 +42,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "mainCaution": MessageLookupByLibrary.simpleMessage(
       "*Photos are processed on device only.",
     ),
+    "openSetting": MessageLookupByLibrary.simpleMessage("Settings"),
+    "permitMsg": MessageLookupByLibrary.simpleMessage(
+      "To save the image to the gallery, \npermission is required.",
+    ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "Please select a different photo. \n\nInfant and toddler ages are not estimated.",
     ),

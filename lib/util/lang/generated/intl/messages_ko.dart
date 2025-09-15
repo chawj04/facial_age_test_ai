@@ -42,6 +42,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "mainCaution": MessageLookupByLibrary.simpleMessage(
       "*사진은 기기에서만 처리되며 별도로 저장되지 않습니다.",
     ),
+    "openSetting": MessageLookupByLibrary.simpleMessage("설정 열기"),
+    "permitMsg": MessageLookupByLibrary.simpleMessage(
+      "갤러리에 이미지를 저장하려면 \n권한이 필요합니다.",
+    ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "사진을 다시 선택해주세요. \n\n영유아의 나이는 추정되지 않습니다.",
     ),

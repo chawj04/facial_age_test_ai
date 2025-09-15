@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'dart:ui' as ui;
 import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class ImageService {
   // 스크린샷을 찍고 갤러리에 저장하는 함수
@@ -30,6 +31,30 @@ class ImageService {
 
         if (result['isSuccess'] == true) {
           if (context.mounted) {
+            // iOS 제한된 접근 상태 체크
+            if (Platform.isIOS) {
+              var status = await Permission.photos.status;
+              if (status.isLimited) {
+                // 제한된 접근용 메시지
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      'Only selected photos are accessible.\nYou can find the newly saved screenshot in your gallery.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                    backgroundColor: Color.fromARGB(255, 255, 165, 0), // 주황색
+                    duration: Duration(seconds: 4),
+                  ),
+                );
+                return;
+              }
+            }
+
+            // 기존 성공 메시지 (승인됨 상태)
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
@@ -42,16 +67,43 @@ class ImageService {
             );
           }
         } else {
-          throw Exception('Failed to save to gallery.');
+          throw Exception(S.of(context)!.permitMsg);
         }
       }
     } catch (e) {
-      print('Screenshot save error.: $e');
+      // print('Screenshot save error.: $e');
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Screenshot save error.: $e'),
-            backgroundColor: Colors.red,
+            content: Row(
+              mainAxisAlignment: MainAxisAlignment.center, // 가로 중앙 정렬
+              children: [
+                const SizedBox(width: 30),
+                Text(
+                  S.of(context)!.permitMsg, //갤러리에 이미지를 저장하려면 권한이 필요합니다
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white),
+                ),
+                const SizedBox(width: 8), // 텍스트와 버튼 사이에 여백 추가
+                ElevatedButton(
+                  onPressed: () => openAppSettings(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: Colors.black,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7.5,
+                      vertical: 6,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Text(S.of(context)!.openSetting), // 설정 열기
+                ),
+              ],
+            ),
+            backgroundColor: const Color.fromARGB(255, 235, 128, 14),
+            duration: const Duration(seconds: 5),
           ),
         );
       }
