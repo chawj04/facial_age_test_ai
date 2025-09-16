@@ -29,6 +29,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage(
       "KI analysiert Ihr Gesicht...",
     ),
+    "allowFileSize": MessageLookupByLibrary.simpleMessage(
+      "Die Dateigröße ist zu groß. Maximal 10MB sind erlaubt.",
+    ),
+    "allowFiles": MessageLookupByLibrary.simpleMessage(
+      "Nur JPG-, JPEG- und PNG-Dateien sind zulässig.",
+    ),
     "appTitle": MessageLookupByLibrary.simpleMessage("Wie alt bin ich?"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
       "*Das trainierte KI-Modell wird verwendet, \ndas Foto wird daher nicht gespeichert.",
@@ -37,7 +43,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
       "Die Ergebnisse dienen nur als Referenz \nund können von der Realität abweichen. \n\n(Nicht für medizinische Zwecke geeignet)",
     ),
+    "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
+      "Während der Bildanalyse ist ein Fehler aufgetreten. Bitte wählen Sie ein anderes Bild aus.",
+    ),
+    "errorModelLoad": MessageLookupByLibrary.simpleMessage(
+      "Das Laden des KI-Modells ist fehlgeschlagen. Bitte starten Sie die App neu.",
+    ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("Geschätztes Alter"),
+    "invalidFile": MessageLookupByLibrary.simpleMessage("Ungültige Bilddatei."),
+    "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
+      "Ungültiges Bildformat. Bitte wählen Sie eine gültige JPG- oder PNG-Datei aus.",
+    ),
     "mainButton": MessageLookupByLibrary.simpleMessage(
       "Mein Gesichtsalter schätzen",
     ),

@@ -1,10 +1,12 @@
 import 'package:tflite_flutter/tflite_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:image/image.dart' as img;
 import 'dart:math';
+import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 
 class TFLiteService {
   late Interpreter _interpreter;
@@ -22,8 +24,10 @@ class TFLiteService {
       return "AI model is ready!";
     } catch (e) {
       _isModelLoaded = false;
-      print("Failed to load model: $e");
-      return "Failed to load model: $e";
+      if (kDebugMode) {
+        print("Failed to load model: $e");
+      }
+      return S.of(context)!.errorModelLoad;
     }
   }
 
@@ -59,7 +63,9 @@ class TFLiteService {
       _interpreter.runForMultipleInputs(inputs, outputs);
 
       final List<double> output = outputData.buffer.asFloat32List();
-      print("Model output: $output");
+      if (kDebugMode) {
+        print("Model output: $output");
+      }
 
       final int maxIndex = output.indexOf(
         output.reduce((a, b) => a > b ? a : b),
@@ -91,15 +97,17 @@ class TFLiteService {
         'randomDigit': randomDigit,
       };
     } catch (e) {
-      print("Recognition error: $e");
-      throw Exception("Recognition error: $e");
+      if (kDebugMode) {
+        print("Recognition error: $e");
+      }
+      throw Exception(S.of(context)!.errorImageAnalysis);
     }
   }
 
   // 이미지를 모델이 요구하는 형식으로 전처리합니다.
   Future<Float32List> _preProcessImage(File imageFile) async {
     final rawImage = img.decodeImage(imageFile.readAsBytesSync());
-    if (rawImage == null) throw Exception("Failed to decode image.");
+    if (rawImage == null) throw Exception("Please select another image.");
 
     final resizedImage = img.copyResize(rawImage, width: 224, height: 224);
 

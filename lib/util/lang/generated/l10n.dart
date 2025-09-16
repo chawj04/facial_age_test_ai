@@ -578,6 +578,66 @@ class S {
       args: [],
     );
   }
+
+  /// `Only JPG, JPEG, and PNG files are allowed.`
+  String get allowFiles {
+    return Intl.message(
+      'Only JPG, JPEG, and PNG files are allowed.',
+      name: 'allowFiles',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `File size too large. Maximum 10MB allowed.`
+  String get allowFileSize {
+    return Intl.message(
+      'File size too large. Maximum 10MB allowed.',
+      name: 'allowFileSize',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid image file.`
+  String get invalidFile {
+    return Intl.message(
+      'Invalid image file.',
+      name: 'invalidFile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid image format. Please select a valid JPG or PNG file.`
+  String get invalidImageFormat {
+    return Intl.message(
+      'Invalid image format. Please select a valid JPG or PNG file.',
+      name: 'invalidImageFormat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to load AI model. Please restart the app.`
+  String get errorModelLoad {
+    return Intl.message(
+      'Failed to load AI model. Please restart the app.',
+      name: 'errorModelLoad',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `An error occurred during image analysis. Please select another image.`
+  String get errorImageAnalysis {
+    return Intl.message(
+      'An error occurred during image analysis. Please select another image.',
+      name: 'errorImageAnalysis',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

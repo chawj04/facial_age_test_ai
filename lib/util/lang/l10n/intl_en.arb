@@ -54,5 +54,11 @@
   "wiseSaying_27": "Just because you're getting older doesn't mean you're getting wiser. You just get more cautious.",
   "wiseSaying_28": "Youth is a gift of nature, but age is a work of art.",
   "wiseSaying_29": "Wrinkles should merely indicate where smiles have been.",
-  "wiseSaying_30": "The best thing about getting older is that you don't lose all the other ages you've been."
+  "wiseSaying_30": "The best thing about getting older is that you don't lose all the other ages you've been.",
+  "allowFiles": "Only JPG, JPEG, and PNG files are allowed.",
+  "allowFileSize": "File size too large. Maximum 10MB allowed.",
+  "invalidFile": "Invalid image file.",
+  "invalidImageFormat": "Invalid image format. Please select a valid JPG or PNG file.",
+  "errorModelLoad": "Failed to load AI model. Please restart the app.",
+  "errorImageAnalysis": "An error occurred during image analysis. Please select another image."
 }

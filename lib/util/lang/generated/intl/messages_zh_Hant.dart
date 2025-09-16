@@ -27,6 +27,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "age": MessageLookupByLibrary.simpleMessage(" 歲。"),
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage("AI正在分析您的臉部..."),
+    "allowFileSize": MessageLookupByLibrary.simpleMessage("檔案大小過大。最大允許 10MB。"),
+    "allowFiles": MessageLookupByLibrary.simpleMessage(
+      "僅允許使用 JPG、JPEG 和 PNG 檔案。",
+    ),
     "appTitle": MessageLookupByLibrary.simpleMessage("我幾歲了？"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
       "*由於使用最終訓練的AI模型，\n照片不會被儲存。",
@@ -35,7 +39,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
       "結果僅供參考，\n可能與實際情況不同。\n\n(非醫療用途)",
     ),
+    "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
+      "在圖片分析期間發生錯誤。請選擇另一張圖片。",
+    ),
+    "errorModelLoad": MessageLookupByLibrary.simpleMessage(
+      "載入 AI 模型失敗。請重新啟動應用程式。",
+    ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("預估年齡"),
+    "invalidFile": MessageLookupByLibrary.simpleMessage("無效的圖片檔案。"),
+    "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
+      "無效的圖片格式。請選擇有效的 JPG 或 PNG 檔案。",
+    ),
     "mainButton": MessageLookupByLibrary.simpleMessage("分析我的臉部年齡。"),
     "mainCaution": MessageLookupByLibrary.simpleMessage("*照片僅在裝置上處理。"),
     "openSetting": MessageLookupByLibrary.simpleMessage("設定"),

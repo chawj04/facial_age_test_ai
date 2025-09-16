@@ -29,6 +29,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage(
       "Đang phân tích khuôn mặt...",
     ),
+    "allowFileSize": MessageLookupByLibrary.simpleMessage(
+      "Kích thước tệp quá lớn. Tối đa 10MB được phép.",
+    ),
+    "allowFiles": MessageLookupByLibrary.simpleMessage(
+      "Chỉ cho phép các tệp JPG, JPEG và PNG.",
+    ),
     "appTitle": MessageLookupByLibrary.simpleMessage("Tôi bao nhiêu tuổi rồi?"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
       "*Ứng dụng sử dụng mô hình AI đã được huấn luyện, \nnên ảnh không được lưu lại.",
@@ -37,7 +43,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
       "Kết quả chỉ mang tính tham khảo, \nvà có thể khác với thực tế. \n\n(Không dùng trong y tế)",
     ),
+    "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
+      "Đã xảy ra lỗi trong quá trình phân tích hình ảnh. Vui lòng chọn một hình ảnh khác.",
+    ),
+    "errorModelLoad": MessageLookupByLibrary.simpleMessage(
+      "Không thể tải mô hình AI. Vui lòng khởi động lại ứng dụng.",
+    ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("Tuổi ước tính"),
+    "invalidFile": MessageLookupByLibrary.simpleMessage(
+      "Tệp hình ảnh không hợp lệ.",
+    ),
+    "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
+      "Định dạng hình ảnh không hợp lệ. Vui lòng chọn một tệp JPG hoặc PNG hợp lệ.",
+    ),
     "mainButton": MessageLookupByLibrary.simpleMessage(
       "Phân tích tuổi khuôn mặt của tôi.",
     ),

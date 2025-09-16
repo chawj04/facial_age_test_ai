@@ -29,6 +29,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage(
       "AI is analyzing your face...",
     ),
+    "allowFileSize": MessageLookupByLibrary.simpleMessage(
+      "File size too large. Maximum 10MB allowed.",
+    ),
+    "allowFiles": MessageLookupByLibrary.simpleMessage(
+      "Only JPG, JPEG, and PNG files are allowed.",
+    ),
     "appTitle": MessageLookupByLibrary.simpleMessage("How old am I?"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
       "*The final trained AI model is used, \nso the photo is not saved.",
@@ -37,7 +43,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
       "Results are for reference only, \nand may differ from reality. \n\n(Not for medical use)",
     ),
+    "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
+      "An error occurred during image analysis. Please select another image.",
+    ),
+    "errorModelLoad": MessageLookupByLibrary.simpleMessage(
+      "Failed to load AI model. Please restart the app.",
+    ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("Estimated Age"),
+    "invalidFile": MessageLookupByLibrary.simpleMessage("Invalid image file."),
+    "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
+      "Invalid image format. Please select a valid JPG or PNG file.",
+    ),
     "mainButton": MessageLookupByLibrary.simpleMessage("Analyze My Facial Age"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
       "*Photos are processed on device only.",

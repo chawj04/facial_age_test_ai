@@ -54,5 +54,11 @@
   "wiseSaying_27": "Chỉ vì bạn già đi không có nghĩa là bạn khôn ngoan hơn. Bạn chỉ trở nên thận trọng hơn.",
   "wiseSaying_28": "Tuổi trẻ là một món quà của tự nhiên, nhưng tuổi già là một tác phẩm nghệ thuật.",
   "wiseSaying_29": "Nếp nhăn chỉ nên là dấu hiệu cho thấy nụ cười đã ở đó.",
-  "wiseSaying_30": "Điều tốt nhất khi già đi là bạn không đánh mất tất cả những độ tuổi khác mà bạn đã trải qua."
+  "wiseSaying_30": "Điều tốt nhất khi già đi là bạn không đánh mất tất cả những độ tuổi khác mà bạn đã trải qua.",
+  "allowFiles": "Chỉ cho phép các tệp JPG, JPEG và PNG.",
+  "allowFileSize": "Kích thước tệp quá lớn. Tối đa 10MB được phép.",
+  "invalidFile": "Tệp hình ảnh không hợp lệ.",
+  "invalidImageFormat": "Định dạng hình ảnh không hợp lệ. Vui lòng chọn một tệp JPG hoặc PNG hợp lệ.",
+  "errorModelLoad": "Không thể tải mô hình AI. Vui lòng khởi động lại ứng dụng.",
+  "errorImageAnalysis": "Đã xảy ra lỗi trong quá trình phân tích hình ảnh. Vui lòng chọn một hình ảnh khác."
 }

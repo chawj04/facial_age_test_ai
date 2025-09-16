@@ -54,5 +54,11 @@
   "wiseSaying_27": "El hecho de que envejezcas no significa que te vuelvas más sabio. Solo te vuelves más cauteloso.",
   "wiseSaying_28": "La juventud es un regalo de la naturaleza, pero la edad es una obra de arte.",
   "wiseSaying_29": "Las arrugas deberían solo indicar dónde han estado las sonrisas.",
-  "wiseSaying_30": "Lo mejor de envejecer es que no pierdes todas las otras edades que has tenido."
+  "wiseSaying_30": "Lo mejor de envejecer es que no pierdes todas las otras edades que has tenido.",
+  "allowFiles": "Only JPG, JPEG, and PNG files are allowed.",
+  "allowFileSize": "File size too large. Maximum 10MB allowed.",
+  "invalidFile": "Invalid image file.",
+  "invalidImageFormat": "Invalid image format. Please select a valid JPG or PNG file.",
+  "errorModelLoad": "Failed to load AI model. Please restart the app.",
+  "errorImageAnalysis": "An error occurred during image analysis. Please select another image."
 }

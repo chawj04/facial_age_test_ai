@@ -29,6 +29,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage(
       "AI가 외모를 분석 중입니다...",
     ),
+    "allowFileSize": MessageLookupByLibrary.simpleMessage(
+      "파일 크기가 너무 큽니다. 최대 10MB까지 허용됩니다.",
+    ),
+    "allowFiles": MessageLookupByLibrary.simpleMessage(
+      "JPG, JPEG, PNG 파일만 허용됩니다.",
+    ),
     "appTitle": MessageLookupByLibrary.simpleMessage("내가 몇 살이더라?"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
       "*최종 학습된 AI 모델을 사용하므로 사진은 저장되지 않습니다.",
@@ -37,7 +43,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
       "결과는 참고용이며 실제와 차이가 있을 수 있습니다.\n\n(의료 목적으로 사용 불가)",
     ),
+    "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
+      "이미지 분석 중 오류가 발생했습니다. 다른 이미지를 선택해주세요.",
+    ),
+    "errorModelLoad": MessageLookupByLibrary.simpleMessage(
+      "AI 모델을 불러오는 데 실패했습니다. 앱을 다시 시작해주세요.",
+    ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("추정 나이"),
+    "invalidFile": MessageLookupByLibrary.simpleMessage("유효하지 않은 이미지 파일입니다."),
+    "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
+      "유효하지 않은 이미지 형식입니다. 올바른 JPG 또는 PNG 파일을 선택해주세요.",
+    ),
     "mainButton": MessageLookupByLibrary.simpleMessage("나의 외모 나이 알아보기"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
       "*사진은 기기에서만 처리되며 별도로 저장되지 않습니다.",

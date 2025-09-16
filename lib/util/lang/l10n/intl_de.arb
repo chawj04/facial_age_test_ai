@@ -54,5 +54,11 @@
   "wiseSaying_27": "Nur weil man älter wird, wird man nicht unbedingt weiser. Man wird nur vorsichtiger.",
   "wiseSaying_28": "Jugend ist ein Geschenk der Natur, aber das Alter ist ein Kunstwerk.",
   "wiseSaying_29": "Falten sollten lediglich anzeigen, wo die Lächeln waren.",
-  "wiseSaying_30": "Das Beste am Älterwerden ist, dass man die anderen Alter, die man war, nicht verliert."
+  "wiseSaying_30": "Das Beste am Älterwerden ist, dass man die anderen Alter, die man war, nicht verliert.",
+  "allowFiles": "Nur JPG-, JPEG- und PNG-Dateien sind zulässig.",
+  "allowFileSize": "Die Dateigröße ist zu groß. Maximal 10MB sind erlaubt.",
+  "invalidFile": "Ungültige Bilddatei.",
+  "invalidImageFormat": "Ungültiges Bildformat. Bitte wählen Sie eine gültige JPG- oder PNG-Datei aus.",
+  "errorModelLoad": "Das Laden des KI-Modells ist fehlgeschlagen. Bitte starten Sie die App neu.",
+  "errorImageAnalysis": "Während der Bildanalyse ist ein Fehler aufgetreten. Bitte wählen Sie ein anderes Bild aus."
 }

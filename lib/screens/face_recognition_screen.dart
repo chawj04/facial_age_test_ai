@@ -48,8 +48,91 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     final pickedFile = await picker.pickImage(source: ImageSource.gallery);
     if (pickedFile == null) return;
 
+    // 이미지 보안 검증
+    final imageFile = File(pickedFile.path);
+
+    // 1. 파일 확장자 검증
+    final extension = imageFile.path.toLowerCase().split('.').last;
+    if (!['jpg', 'jpeg', 'png'].contains(extension)) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              S.of(context)!.allowFiles,
+              style: TextStyle(color: Colors.white),
+            ),
+            backgroundColor: Colors.red,
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+      return;
+    }
+
+    // 2. 파일 크기 검증 (최대 10MB)
+    final fileSize = await imageFile.length();
+    const maxSize = 10 * 1024 * 1024; // 10MB
+    if (fileSize > maxSize) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              S.of(context)!.allowFileSize,
+              style: TextStyle(color: Colors.white),
+            ),
+            backgroundColor: Colors.red,
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+      return;
+    }
+
+    // 3. 파일 헤더 검증
+    final bytes = await imageFile.readAsBytes();
+    if (bytes.length < 8) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              S.of(context)!.invalidFile,
+              style: TextStyle(color: Colors.white),
+            ),
+            backgroundColor: Colors.red,
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+      return;
+    }
+
+    // PNG 헤더 검증 (89 50 4E 47)
+    bool isValidPNG =
+        bytes[0] == 0x89 &&
+        bytes[1] == 0x50 &&
+        bytes[2] == 0x4E &&
+        bytes[3] == 0x47;
+    // JPEG 헤더 검증 (FF D8 FF)
+    bool isValidJPEG = bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF;
+
+    if (!isValidPNG && !isValidJPEG) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              S.of(context)!.invalidImageFormat,
+              style: TextStyle(color: Colors.white),
+            ),
+            backgroundColor: Colors.red,
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+      return;
+    }
+
     setState(() {
-      _image = File(pickedFile.path);
+      _image = imageFile;
       _resultText = 'Recognizing...';
       _isLoading = true; // 로딩 시작
       _loadingProgress = 0.0;
@@ -102,13 +185,14 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             _agePopupText = null;
           }
         } else {
-          _resultText = "Recognition error: The predicted index is invalid.";
+          _resultText = "${S.of(context)!.errorImageAnalysis}";
           _agePopupText = null;
         }
       });
     } catch (e) {
       setState(() {
-        _resultText = "Recognition error: $e";
+        _resultText = "${S.of(context)!.errorImageAnalysis}";
+        ;
         _isLoading = false;
       });
     }

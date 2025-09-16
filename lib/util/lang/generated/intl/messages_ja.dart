@@ -27,6 +27,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "age": MessageLookupByLibrary.simpleMessage("歳"),
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage("AIが顔を分析中です..."),
+    "allowFileSize": MessageLookupByLibrary.simpleMessage(
+      "ファイルサイズが大きすぎます。最大10MBまで許可されています。",
+    ),
+    "allowFiles": MessageLookupByLibrary.simpleMessage(
+      "JPG, JPEG, PNGファイルのみ許可されています。",
+    ),
     "appTitle": MessageLookupByLibrary.simpleMessage("私は何歳だっけ？"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
       "*最終的に学習されたAIモデルを使用するため、\n写真が保存されることはありません。",
@@ -35,7 +41,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
       "結果は参考としてご利用ください。               \n\n(医療用ではありません)",
     ),
+    "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
+      "画像分析中にエラーが発生しました。別の画像を選択してください。",
+    ),
+    "errorModelLoad": MessageLookupByLibrary.simpleMessage(
+      "AIモデルの読み込みに失敗しました。アプリを再起動してください。",
+    ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("推定年齢"),
+    "invalidFile": MessageLookupByLibrary.simpleMessage("無効な画像ファイルです。"),
+    "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
+      "無効な画像形式です。有効なJPGまたはPNGファイルを選択してください。",
+    ),
     "mainButton": MessageLookupByLibrary.simpleMessage("顔年齢を診断する"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
       "*お写真は端末で処理され、他には保存されません。",

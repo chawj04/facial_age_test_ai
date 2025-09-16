@@ -54,5 +54,11 @@
   "wiseSaying_27": "年紀變大不代表變得更聰明，只會變得更謹慎。",
   "wiseSaying_28": "青春是天賜的禮物，而年齡是藝術品。",
   "wiseSaying_29": "皺紋理應只是微笑留下的痕跡。",
-  "wiseSaying_30": "變老最棒的事，是你不會失去曾有過的所有年齡。"
+  "wiseSaying_30": "變老最棒的事，是你不會失去曾有過的所有年齡。",
+  "allowFiles": "僅允許使用 JPG、JPEG 和 PNG 檔案。",
+  "allowFileSize": "檔案大小過大。最大允許 10MB。",
+  "invalidFile": "無效的圖片檔案。",
+  "invalidImageFormat": "無效的圖片格式。請選擇有效的 JPG 或 PNG 檔案。",
+  "errorModelLoad": "載入 AI 模型失敗。請重新啟動應用程式。",
+  "errorImageAnalysis": "在圖片分析期間發生錯誤。請選擇另一張圖片。"
 }
