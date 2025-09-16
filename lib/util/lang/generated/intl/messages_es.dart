@@ -30,10 +30,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Analizando tu rostro...",
     ),
     "allowFileSize": MessageLookupByLibrary.simpleMessage(
-      "File size too large. Maximum 10MB allowed.",
+      "El tamaño del archivo es demasiado grande. Se permite un máximo de 10MB.",
     ),
     "allowFiles": MessageLookupByLibrary.simpleMessage(
-      "Only JPG, JPEG, and PNG files are allowed.",
+      "Solo se permiten archivos JPG, JPEG y PNG.",
     ),
     "appTitle": MessageLookupByLibrary.simpleMessage("¿Cuántos años tengo?"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
@@ -44,15 +44,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "Los resultados son solo de referencia \ny pueden diferir de la realidad. \n\n(No para uso médico)",
     ),
     "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
-      "An error occurred during image analysis. Please select another image.",
+      "Ocurrió un error durante el análisis de la imagen. Por favor, selecciona otra imagen.",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "Failed to load AI model. Please restart the app.",
+      "No se pudo cargar el modelo de IA. Por favor, reinicia la aplicación.",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("Edad estimada"),
-    "invalidFile": MessageLookupByLibrary.simpleMessage("Invalid image file."),
+    "invalidFile": MessageLookupByLibrary.simpleMessage(
+      "Archivo de imagen no válido.",
+    ),
     "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
-      "Invalid image format. Please select a valid JPG or PNG file.",
+      "Formato de imagen no válido. Por favor, selecciona un archivo JPG o PNG válido.",
     ),
     "mainButton": MessageLookupByLibrary.simpleMessage(
       "Analizar mi edad facial",
