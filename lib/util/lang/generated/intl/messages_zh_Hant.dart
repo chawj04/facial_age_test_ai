@@ -27,7 +27,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "age": MessageLookupByLibrary.simpleMessage(" 歲。"),
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage("AI正在分析您的臉部..."),
-    "allowFileSize": MessageLookupByLibrary.simpleMessage("檔案大小過大。最大允許 5MB。"),
+    "allowFileSize": MessageLookupByLibrary.simpleMessage(
+      "已超過可處理的檔案大小。請選擇另一張圖片。",
+    ),
     "allowFiles": MessageLookupByLibrary.simpleMessage(
       "僅允許使用 JPG、JPEG 和 PNG 檔案。",
     ),

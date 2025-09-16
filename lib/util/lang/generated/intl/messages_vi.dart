@@ -30,7 +30,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Đang phân tích khuôn mặt...",
     ),
     "allowFileSize": MessageLookupByLibrary.simpleMessage(
-      "Kích thước tệp quá lớn. Tối đa 5MB được phép.",
+      "Đã vượt quá dung lượng xử lý. \nVui lòng chọn một hình ảnh khác.",
     ),
     "allowFiles": MessageLookupByLibrary.simpleMessage(
       "Chỉ cho phép các tệp JPG, JPEG và PNG.",

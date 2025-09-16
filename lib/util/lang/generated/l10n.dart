@@ -589,10 +589,10 @@ class S {
     );
   }
 
-  /// `File size too large. Maximum 5MB allowed.`
+  /// `The maximum file size has been exceeded. \nPlease select a new image.`
   String get allowFileSize {
     return Intl.message(
-      'File size too large. Maximum 5MB allowed.',
+      'The maximum file size has been exceeded. \nPlease select a new image.',
       name: 'allowFileSize',
       desc: '',
       args: [],

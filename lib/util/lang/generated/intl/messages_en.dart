@@ -30,7 +30,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "AI is analyzing your face...",
     ),
     "allowFileSize": MessageLookupByLibrary.simpleMessage(
-      "File size too large. Maximum 5MB allowed.",
+      "The maximum file size has been exceeded. \nPlease select a new image.",
     ),
     "allowFiles": MessageLookupByLibrary.simpleMessage(
       "Only JPG, JPEG, and PNG files are allowed.",

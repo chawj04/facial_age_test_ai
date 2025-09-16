@@ -24,6 +24,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   bool _canShareScreenshot = false; // 스크린샷 공유 가능 여부를 관리하는 변수
   bool _hasViewedAge = false;
 
+  // 허용된 확장자를 정적 Set으로 정의 (성능 최적화)
+  static const Set<String> _allowedExtensions = {'jpg', 'jpeg', 'png'};
+
   // 스크린샷을 위한 GlobalKey 추가
   final GlobalKey _screenshotKey = GlobalKey();
 
@@ -45,15 +48,21 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     if (!_tfliteService.isModelLoaded || _isLoading) return;
 
     final picker = ImagePicker();
-    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    final pickedFile = await picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1024, // 최대 가로 1024px
+      maxHeight: 1024, // 최대 세로 1024px
+      imageQuality: 85, // JPEG 품질 85% (크기 vs 품질 균형)
+    );
     if (pickedFile == null) return;
 
-    // 이미지 보안 검증
-    final imageFile = File(pickedFile.path);
+    // 1. 파일 확장자 검증 (최고 성능 최적화)
+    final pickedPath = pickedFile.path.toLowerCase();
 
-    // 1. 파일 확장자 검증
-    final extension = imageFile.path.toLowerCase().split('.').last;
-    if (!['jpg', 'jpeg', 'png'].contains(extension)) {
+    // endsWith()로 직접 비교 (substring 생성 없음, 가장 일반적인 순서)
+    if (!(pickedPath.endsWith('.jpg') ||
+        pickedPath.endsWith('.png') ||
+        pickedPath.endsWith('.jpeg'))) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -69,15 +78,19 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       return;
     }
 
-    // 2. 파일 크기 검증 (최대 10MB)
-    final fileSize = await imageFile.length();
-    const maxSize = 5 * 1024 * 1024; // 5MB
-    if (fileSize > maxSize) {
+    // 이미지 보안 검증 (확장자 검증 통과 후 File 객체 생성)
+    final imageFile = File(pickedFile.path);
+
+    // 2. 파일 헤더 검증 우선 (보안 강화 - 8바이트만 읽어서 빠른 검증)
+    List<int> bytes;
+    try {
+      bytes = await imageFile.openRead(0, 8).first;
+    } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              S.of(context)!.allowFileSize,
+              S.of(context)!.invalidFile,
               style: TextStyle(color: Colors.white),
             ),
             backgroundColor: Colors.red,
@@ -87,9 +100,6 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       }
       return;
     }
-
-    // 3. 파일 헤더 검증
-    final bytes = await imageFile.readAsBytes();
     if (bytes.length < 8) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -121,6 +131,25 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
           SnackBar(
             content: Text(
               S.of(context)!.invalidImageFormat,
+              style: TextStyle(color: Colors.white),
+            ),
+            backgroundColor: Colors.red,
+            duration: Duration(seconds: 3),
+          ),
+        );
+      }
+      return;
+    }
+
+    // 3. 파일 크기 검증 (헤더 검증 통과 후)
+    final fileSize = await imageFile.length();
+    const maxSize = 0.8 * 1024 * 1024; // 0.8MB
+    if (fileSize > maxSize) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              S.of(context)!.allowFileSize,
               style: TextStyle(color: Colors.white),
             ),
             backgroundColor: Colors.red,

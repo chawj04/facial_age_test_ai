@@ -56,7 +56,7 @@
   "wiseSaying_29": "皺紋理應只是微笑留下的痕跡。",
   "wiseSaying_30": "變老最棒的事，是你不會失去曾有過的所有年齡。",
   "allowFiles": "僅允許使用 JPG、JPEG 和 PNG 檔案。",
-  "allowFileSize": "檔案大小過大。最大允許 5MB。",
+  "allowFileSize": "已超過可處理的檔案大小。請選擇另一張圖片。",
   "invalidFile": "無效的圖片檔案。",
   "invalidImageFormat": "無效的圖片格式。請選擇有效的 JPG 或 PNG 檔案。",
   "errorModelLoad": "載入 AI 模型失敗。請重新啟動應用程式。",

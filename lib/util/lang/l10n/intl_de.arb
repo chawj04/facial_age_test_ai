@@ -56,7 +56,7 @@
   "wiseSaying_29": "Falten sollten lediglich anzeigen, wo die Lächeln waren.",
   "wiseSaying_30": "Das Beste am Älterwerden ist, dass man die anderen Alter, die man war, nicht verliert.",
   "allowFiles": "Nur JPG-, JPEG- und PNG-Dateien sind zulässig.",
-  "allowFileSize": "Die Dateigröße ist zu groß. Maximal 5MB sind erlaubt.",
+  "allowFileSize": "Die maximal zulässige Dateigröße wurde überschritten. \nBitte wählen Sie ein anderes Bild aus.",
   "invalidFile": "Ungültige Bilddatei.",
   "invalidImageFormat": "Ungültiges Bildformat. Bitte wählen Sie eine gültige JPG- oder PNG-Datei aus.",
   "errorModelLoad": "Das Laden des KI-Modells ist fehlgeschlagen. Bitte starten Sie die App neu.",

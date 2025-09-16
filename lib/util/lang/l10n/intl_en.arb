@@ -56,7 +56,7 @@
   "wiseSaying_29": "Wrinkles should merely indicate where smiles have been.",
   "wiseSaying_30": "The best thing about getting older is that you don't lose all the other ages you've been.",
   "allowFiles": "Only JPG, JPEG, and PNG files are allowed.",
-  "allowFileSize": "File size too large. Maximum 5MB allowed.",
+  "allowFileSize": "The maximum file size has been exceeded. \nPlease select a new image.",
   "invalidFile": "Invalid image file.",
   "invalidImageFormat": "Invalid image format. Please select a valid JPG or PNG file.",
   "errorModelLoad": "Failed to load AI model. Please restart the app.",
