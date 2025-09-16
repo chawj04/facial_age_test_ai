@@ -49,7 +49,7 @@ class TFLiteService {
     BuildContext context,
   ) async {
     try {
-      final inputTensor = await _preProcessImage(imageFile);
+      final inputTensor = await _preProcessImage(imageFile, context);
 
       final reshapedInput = inputTensor.reshape([1, 224, 224, 3]);
 
@@ -105,9 +105,17 @@ class TFLiteService {
   }
 
   // 이미지를 모델이 요구하는 형식으로 전처리합니다.
-  Future<Float32List> _preProcessImage(File imageFile) async {
-    final rawImage = img.decodeImage(imageFile.readAsBytesSync());
-    if (rawImage == null) throw Exception("Please select another image.");
+  Future<Float32List> _preProcessImage(
+    File imageFile,
+    BuildContext context,
+  ) async {
+    img.Image? rawImage;
+    try {
+      rawImage = img.decodeImage(imageFile.readAsBytesSync());
+      if (rawImage == null) throw Exception(S.of(context)!.invalidImageFormat);
+    } catch (e) {
+      throw Exception(S.of(context)!.invalidImageFormat);
+    }
 
     final resizedImage = img.copyResize(rawImage, width: 224, height: 224);
 
