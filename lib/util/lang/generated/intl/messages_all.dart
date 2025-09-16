@@ -23,7 +23,7 @@ import 'messages_fr.dart' as messages_fr;
 import 'messages_ja.dart' as messages_ja;
 import 'messages_ko.dart' as messages_ko;
 import 'messages_vi.dart' as messages_vi;
-import 'messages_zh_TW.dart' as messages_zh_tw;
+import 'messages_zh_Hant.dart' as messages_zh_hant;
 
 typedef Future<dynamic> LibraryLoader();
 Map<String, LibraryLoader> _deferredLibraries = {
@@ -34,7 +34,7 @@ Map<String, LibraryLoader> _deferredLibraries = {
   'ja': () => new SynchronousFuture(null),
   'ko': () => new SynchronousFuture(null),
   'vi': () => new SynchronousFuture(null),
-  'zh_TW': () => new SynchronousFuture(null),
+  'zh_Hant': () => new SynchronousFuture(null),
 };
 
 MessageLookupByLibrary? _findExact(String localeName) {
@@ -53,8 +53,8 @@ MessageLookupByLibrary? _findExact(String localeName) {
       return messages_ko.messages;
     case 'vi':
       return messages_vi.messages;
-    case 'zh_TW':
-      return messages_zh_tw.messages;
+    case 'zh_Hant':
+      return messages_zh_hant.messages;
     default:
       return null;
   }

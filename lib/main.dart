@@ -34,7 +34,7 @@ class MyApp extends StatelessWidget {
         Locale('es'),
         Locale('vi'),
         // 대만(번체 중국어) 추가
-        const Locale('zh', 'TW'),
+        const Locale('zh', 'Hant'),
       ],
       title: 'How old am I?', // 앱내부 식별용도
       theme: ThemeData(
