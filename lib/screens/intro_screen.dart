@@ -30,7 +30,7 @@ class IntroScreen extends StatelessWidget {
               // mainAxisAlignment를 제거하거나 start로 변경하여 스크롤 뷰의 시작 부분에 맞춰 정렬합니다.
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                const SizedBox(height: 60), // 상단 여백 추가
+                const SizedBox(height: 50), // 상단 여백 추가
                 Container(
                   width: 180,
                   height: 180,
@@ -45,13 +45,14 @@ class IntroScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 28),
 
                 // 제목
                 Text(
                   // '내가 몇 살이더라?',
                   S.of(context)!.appTitle,
                   style: theme.textTheme.headlineLarge?.copyWith(
+                    fontSize: 31.9, // 원하는 폰트 크기로 변경
                     fontWeight: FontWeight.bold,
                     color: theme.colorScheme.onSurface,
                   ),

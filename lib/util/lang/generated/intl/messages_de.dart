@@ -78,7 +78,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "KI-basierter Service zur Altersschätzung.",
     ),
     "warning": MessageLookupByLibrary.simpleMessage(
-      "Diese App analysiert keine ungeeigneten Inhalte (z. B. Erwachsenen-, Gewalt- oder Hass-Inhalte) zur Sicherheit der Nutzer.",
+      "Diese App analysiert keine ungeeigneten Inhalte zur Sicherheit der Nutzer.",
     ),
     "wiseSayingButton": MessageLookupByLibrary.simpleMessage(
       "Zitate zum Thema Zeit ansehen.",

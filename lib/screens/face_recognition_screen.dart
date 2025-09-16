@@ -120,6 +120,8 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     BuildContext context,
   ) {
     final currentLocale = Localizations.localeOf(context).languageCode;
+    // 언어 확인!
+    // print(currentLocale);
 
     // 언어별 연령대 그룹 정의
     final Map<String, List<String>> localizedAgeGroups = {
@@ -154,6 +156,28 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         'Edad estimada: en la cincuentena', // 50s (5)
         'Edad estimada: en la sesentena', // 60s (6)
         'Edad estimada: en la setentena', // 70s (7)
+        'Childhood', // Childhood (8)
+      ],
+      'vi': [
+        'Exception', // Exception (0)
+        'Tuổi ước tính: tuổi vị thành niên', // 10대 (1)
+        'Tuổi ước tính: độ tuổi 20', // 20s (2)
+        'Tuổi ước tính: độ tuổi 30', // 30s (3)
+        'Tuổi ước tính: độ tuổi 40', // 40s (4)
+        'Tuổi ước tính: độ tuổi 50', // 50s (5)
+        'Tuổi ước tính: độ tuổi 60', // 60s (6)
+        'Tuổi ước tính: độ tuổi 70', // 70s (7)
+        'Childhood', // Childhood (8)
+      ],
+      'zh': [
+        'Exception', // Exception (0)
+        "預估年齡：十幾歲", // 10s (1)
+        "預估年齡：二十幾歲", // 20s (2)
+        "預估年齡：三十幾歲", // 30s (3)
+        "預估年齡：四十幾歲", // 40s (4)
+        "預估年齡：五十幾歲", // 50s (5)
+        "預估年齡：六十幾歲", // 60s (6)
+        "預估年齡：七十幾歲", // 70s (7)
         'Childhood', // Childhood (8)
       ],
     };
