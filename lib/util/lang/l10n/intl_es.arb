@@ -56,7 +56,7 @@
   "wiseSaying_29": "Las arrugas deberían solo indicar dónde han estado las sonrisas.",
   "wiseSaying_30": "Lo mejor de envejecer es que no pierdes todas las otras edades que has tenido.",
   "allowFiles": "Solo se permiten archivos JPG, JPEG y PNG.",
-  "allowFileSize": "El tamaño del archivo es demasiado grande. \nSe permite un máximo de 10MB.",
+  "allowFileSize": "El tamaño del archivo es demasiado grande. \nSe permite un máximo de 5MB.",
   "invalidFile": "Archivo de imagen no válido.",
   "invalidImageFormat": "Formato de imagen no válido. Por favor, selecciona un archivo JPG o PNG válido.",
   "errorModelLoad": "No se pudo cargar el modelo de IA. Por favor, reinicia la aplicación.",

@@ -56,7 +56,7 @@
   "wiseSaying_29": "주름살은 미소가 있었던 곳을 알려주는 흔적일 뿐이다.",
   "wiseSaying_30": "나이 드는 것의 가장 좋은 점은, 당신이 겪어온 다른 모든 나이들을 잃지 않는다는 것이다.",
   "allowFiles": "JPG, JPEG, PNG 파일만 허용됩니다.",
-  "allowFileSize": "파일 크기가 너무 큽니다. 최대 10MB까지 허용됩니다.",
+  "allowFileSize": "파일 크기가 너무 큽니다. 최대 5MB까지 허용됩니다.",
   "invalidFile": "유효하지 않은 이미지 파일입니다.",
   "invalidImageFormat": "유효하지 않은 이미지 형식입니다. 올바른 JPG 또는 PNG 파일을 선택해주세요.",
   "errorModelLoad": "AI 모델을 불러오는 데 실패했습니다. 앱을 다시 시작해주세요.",

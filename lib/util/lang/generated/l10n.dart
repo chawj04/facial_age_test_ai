@@ -589,10 +589,10 @@ class S {
     );
   }
 
-  /// `File size too large. Maximum 10MB allowed.`
+  /// `File size too large. Maximum 5MB allowed.`
   String get allowFileSize {
     return Intl.message(
-      'File size too large. Maximum 10MB allowed.',
+      'File size too large. Maximum 5MB allowed.',
       name: 'allowFileSize',
       desc: '',
       args: [],

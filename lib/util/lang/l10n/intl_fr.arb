@@ -56,7 +56,7 @@
   "wiseSaying_29": "Les rides ne devraient qu'indiquer où les sourires ont été.",
   "wiseSaying_30": "La meilleure chose avec le fait de vieillir, c'est qu'on ne perd pas tous les âges qu'on a eus.",
   "allowFiles": "Seuls les fichiers JPG, JPEG et PNG sont autorisés.",
-  "allowFileSize": "La taille du fichier est trop grande. 10 Mo maximum autorisé.",
+  "allowFileSize": "La taille du fichier est trop grande. 5 Mo maximum autorisé.",
   "invalidFile": "Fichier image non valide.",
   "invalidImageFormat": "Format d'image non valide. Veuillez sélectionner un fichier JPG ou PNG valide.",
   "errorModelLoad": "Échec du chargement du modèle d'IA. Veuillez redémarrer l'application.",

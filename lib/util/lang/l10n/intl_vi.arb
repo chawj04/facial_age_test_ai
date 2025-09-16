@@ -56,7 +56,7 @@
   "wiseSaying_29": "Nếp nhăn chỉ nên là dấu hiệu cho thấy nụ cười đã ở đó.",
   "wiseSaying_30": "Điều tốt nhất khi già đi là bạn không đánh mất tất cả những độ tuổi khác mà bạn đã trải qua.",
   "allowFiles": "Chỉ cho phép các tệp JPG, JPEG và PNG.",
-  "allowFileSize": "Kích thước tệp quá lớn. Tối đa 10MB được phép.",
+  "allowFileSize": "Kích thước tệp quá lớn. Tối đa 5MB được phép.",
   "invalidFile": "Tệp hình ảnh không hợp lệ.",
   "invalidImageFormat": "Định dạng hình ảnh không hợp lệ. Vui lòng chọn một tệp JPG hoặc PNG hợp lệ.",
   "errorModelLoad": "Không thể tải mô hình AI. Vui lòng khởi động lại ứng dụng.",
