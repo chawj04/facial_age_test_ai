@@ -214,7 +214,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         'Geschätztes Alter: in den Zehnern',
         'Geschätztes Alter: in den Zwanzigern',
         'Geschätztes Alter: in den Dreißigern',
-        'Geschätztes Alter: in den Vierzigerin',
+        'Geschätztes Alter: in den Vierzigern',
         'Geschätztes Alter: in den Fünfzigern',
         'Geschätztes Alter: in den Sechzigern',
         'Geschätztes Alter: in den Siebzigern',
@@ -244,7 +244,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       ],
       'vi': [
         'Exception', // Exception (0)
-        'Tuổi ước tính: tuổi vị thành niên', // 10대 (1)
+        'Tuổi ước tính: tuổi vị thành niên', // 10s (1)
         'Tuổi ước tính: độ tuổi 20', // 20s (2)
         'Tuổi ước tính: độ tuổi 30', // 30s (3)
         'Tuổi ước tính: độ tuổi 40', // 40s (4)
