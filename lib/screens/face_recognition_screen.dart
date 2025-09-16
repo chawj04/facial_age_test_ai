@@ -92,7 +92,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             final decade = int.parse(ageGroups[maxIndex].substring(0, 2));
             final estimatedAge = decade + randomDigit;
             _resultText =
-                "${ageGroups[maxIndex]}${S.of(context)!.predictAgeRange}"; //"대로 추정됩니다.",
+                // "${ageGroups[maxIndex]}${S.of(context)!.predictAgeRange}"; //"대로 추정됩니다.",
+                _resultText =
+                    "${getLocalizedAgeGroup(maxIndex, ageGroups, context)}${S.of(context)!.predictAgeRange}";
             _agePopupText = "$estimatedAge${S.of(context)!.age}"; //"살"
           } else {
             _resultText =
@@ -110,6 +112,54 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         _isLoading = false;
       });
     }
+  }
+
+  String getLocalizedAgeGroup(
+    int maxIndex,
+    List<String> ageGroups,
+    BuildContext context,
+  ) {
+    final currentLocale = Localizations.localeOf(context).languageCode;
+
+    // 언어별 연령대 그룹 정의
+    final Map<String, List<String>> localizedAgeGroups = {
+      'de': [
+        'Exception', // Exception (0)
+        'Geschätztes Alter: in den Zehnern',
+        'Geschätztes Alter: in den Zwanzigern',
+        'Geschätztes Alter: in den Dreißigern',
+        'Geschätztes Alter: in den Vierzigerin',
+        'Geschätztes Alter: in den Fünfzigern',
+        'Geschätztes Alter: in den Sechzigern',
+        'Geschätztes Alter: in den Siebzigern',
+        'Childhood', // Childhood (8)
+      ],
+      'fr': [
+        'Exception', // Exception (0)
+        'Âge estimé: dans l\'adolescence', // 10s (1)
+        'Âge estimé: dans la vingtaine', // 20s (2)
+        'Âge estimé: dans la trentaine', // 30s (3)
+        'Âge estimé: dans la quarantaine', // 40s (4)
+        'Âge estimé: dans la cinquantaine', // 50s (5)
+        'Âge estimé: dans la soixantaine', // 60s (6)
+        'Âge estimé: dans les soixante-dix ans', // 70s (7)
+        'Childhood', // Childhood (8)
+      ],
+      'es': [
+        'Exception', // Exception (0)
+        'Edad estimada: en la adolescencia', // 10s (1)
+        'Edad estimada: en la veintena', // 20s (2)
+        'Edad estimada: en la treintena', // 30s (3)
+        'Edad estimada: en la cuarentena', // 40s (4)
+        'Edad estimada: en la cincuentena', // 50s (5)
+        'Edad estimada: en la sesentena', // 60s (6)
+        'Edad estimada: en la setentena', // 70s (7)
+        'Childhood', // Childhood (8)
+      ],
+    };
+
+    // 현재 언어의 번역이 있으면 사용, 없으면 기본값(영어) 사용
+    return localizedAgeGroups[currentLocale]?[maxIndex] ?? ageGroups[maxIndex];
   }
 
   // 나이 다이얼로그 표시
@@ -131,7 +181,6 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   Future<void> _takeScreenshotAndSave() async {
     await ImageService.takeScreenshotAndSave(_screenshotKey, context);
   }
-
 
   // 정보 다이얼로그 표시
   void _showInfoDialog(BuildContext context) {

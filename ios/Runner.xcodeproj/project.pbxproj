@@ -51,6 +51,12 @@
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		3CA1AEA12E79700C00684C4C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Main.strings; sourceTree = "<group>"; };
+		3CA1AEA22E79700C00684C4C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		3CA1AEA32E79700C00684C4C /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		3CA1AEA42E79886600684C4C /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Main.strings; sourceTree = "<group>"; };
+		3CA1AEA52E79886600684C4C /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
+		3CA1AEA62E79886600684C4C /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		3CA317322E76BE62001791F1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		3CA317342E76BE81001791F1 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Main.strings; sourceTree = "<group>"; };
 		3CA317352E76BE81001791F1 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/LaunchScreen.strings; sourceTree = "<group>"; };
@@ -247,6 +253,8 @@
 				Base,
 				ko,
 				ja,
+				de,
+				fr,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
 			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
@@ -428,6 +436,8 @@
 				3CA317322E76BE62001791F1 /* en */,
 				3CA317362E76BE81001791F1 /* ko */,
 				3CA317392E76BE93001791F1 /* ja */,
+				3CA1AEA32E79700C00684C4C /* de */,
+				3CA1AEA62E79886600684C4C /* fr */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";
@@ -438,6 +448,8 @@
 				97C146FB1CF9000F007C117D /* Base */,
 				3CA317342E76BE81001791F1 /* ko */,
 				3CA317372E76BE93001791F1 /* ja */,
+				3CA1AEA12E79700C00684C4C /* de */,
+				3CA1AEA42E79886600684C4C /* fr */,
 			);
 			name = Main.storyboard;
 			sourceTree = "<group>";
@@ -448,6 +460,8 @@
 				97C147001CF9000F007C117D /* Base */,
 				3CA317352E76BE81001791F1 /* ko */,
 				3CA317382E76BE93001791F1 /* ja */,
+				3CA1AEA22E79700C00684C4C /* de */,
+				3CA1AEA52E79886600684C4C /* fr */,
 			);
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";

@@ -1,0 +1,10 @@
+/* 
+  InfoPlist.strings
+  Runner
+
+  Created by JIN on 9/14/25.
+  
+*/
+"CFBundleDisplayName" = "Quel âge ai-je ?";
+"NSPhotoLibraryUsageDescription" = "L'accès à votre galerie de photos est nécessaire pour sélectionner une photo à analyser. La photo sélectionnée est traitée uniquement sur votre appareil et n'est pas transmise à l'extérieur.";
+"NSPhotoLibraryAddUsageDescription" = "Pour enregistrer l'image du résultat dans votre galerie, vous devez autoriser l'accès à vos photos.";

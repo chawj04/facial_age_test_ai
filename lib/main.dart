@@ -25,7 +25,13 @@ class MyApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate, // 위젯들의 기본 텍스트 방향 등을 지원.
         GlobalCupertinoLocalizations.delegate, // iOS 스타일 위젯들의 현지화를 지원.
       ],
-      supportedLocales: [Locale('en'), Locale('ko'), Locale('ja')],
+      supportedLocales: [
+        Locale('en'),
+        Locale('ko'),
+        Locale('ja'),
+        Locale('de'),
+        Locale('fr'),
+      ],
       title: 'How old am I?', // 앱내부 식별용도
       theme: ThemeData(
         useMaterial3: true,
@@ -57,4 +63,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-

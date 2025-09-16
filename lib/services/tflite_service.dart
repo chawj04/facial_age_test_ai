@@ -40,7 +40,10 @@ class TFLiteService {
   }
 
   // 이미지 추론을 실행합니다.
-  Future<Map<String, dynamic>> runInference(File imageFile, BuildContext context) async {
+  Future<Map<String, dynamic>> runInference(
+    File imageFile,
+    BuildContext context,
+  ) async {
     try {
       final inputTensor = await _preProcessImage(imageFile);
 
