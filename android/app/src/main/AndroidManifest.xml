@@ -5,7 +5,7 @@
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" android:minSdkVersion="33" />
 
     <application
-        android:label="facial_age_test_ai"
+        android:label="How old am I?"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <activity
