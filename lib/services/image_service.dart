@@ -39,7 +39,7 @@ class ImageService {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
-                      'Only selected photos are accessible.\nYou can find the newly saved screenshot in your gallery.',
+                      S.of(context)!.savePicMsg,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
