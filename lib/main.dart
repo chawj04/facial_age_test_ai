@@ -3,13 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:facial_age_test_ai/screens/intro_screen.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
+  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+
+  //splash 유지
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp, // 세로 방향으로 고정
   ]);
   runApp(const MyApp());
+
+  //app 정상 호출 후 splash 삭제
+  FlutterNativeSplash.remove();
 }
 
 class MyApp extends StatelessWidget {
