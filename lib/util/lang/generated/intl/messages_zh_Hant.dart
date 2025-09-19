@@ -69,10 +69,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectAgainPic": MessageLookupByLibrary.simpleMessage("選擇另一張照片"),
     "selectPicture": MessageLookupByLibrary.simpleMessage("請選擇一張照片。"),
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(輕點以選擇)"),
-    "specificAgeButton": MessageLookupByLibrary.simpleMessage("查看具體年齡。"),
+    "specificAgeButton": MessageLookupByLibrary.simpleMessage("了解更多"),
     "subTitle": MessageLookupByLibrary.simpleMessage("AI年齡預估服務。"),
     "warning": MessageLookupByLibrary.simpleMessage("為了使用者安全，此應用程式不分析不當內容。"),
-    "wiseSayingButton": MessageLookupByLibrary.simpleMessage("查看關於時間的名言。"),
     "wiseSaying_1": MessageLookupByLibrary.simpleMessage("我們沒有變老，我們只是變得更成熟。"),
     "wiseSaying_10": MessageLookupByLibrary.simpleMessage(
       "我們衡量生命的長度，不是用年數，而是用我們所活過的每個時刻。",

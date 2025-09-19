@@ -89,17 +89,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage(
       "(Touchez pour sélectionner)",
     ),
-    "specificAgeButton": MessageLookupByLibrary.simpleMessage(
-      "Voir l\'âge précis.",
-    ),
+    "specificAgeButton": MessageLookupByLibrary.simpleMessage("En savoir plus"),
     "subTitle": MessageLookupByLibrary.simpleMessage(
       "Service d\'estimation de l\'âge par IA.",
     ),
     "warning": MessageLookupByLibrary.simpleMessage(
       "Cette application n\'analyse pas de contenu inapproprié pour votre sécurité.",
-    ),
-    "wiseSayingButton": MessageLookupByLibrary.simpleMessage(
-      "Voir les citations sur le temps.",
     ),
     "wiseSaying_1": MessageLookupByLibrary.simpleMessage(
       "Nous ne vieillissons pas. Nous mûrissons.",

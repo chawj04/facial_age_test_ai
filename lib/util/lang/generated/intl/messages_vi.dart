@@ -85,17 +85,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Vui lòng chọn một ảnh.",
     ),
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(Chạm để chọn)"),
-    "specificAgeButton": MessageLookupByLibrary.simpleMessage(
-      "Xem tuổi cụ thể.",
-    ),
+    "specificAgeButton": MessageLookupByLibrary.simpleMessage("Tìm hiểu thêm"),
     "subTitle": MessageLookupByLibrary.simpleMessage(
       "Dịch vụ ước tính tuổi dựa trên AI.",
     ),
     "warning": MessageLookupByLibrary.simpleMessage(
       "Ứng dụng này không phân tích nội dung không phù hợp để bảo đảm an toàn cho người dùng.",
-    ),
-    "wiseSayingButton": MessageLookupByLibrary.simpleMessage(
-      "Xem những câu nói hay về thời gian.",
     ),
     "wiseSaying_1": MessageLookupByLibrary.simpleMessage(
       "Chúng ta không già đi. Chúng ta trở nên chín chắn hơn.",

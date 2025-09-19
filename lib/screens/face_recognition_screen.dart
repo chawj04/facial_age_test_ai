@@ -22,7 +22,6 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   double _loadingProgress = 0.0; // 로딩 진행률을 관리하는 변수
   bool _isImageSelected = false; // 이미지 선택 상태를 관리하는 변수 추가
   bool _canShareScreenshot = false; // 스크린샷 공유 가능 여부를 관리하는 변수
-  bool _hasViewedAge = false;
 
   // 허용된 확장자를 정적 Set으로 정의 (성능 최적화)
   static const Set<String> _allowedExtensions = {'jpg', 'jpeg', 'png'};
@@ -168,7 +167,6 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       _isImageSelected = true;
       _agePopupText = null; // 새로운 이미지 선택 시 팝업 텍스트 초기화
       _canShareScreenshot = false; // 새로운 이미지 선택 시 스크린샷 공유 불가능으로 설정
-      _hasViewedAge = false; // 새 이미지 선택 시 초기화
     });
 
     // 로딩 진행률을 0.2초마다 5%씩 업데이트하여 100%까지 채웁니다.
@@ -309,7 +307,6 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         _resultText = '${S.of(context)!.estimatedAge}: $_agePopupText';
         _canShareScreenshot = true; // 모달창이 닫힌 후 스크린샷 공유 가능
         // _agePopupText = null; // 버튼이 다시 나타나지 않도록 초기화
-        _hasViewedAge = true; // 나이를 봤다고 표시
       });
     }
   }
@@ -596,31 +593,14 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                   ),
                                   if (_agePopupText != null) ...[
                                     const SizedBox(height: 12),
-                                    FilledButton.tonalIcon(
-                                      onPressed: () => _showAgeDialog(context),
-                                      icon: Icon(
-                                        _hasViewedAge
-                                            ? Icons.visibility
-                                            : Icons.visibility,
-                                        size: 15,
-                                        color: const Color.fromARGB(
-                                          255,
-                                          71,
-                                          38,
-                                          22,
-                                        ),
-                                      ),
-                                      label: Text(
-                                        _hasViewedAge
-                                            ? S
-                                                  .of(context)!
-                                                  .wiseSayingButton //"시간과 관련된 명언 보기"
-                                            : S
-                                                  .of(context)!
-                                                  .specificAgeButton, //"구체적인 나이를 알고 싶으신가요?"
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w600,
+                                    Container(
+                                      margin: const EdgeInsets.symmetric(
+                                        horizontal: 20.0,
+                                      ), // 양옆 마진
+                                      child: FilledButton.tonalIcon(
+                                        icon: const Icon(
+                                          Icons.manage_search,
+                                          size: 25,
                                           color: Color.fromARGB(
                                             255,
                                             71,
@@ -628,13 +608,38 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                             22,
                                           ),
                                         ),
-                                      ),
-                                      style: FilledButton.styleFrom(
-                                        backgroundColor: const Color.fromARGB(
-                                          255,
-                                          255,
-                                          232,
-                                          24,
+                                        onPressed: () =>
+                                            _showAgeDialog(context),
+                                        label: Text(
+                                          S
+                                              .of(context)!
+                                              .specificAgeButton, //"자세히 보기"
+                                          style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color.fromARGB(
+                                              255,
+                                              71,
+                                              38,
+                                              22,
+                                            ),
+                                          ),
+                                        ),
+                                        style: FilledButton.styleFrom(
+                                          backgroundColor: const Color.fromARGB(
+                                            255,
+                                            255,
+                                            232,
+                                            24,
+                                          ),
+                                          elevation: 5.0, // 기본 음영
+                                          shadowColor: Colors.black.withOpacity(
+                                            0.3,
+                                          ),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 50.0,
+                                            vertical: 8.0,
+                                          ), // 음영 색상
                                         ),
                                       ),
                                     ),

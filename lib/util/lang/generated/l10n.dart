@@ -154,20 +154,10 @@ class S {
     return Intl.message(' years old.', name: 'age', desc: '', args: []);
   }
 
-  /// `View quotes about time.`
-  String get wiseSayingButton {
-    return Intl.message(
-      'View quotes about time.',
-      name: 'wiseSayingButton',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `View Specific Age.`
+  /// `Learn More`
   String get specificAgeButton {
     return Intl.message(
-      'View Specific Age.',
+      'Learn More',
       name: 'specificAgeButton',
       desc: '',
       args: [],

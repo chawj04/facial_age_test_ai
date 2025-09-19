@@ -75,12 +75,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectAgainPic": MessageLookupByLibrary.simpleMessage("写真をもう一度選択"),
     "selectPicture": MessageLookupByLibrary.simpleMessage("写真を選んでください。"),
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(タップして選択)"),
-    "specificAgeButton": MessageLookupByLibrary.simpleMessage("詳細な年齢を見る"),
+    "specificAgeButton": MessageLookupByLibrary.simpleMessage("もっと詳しく"),
     "subTitle": MessageLookupByLibrary.simpleMessage("AI顔年齢診断サービス"),
     "warning": MessageLookupByLibrary.simpleMessage(
       "健全な利用のため、\n成人や暴力的な内容は分析対象外となります。",
     ),
-    "wiseSayingButton": MessageLookupByLibrary.simpleMessage("時間に関する名言を見る"),
     "wiseSaying_1": MessageLookupByLibrary.simpleMessage(
       "人間は年をとるのではなく、良いワインのように熟成していくのだ。",
     ),

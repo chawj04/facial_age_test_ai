@@ -77,14 +77,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectAgainPic": MessageLookupByLibrary.simpleMessage("사진 다시 선택하기"),
     "selectPicture": MessageLookupByLibrary.simpleMessage("사진을 선택해주세요."),
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(터치하여 선택)"),
-    "specificAgeButton": MessageLookupByLibrary.simpleMessage(
-      "정확한 나이를 알고 싶으신가요?",
-    ),
+    "specificAgeButton": MessageLookupByLibrary.simpleMessage("자세히 보기"),
     "subTitle": MessageLookupByLibrary.simpleMessage("AI 기반 나이 추정 서비스"),
     "warning": MessageLookupByLibrary.simpleMessage(
       "이 앱은 모든 사용자에게 안전한 환경을 제공하기 위해 \n성인, 폭력, 혐오성 콘텐츠는 분석하지 않습니다.",
     ),
-    "wiseSayingButton": MessageLookupByLibrary.simpleMessage("시간과 관련된 명언 보기"),
     "wiseSaying_1": MessageLookupByLibrary.simpleMessage(
       "사람은 나이를 먹는 것이 아니라, 좋은 포도주처럼 익어가는 것이다.",
     ),
