@@ -4,7 +4,10 @@ import 'dart:math';
 
 class AgeDialog {
   // _showAgeDialog 모달창
-  static Future<void> showAgeDialog(BuildContext context, String agePopupText) async {
+  static Future<void> showAgeDialog(
+    BuildContext context,
+    String agePopupText,
+  ) async {
     if (agePopupText.isNotEmpty) {
       // 10개의 명언 리스트를 정의합니다.
       final List<String> ageQuotes = [
@@ -130,7 +133,7 @@ class AgeDialog {
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color.fromARGB(255, 255, 232, 24),
+                      backgroundColor: const Color.fromARGB(255, 244, 222, 22),
                       foregroundColor: const Color.fromARGB(255, 81, 34, 13),
                     ),
                   ),

@@ -169,12 +169,12 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       _canShareScreenshot = false; // 새로운 이미지 선택 시 스크린샷 공유 불가능으로 설정
     });
 
-    // 로딩 진행률을 0.2초마다 5%씩 업데이트하여 100%까지 채웁니다.
-    for (int i = 1; i <= 20; i++) {
-      await Future.delayed(const Duration(milliseconds: 230));
+    // 로딩 진행률을 0.45초마다 2%씩 업데이트하여 100%까지 채웁니다.
+    for (int i = 1; i <= 40; i++) {
+      await Future.delayed(const Duration(milliseconds: 450));
       if (!mounted) return;
       setState(() {
-        _loadingProgress = i / 20.0;
+        _loadingProgress = i / 40.0;
       });
     }
 
@@ -351,7 +351,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                     Navigator.of(context).pop();
                   },
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color.fromARGB(255, 233, 211, 22),
+                    backgroundColor: const Color.fromARGB(255, 244, 222, 22),
                     foregroundColor: const Color.fromARGB(255, 81, 34, 13),
                   ),
                 ),

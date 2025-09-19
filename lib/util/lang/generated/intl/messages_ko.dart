@@ -23,7 +23,7 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "adviceMsg": MessageLookupByLibrary.simpleMessage(
-      "정확한 나이 추정을 위해서, \n얼굴이 잘 보이도록 \n사진을 크롭하거나 확대하세요.",
+      "정확한 나이 추정을 위해서, \n얼굴이 잘 보이도록 \n사진을 조절하거나 확대하세요.",
     ),
     "age": MessageLookupByLibrary.simpleMessage("살"),
     "aiProcessingMsg": MessageLookupByLibrary.simpleMessage(
