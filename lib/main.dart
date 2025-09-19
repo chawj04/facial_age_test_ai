@@ -26,6 +26,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      //debug_Mode_check
+      debugShowCheckedModeBanner: false,
       // 다국어 설정
       localizationsDelegates: const [
         S.delegate, // S.delegate를 통해 .arb 파일의 현지화된 문자열에 접근.
