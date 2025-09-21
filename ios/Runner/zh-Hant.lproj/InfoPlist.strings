@@ -8,4 +8,4 @@
 "CFBundleDisplayName" = "我幾歲了？";
 "NSPhotoLibraryUsageDescription" = "需要取用您的照片圖庫，以選擇用於年齡分析的照片。選取的照片僅在您的裝置上處理，且不會向外傳輸。";
 "NSPhotoLibraryAddUsageDescription" = "若要將結果影像儲存到您的圖庫，需要授權取用您的照片。";
-"NSUserTrackingUsageDescription"="此 App 欲追蹤您的活動，以提供更符合您需求的廣告。";
+"NSUserTrackingUsageDescription"="本應用程式會使用使用者活動資料，以提供更相關的廣告。";

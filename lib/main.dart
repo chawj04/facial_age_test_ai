@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:facial_age_test_ai/screens/intro_screen.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 
 void main() {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -20,8 +21,32 @@ void main() {
   FlutterNativeSplash.remove();
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _requestTrackingPermission();
+    });
+  }
+
+  Future<void> _requestTrackingPermission() async {
+    final TrackingStatus status =
+        await AppTrackingTransparency.trackingAuthorizationStatus;
+
+    if (status == TrackingStatus.notDetermined) {
+      final TrackingStatus requestStatus =
+          await AppTrackingTransparency.requestTrackingAuthorization();
+      // print('ATT 권한 상태: $requestStatus');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

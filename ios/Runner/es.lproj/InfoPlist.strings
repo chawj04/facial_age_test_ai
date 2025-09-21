@@ -8,4 +8,4 @@
 "CFBundleDisplayName" = "¿Cuántos años tengo?";
 "NSPhotoLibraryUsageDescription" = "Se requiere acceso a su galería de fotos para seleccionar una foto para el análisis de edad. La foto seleccionada se procesa únicamente en su dispositivo y no se transmite de forma externa.";
 "NSPhotoLibraryAddUsageDescription" = "Para guardar la imagen del resultado en su galería, necesita otorgar acceso a sus fotos.";
-"NSUserTrackingUsageDescription"="¿Permite que esta aplicación rastree su actividad para ofrecerle mejores anuncios?";
+"NSUserTrackingUsageDescription"="La aplicación utiliza los datos de actividad del usuario para ofrecer anuncios más relevantes.";

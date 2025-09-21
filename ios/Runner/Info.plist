@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>This app would like to track your activity to provide personalized ads.</string>
+	<string>This app uses user activity data to provide more relevant ads.</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
