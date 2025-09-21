@@ -8,3 +8,4 @@
 "CFBundleDisplayName" = "How old am I?";
 "NSPhotoLibraryUsageDescription" = "Access to your photo gallery is required to select a picture for age analysis. The selected photo is processed only on your device and is not transmitted externally.";
 "NSPhotoLibraryAddUsageDescription"="To save the result image to your gallery, you need to grant access to your photos.";
+"NSUserTrackingUsageDescription"="This app would like to track your activity to provide personalized ads.";

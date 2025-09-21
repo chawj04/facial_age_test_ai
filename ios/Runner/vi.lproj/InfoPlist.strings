@@ -8,3 +8,4 @@
 "CFBundleDisplayName" = "Tôi bao nhiêu tuổi rồi?";
 "NSPhotoLibraryUsageDescription" = "Cần có quyền truy cập vào thư viện ảnh của bạn để chọn một ảnh cho việc phân tích tuổi. Ảnh được chọn chỉ được xử lý trên thiết bị của bạn và không được truyền ra ngoài.";
 "NSPhotoLibraryAddUsageDescription" = "Để lưu ảnh kết quả vào thư viện của bạn, bạn cần cho phép ứng dụng truy cập vào ảnh.";
+"NSUserTrackingUsageDescription"="Ứng dụng này muốn theo dõi hoạt động của bạn để đưa ra các đề xuất quảng cáo tốt hơn.";

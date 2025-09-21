@@ -8,3 +8,4 @@
 "CFBundleDisplayName" = "Wie alt bin ich?";
 "NSPhotoLibraryUsageDescription" = "Um ein Bild für die Altersanalyse auszuwählen, ist der Zugriff auf Ihre Fotogalerie erforderlich. Das ausgewählte Foto wird nur auf Ihrem Gerät verarbeitet und nicht extern übertragen.";
 "NSPhotoLibraryAddUsageDescription"="Um das Ergebnisbild in Ihrer Galerie zu speichern, müssen Sie den Zugriff auf Ihre Fotos erlauben.";
+"NSUserTrackingUsageDescription"="Möchten Sie dieser App erlauben, Ihre Aktivität zu verfolgen, um bessere Werbeempfehlungen zu erhalten?";
