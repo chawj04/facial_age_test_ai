@@ -146,7 +146,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
     // 3. 파일 크기 검증 (헤더 검증 통과 후)
     final fileSize = await imageFile.length();
-    const maxSize = 1.2 * 1024 * 1024; // 1.2MB
+    const maxSize = 2.5 * 1024 * 1024; // 2.5MB
     if (fileSize > maxSize) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
