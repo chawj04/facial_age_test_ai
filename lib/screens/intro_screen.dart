@@ -1,3 +1,4 @@
+import 'package:facial_age_test_ai/admob.dart';
 import 'package:flutter/material.dart';
 import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 import 'package:facial_age_test_ai/screens/face_recognition_screen.dart';
@@ -30,7 +31,7 @@ class IntroScreen extends StatelessWidget {
               // mainAxisAlignment를 제거하거나 start로 변경하여 스크롤 뷰의 시작 부분에 맞춰 정렬합니다.
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                const SizedBox(height: 50), // 상단 여백 추가
+                const SizedBox(height: 40), // 상단 여백 추가
                 Container(
                   width: 180,
                   height: 180,
@@ -151,7 +152,9 @@ class IntroScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 40), // 하단 여백 추가
+                const SizedBox(height: 50), // 하단 여백 추가
+                // AdMob_배너_광고_추가
+                AdmobHandler().getBannerAd(),
               ],
             ),
           ),

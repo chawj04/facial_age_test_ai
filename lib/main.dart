@@ -1,3 +1,4 @@
+import 'package:facial_age_test_ai/admob.dart';
 import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -6,7 +7,7 @@ import 'package:facial_age_test_ai/screens/intro_screen.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 
-void main() {
+void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
 
   //splash 유지
@@ -15,6 +16,11 @@ void main() {
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp, // 세로 방향으로 고정
   ]);
+
+  final AdmobHandler admobHandler = AdmobHandler();
+  await admobHandler.initialize();
+  await admobHandler.loadInterstitialAd();
+
   runApp(const MyApp());
 
   //app 정상 호출 후 splash 삭제
@@ -40,8 +46,9 @@ class _MyAppState extends State<MyApp> {
   Future<void> _requestTrackingPermission() async {
     final TrackingStatus status =
         await AppTrackingTransparency.trackingAuthorizationStatus;
-
+    // iOS 14.5+ 에서만 notDetermined 상태가 됨
     if (status == TrackingStatus.notDetermined) {
+      // 이 부분은 iOS 14.5+ 에서만 실행됨
       final TrackingStatus requestStatus =
           await AppTrackingTransparency.requestTrackingAuthorization();
       // print('ATT 권한 상태: $requestStatus');

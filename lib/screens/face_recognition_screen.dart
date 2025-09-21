@@ -1,3 +1,4 @@
+import 'package:facial_age_test_ai/admob.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
@@ -45,6 +46,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
   Future<void> _pickImageAndRunInference() async {
     if (!_tfliteService.isModelLoaded || _isLoading) return;
+
+    // 전면광고 호출 - 이미지 선택 전에 표시
+    AdmobHandler().showInterstitialAd();
 
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(
@@ -169,7 +173,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       _canShareScreenshot = false; // 새로운 이미지 선택 시 스크린샷 공유 불가능으로 설정
     });
 
-    // 로딩 진행률을 0.45초마다 2%씩 업데이트하여 100%까지 채웁니다.
+    // 로딩 진행률을 0.45초마다 2~3%씩 업데이트하여 100%까지 채웁니다.
     for (int i = 1; i <= 40; i++) {
       await Future.delayed(const Duration(milliseconds: 450));
       if (!mounted) return;
@@ -715,10 +719,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                         ),
                       ),
                       style: FilledButton.styleFrom(
-                        // ✅ 여기에서 배경색을 설정합니다.
                         backgroundColor: const Color.fromARGB(255, 71, 38, 22),
-
-                        // Padding, shape 등 다른 스타일도 여기서 설정할 수 있습니다.
                       ),
                     ),
                   ),
