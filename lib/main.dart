@@ -71,9 +71,6 @@ class _MyAppState extends State<MyApp> {
         Locale('en'),
         Locale('ko'),
         Locale('ja'),
-        Locale('de'),
-        Locale('fr'),
-        Locale('es'),
         Locale('vi'),
         // 대만(번체 중국어) 추가
         const Locale('zh', 'Hant'),
