@@ -10,6 +10,12 @@ class IntroScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final size = MediaQuery.of(context).size;
+    final aspectRatio = size.width / size.height;
+    final isSquarish = aspectRatio > 0.56; // 반응형 구분
+
+    final scaleFactor = isSquarish ? 0.8 : 1.0;
+    // print(aspectRatio);
 
     return Scaffold(
       body: Container(
@@ -26,15 +32,15 @@ class IntroScreen extends StatelessWidget {
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            padding: EdgeInsets.symmetric(horizontal: 24.0 * scaleFactor),
             child: Column(
               // mainAxisAlignment를 제거하거나 start로 변경하여 스크롤 뷰의 시작 부분에 맞춰 정렬합니다.
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                const SizedBox(height: 40), // 상단 여백 추가
+                SizedBox(height: 50 * scaleFactor), // 상단 여백 추가
                 Container(
-                  width: 180,
-                  height: 180,
+                  width: 150 * scaleFactor,
+                  height: 150 * scaleFactor,
                   decoration: BoxDecoration(
                     color: theme.colorScheme.primary.withOpacity(0.1),
                     shape: BoxShape.circle,
@@ -46,34 +52,34 @@ class IntroScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 28),
+                SizedBox(height: 25 * scaleFactor),
 
                 // 제목
                 Text(
                   // '내가 몇 살이더라?',
                   S.of(context)!.appTitle,
                   style: theme.textTheme.headlineLarge?.copyWith(
-                    fontSize: 31.9, // 원하는 폰트 크기로 변경
+                    fontSize: 30 * scaleFactor, // 원하는 폰트 크기로 변경
                     fontWeight: FontWeight.bold,
                     color: theme.colorScheme.onSurface,
                   ),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: 20 * scaleFactor),
 
                 // 설명 카드
                 Card(
                   color: const Color.fromARGB(255, 255, 255, 248),
                   child: Padding(
-                    padding: const EdgeInsets.all(20.0),
+                    padding: EdgeInsets.all(20.0 * scaleFactor),
                     child: Column(
                       children: [
                         Icon(
                           Icons.smart_toy,
-                          size: 32,
+                          size: 32 * scaleFactor,
                           color: const Color.fromARGB(255, 100, 64, 11),
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: 16 * scaleFactor),
                         Text(
                           //"AI 기반 나이 추정 서비스",
                           S.of(context)!.subTitle,
@@ -83,7 +89,7 @@ class IntroScreen extends StatelessWidget {
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: 12),
+                        SizedBox(height: 12 * scaleFactor),
                         Text(
                           //"결과는 참고용이며 실제와 차이가 있을 수 있습니다.\n\n*의료 목적으로 사용 불가"
                           S.of(context)!.dscriptCaution,
@@ -92,12 +98,12 @@ class IntroScreen extends StatelessWidget {
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: 15.0),
+                        SizedBox(height: 15.0 * scaleFactor),
                       ],
                     ),
                   ),
                 ),
-                const SizedBox(height: 50),
+                SizedBox(height: 20 * scaleFactor),
 
                 // 시작 버튼
                 SizedBox(
@@ -116,32 +122,27 @@ class IntroScreen extends StatelessWidget {
                       // '나의 외모 나이 알아보기!',
                       S.of(context)!.mainButton,
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 18 * scaleFactor,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     style: FilledButton.styleFrom(
                       backgroundColor: const Color.fromARGB(255, 81, 34, 13),
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 18),
+                      padding: EdgeInsets.symmetric(vertical: 18 * scaleFactor),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20 * scaleFactor),
 
                 // 보안 안내
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Icon(
-                    //   Icons.security,
-                    //   size: 16,
-                    //   color: const Color.fromARGB(255, 81, 34, 13),
-                    // ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8 * scaleFactor),
                     Text(
                       //"사진은 기기에서만 처리되며 별도로 저장되지 않습니다.",
                       S.of(context)!.mainCaution,
@@ -152,7 +153,7 @@ class IntroScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 50), // 하단 여백 추가
+                SizedBox(height: 35 * scaleFactor), // 하단 여백 추가
                 // AdMob_배너_광고_추가
                 AdmobHandler().getBannerAd(),
               ],

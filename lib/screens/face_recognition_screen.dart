@@ -48,7 +48,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     if (!_tfliteService.isModelLoaded || _isLoading) return;
 
     // 전면광고 호출 - 이미지 선택 전에 표시
-    AdmobHandler().showInterstitialAd();
+    // AdmobHandler().showInterstitialAd();
 
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(
@@ -322,6 +322,11 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
   // 정보 다이얼로그 표시
   void _showInfoDialog(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final aspectRatio = size.width / size.height;
+    final isSquarish = aspectRatio > 0.56; // 반응형 구분
+
+    final scaleFactor = isSquarish ? 0.8 : 1.0;
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -331,14 +336,17 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             children: [
               Icon(
                 Icons.tips_and_updates_outlined,
-                size: 40,
+                size: 40 * scaleFactor,
                 color: const Color.fromARGB(255, 81, 34, 13),
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 20 * scaleFactor),
               Text(
                 S.of(context)!.adviceMsg,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 16 * scaleFactor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -349,7 +357,10 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                 TextButton(
                   child: Text(
                     S.of(context)!.confirm,
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 14 * scaleFactor,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   onPressed: () {
                     Navigator.of(context).pop();
@@ -376,6 +387,11 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final size = MediaQuery.of(context).size;
+    final aspectRatio = size.width / size.height;
+    final isSquarish = aspectRatio > 0.56; // 반응형 구분
+
+    final scaleFactor = isSquarish ? 0.8 : 1.0;
 
     return Scaffold(
       appBar: AppBar(
@@ -410,7 +426,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
               child: Container(
                 color: theme.colorScheme.surface,
                 width: double.infinity,
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.all(16 * scaleFactor),
                 child: SingleChildScrollView(
                   // 전체 영역을 스크롤 가능하게
                   child: Column(
@@ -421,9 +437,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                         Card(
                           clipBehavior: Clip.antiAlias,
                           child: Container(
-                            constraints: const BoxConstraints(
-                              maxHeight: 250, // 이미지 크기 줄임
-                              maxWidth: 250,
+                            constraints: BoxConstraints(
+                              maxHeight: 230 * scaleFactor, // 이미지 크기 줄임
+                              maxWidth: 230 * scaleFactor,
                             ),
                             child: Image.file(_image!, fit: BoxFit.cover),
                           ),
@@ -439,7 +455,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                 ? _pickImageAndRunInference
                                 : null,
                             child: Container(
-                              height: 180, // 높이 줄임
+                              height: 180 * scaleFactor, // 높이 줄임
                               width: double.infinity,
                               decoration: BoxDecoration(
                                 color: const Color.fromARGB(255, 255, 255, 255),
@@ -449,7 +465,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                 children: [
                                   Icon(
                                     Icons.add_photo_alternate,
-                                    size: 40, // 아이콘 크기 줄임
+                                    size: 40 * scaleFactor, // 아이콘 크기 줄임
                                     color: const Color.fromARGB(
                                       255,
                                       81,
@@ -457,11 +473,12 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                       13,
                                     ),
                                   ),
-                                  const SizedBox(height: 12), // 간격 줄임
+                                  SizedBox(height: 12 * scaleFactor), // 간격 줄임
                                   Text(
                                     // "사진을 선택해주세요.",
                                     S.of(context)!.selectPicture,
                                     style: theme.textTheme.titleLarge?.copyWith(
+                                      fontSize: 25 * scaleFactor,
                                       color: const Color.fromARGB(
                                         255,
                                         73,
@@ -470,7 +487,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(height: 6), // 간격 줄임
+                                  SizedBox(height: 6 * scaleFactor), // 간격 줄임
                                   Text(
                                     // "(터치하여 선택)",
                                     S.of(context)!.selectPictureDesc,
@@ -482,7 +499,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                         4,
                                       ),
                                       fontWeight: FontWeight.w500,
-                                      fontSize: 18, // 폰트 크기 줄임
+                                      fontSize: 18 * scaleFactor, // 폰트 크기 줄임
                                     ),
                                   ),
                                 ],
@@ -490,24 +507,26 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                             ),
                           ),
                         ),
-                      const SizedBox(height: 16), // 간격 줄임
+                      SizedBox(height: 16 * scaleFactor), // 간격 줄임
                       // 로딩 또는 결과 표시
                       if (_isLoading)
                         Container(
                           width: double.infinity,
-                          constraints: const BoxConstraints(
-                            maxHeight: 150, // 로딩 카드 높이 제한
+                          constraints: BoxConstraints(
+                            maxHeight: 150 * scaleFactor, // 로딩 카드 높이 제한
                           ),
                           child: Card(
                             child: SingleChildScrollView(
                               child: Padding(
-                                padding: const EdgeInsets.all(18.0), // 패딩 줄임
+                                padding: EdgeInsets.all(
+                                  18.0 * scaleFactor,
+                                ), // 패딩 줄임
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     CircularProgressIndicator(
                                       value: _loadingProgress,
-                                      strokeWidth: 6, // 두께 줄임
+                                      strokeWidth: 6 * scaleFactor, // 두께 줄임
                                       backgroundColor: const Color.fromARGB(
                                         255,
                                         244,
@@ -519,7 +538,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                             Color.fromARGB(255, 37, 13, 3),
                                           ),
                                     ),
-                                    const SizedBox(height: 12), // 간격 줄임
+                                    SizedBox(height: 12 * scaleFactor), // 간격 줄임
                                     Text(
                                       //"AI가 외모를 분석 중입니다...",
                                       S.of(context)!.aiProcessingMsg,
@@ -533,9 +552,10 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                               13,
                                             ),
                                             fontWeight: FontWeight.bold,
+                                            fontSize: 21 * scaleFactor,
                                           ),
                                     ),
-                                    const SizedBox(height: 6), // 간격 줄임
+                                    SizedBox(height: 6 * scaleFactor), // 간격 줄임
                                     Text(
                                       '${(_loadingProgress * 100).toInt()}%',
                                       style: theme.textTheme.bodyLarge
@@ -558,19 +578,21 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                       else if (_resultText != "AI model is ready!" &&
                           _resultText != "Loading model...")
                         ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            maxHeight: 240, // 결과 카드 높이 제한 추가 증가
+                          constraints: BoxConstraints(
+                            maxHeight: 240 * scaleFactor, // 결과 카드 높이 제한 추가 증가
                           ),
                           child: Card(
                             child: SingleChildScrollView(
                               // 결과 카드에 스크롤 추가
-                              padding: const EdgeInsets.all(20.0), // 패딩 줄임
+                              padding: EdgeInsets.all(
+                                20.0 * scaleFactor,
+                              ), // 패딩 줄임
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Icon(
                                     Icons.insights,
-                                    size: 28, // 아이콘 크기 줄임
+                                    size: 28 * scaleFactor, // 아이콘 크기 줄임
                                     color: const Color.fromARGB(
                                       255,
                                       81,
@@ -578,14 +600,14 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                       13,
                                     ),
                                   ),
-                                  const SizedBox(height: 12), // 간격 줄임
+                                  SizedBox(height: 12 * scaleFactor), // 간격 줄임
                                   Text(
                                     _resultText,
                                     style: theme.textTheme.titleMedium
                                         ?.copyWith(
                                           // titleLarge에서 변경
                                           fontWeight: FontWeight.bold,
-                                          fontSize: 18,
+                                          fontSize: 18 * scaleFactor,
                                           color: const Color.fromARGB(
                                             255,
                                             81,
@@ -596,15 +618,15 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                     textAlign: TextAlign.center,
                                   ),
                                   if (_agePopupText != null) ...[
-                                    const SizedBox(height: 12),
+                                    SizedBox(height: 12 * scaleFactor),
                                     Container(
-                                      margin: const EdgeInsets.symmetric(
-                                        horizontal: 20.0,
+                                      margin: EdgeInsets.symmetric(
+                                        horizontal: 20.0 * scaleFactor,
                                       ), // 양옆 마진
                                       child: FilledButton.tonalIcon(
-                                        icon: const Icon(
+                                        icon: Icon(
                                           Icons.manage_search,
-                                          size: 25,
+                                          size: 25 * scaleFactor,
                                           color: Color.fromARGB(
                                             255,
                                             71,
@@ -618,8 +640,8 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                           S
                                               .of(context)!
                                               .specificAgeButton, //"자세히 보기"
-                                          style: const TextStyle(
-                                            fontSize: 16,
+                                          style: TextStyle(
+                                            fontSize: 16 * scaleFactor,
                                             fontWeight: FontWeight.w600,
                                             color: Color.fromARGB(
                                               255,
@@ -640,9 +662,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                           shadowColor: Colors.black.withOpacity(
                                             0.3,
                                           ),
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 50.0,
-                                            vertical: 8.0,
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 50.0 * scaleFactor,
+                                            vertical: 8.0 * scaleFactor,
                                           ), // 음영 색상
                                         ),
                                       ),
@@ -663,24 +685,27 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
           // 경고문
           Card(
             color: const Color.fromARGB(255, 255, 255, 255),
-            margin: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 1.0),
+            margin: EdgeInsets.symmetric(
+              horizontal: 2.0 * scaleFactor,
+              vertical: 1.0 * scaleFactor,
+            ),
             elevation: 4, // 그림자 깊이
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
             ),
             child: Padding(
-              padding: const EdgeInsets.only(
-                left: 31.0, // 왼쪽
-                right: 31.0, // 오른쪽
-                top: 5.0, // 위쪽
-                bottom: 10.0, // 아래쪽
+              padding: EdgeInsets.only(
+                left: 31.0 * scaleFactor, // 왼쪽
+                right: 31.0 * scaleFactor, // 오른쪽
+                top: 5.0 * scaleFactor, // 위쪽
+                bottom: 10.0 * scaleFactor, // 아래쪽
               ),
               child: Text(
                 //  "warning": "성인, 폭력, 혐오성 콘텐츠는 분석하지 않습니다.",
                 S.of(context)!.warning,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 14 * scaleFactor,
                   color: const Color.fromARGB(223, 139, 137, 137),
                   fontWeight: FontWeight.bold,
                 ),
@@ -694,9 +719,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             // 하단 색상
             // color: const Color.fromARGB(255, 230, 230, 230),
             padding: EdgeInsets.fromLTRB(
-              30.0,
-              20.0, // 상단 패딩 줄임
-              30.0,
+              30.0 * scaleFactor,
+              20.0 * scaleFactor, // 상단 패딩 줄임
+              30.0 * scaleFactor,
               MediaQuery.of(context).padding.bottom + 15.0, // 하단 패딩 줄임
             ),
             child: Column(
@@ -714,7 +739,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                         // '사진 다시 선택하기',
                         S.of(context)!.selectAgainPic,
                         style: TextStyle(
-                          fontSize: 15, // 폰트 크기 줄임
+                          fontSize: 15 * scaleFactor, // 폰트 크기 줄임
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -727,7 +752,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
                 // 저장 버튼 (조건부 표시)
                 if (_canShareScreenshot) ...[
-                  const SizedBox(height: 10), // 간격 줄임
+                  SizedBox(height: 9 * scaleFactor), // 간격 줄임
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton.tonalIcon(
@@ -737,7 +762,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                         // '결과 이미지 저장',
                         S.of(context)!.savePic,
                         style: TextStyle(
-                          fontSize: 15, // 폰트 크기 줄임
+                          fontSize: 15 * scaleFactor, // 폰트 크기 줄임
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -749,14 +774,14 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                   ),
                 ],
 
-                const SizedBox(height: 12), // 간격 줄임
+                SizedBox(height: 12 * scaleFactor), // 간격 줄임
                 // 하단 안내 문구
                 Text(
                   //"*최종 학습된 AI 모델을 사용하므로 사진은 저장되지 않습니다."
                   S.of(context)!.bottomCaution,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: const Color.fromARGB(255, 81, 34, 13),
-                    fontSize: 13, // 폰트 크기 줄임
+                    fontSize: 13 * scaleFactor, // 폰트 크기 줄임
                   ),
                   textAlign: TextAlign.center,
                 ),

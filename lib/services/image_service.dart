@@ -23,6 +23,12 @@ class ImageService {
         format: ui.ImageByteFormat.png,
       );
 
+      final size = MediaQuery.of(context).size;
+      final aspectRatio = size.width / size.height;
+      final isSquarish = aspectRatio > 0.56; // 반응형 구분
+
+      final scaleFactor = isSquarish ? 0.8 : 1.0;
+
       if (byteData != null) {
         Uint8List pngBytes = byteData.buffer.asUint8List();
 
@@ -43,7 +49,7 @@ class ImageService {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        fontSize: 16,
+                        fontSize: 16 * scaleFactor,
                       ),
                     ),
                     backgroundColor: Color.fromARGB(255, 255, 165, 0), // 주황색
@@ -60,7 +66,10 @@ class ImageService {
                 content: Text(
                   S.of(context)!.savePicMsg, // "갤러리에 저장되었습니다.",
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18 * scaleFactor,
+                  ),
                 ),
                 backgroundColor: Color.fromARGB(255, 81, 34, 13),
               ),
@@ -73,32 +82,44 @@ class ImageService {
     } catch (e) {
       // print('Screenshot save error.: $e');
       if (context.mounted) {
+        final size = MediaQuery.of(context).size;
+        final aspectRatio = size.width / size.height;
+        final isSquarish = aspectRatio > 0.56; // 반응형 구분
+
+        final scaleFactor = isSquarish ? 0.8 : 1.0;
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Row(
               mainAxisAlignment: MainAxisAlignment.center, // 가로 중앙 정렬
               children: [
-                const SizedBox(width: 30),
+                SizedBox(width: 30 * scaleFactor),
                 Text(
                   S.of(context)!.permitMsg, //갤러리에 이미지를 저장하려면 권한이 필요합니다
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16 * scaleFactor,
+                  ),
                 ),
-                const SizedBox(width: 10), // 텍스트와 버튼 사이에 여백 추가
+                SizedBox(width: 10 * scaleFactor), // 텍스트와 버튼 사이에 여백 추가
                 ElevatedButton(
                   onPressed: () => openAppSettings(),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: Colors.black,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 7.5,
-                      vertical: 6,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 7.5 * scaleFactor,
+                      vertical: 6 * scaleFactor,
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
                   ),
-                  child: Text(S.of(context)!.openSetting), // 설정 열기
+                  child: Text(
+                    S.of(context)!.openSetting,
+                    style: TextStyle(fontSize: 14 * scaleFactor),
+                  ), // 설정 열기
                 ),
               ],
             ),

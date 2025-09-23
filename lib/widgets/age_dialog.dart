@@ -47,6 +47,12 @@ class AgeDialog {
       final random = Random();
       final randomQuote = ageQuotes[random.nextInt(ageQuotes.length)];
 
+      final size = MediaQuery.of(context).size;
+      final aspectRatio = size.width / size.height;
+      final isSquarish = aspectRatio > 0.56; // 반응형 구분
+
+      final scaleFactor = isSquarish ? 0.8 : 1.0;
+
       // showDialog - 모달창 내부 영역
       await showDialog(
         context: context,
@@ -64,6 +70,7 @@ class AgeDialog {
                   S.of(context)!.estimatedAge,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
+                    fontSize: 23 * scaleFactor,
                   ),
                 ),
               ],
@@ -74,7 +81,7 @@ class AgeDialog {
                 children: [
                   // 나이 표시 카드
                   Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: EdgeInsets.all(20 * scaleFactor),
                     decoration: BoxDecoration(
                       color: const Color.fromARGB(255, 81, 34, 13),
                       borderRadius: BorderRadius.circular(16),
@@ -85,15 +92,15 @@ class AgeDialog {
                       style: theme.textTheme.displaySmall?.copyWith(
                         color: const Color.fromARGB(255, 238, 238, 238),
                         fontWeight: FontWeight.bold,
-                        fontSize: 28,
+                        fontSize: 28 * scaleFactor,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20 * scaleFactor),
 
                   // 명언 카드
                   Container(
-                    padding: const EdgeInsets.all(16),
+                    padding: EdgeInsets.all(16 * scaleFactor),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.secondaryContainer.withAlpha(50),
                       borderRadius: BorderRadius.circular(12),
@@ -103,7 +110,7 @@ class AgeDialog {
                     ),
                     child: Column(
                       children: [
-                        const SizedBox(height: 8),
+                        SizedBox(height: 8 * scaleFactor),
                         Text(
                           randomQuote,
                           textAlign: TextAlign.center,
@@ -130,7 +137,10 @@ class AgeDialog {
                     icon: const Icon(Icons.check),
                     label: Text(
                       S.of(context)!.confirm, //확인
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                      style: TextStyle(
+                        fontSize: 15 * scaleFactor,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     style: FilledButton.styleFrom(
                       backgroundColor: const Color.fromARGB(255, 244, 222, 22),
