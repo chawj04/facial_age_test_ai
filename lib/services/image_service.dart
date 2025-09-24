@@ -99,7 +99,7 @@ class ImageService {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 16 * scaleFactor,
+                    fontSize: 14 * scaleFactor,
                   ),
                 ),
                 SizedBox(width: 10 * scaleFactor), // 텍스트와 버튼 사이에 여백 추가
@@ -118,7 +118,7 @@ class ImageService {
                   ),
                   child: Text(
                     S.of(context)!.openSetting,
-                    style: TextStyle(fontSize: 14 * scaleFactor),
+                    style: TextStyle(fontSize: 12 * scaleFactor),
                   ), // 설정 열기
                 ),
               ],
