@@ -40,13 +40,6 @@
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<false/>
-		<key>NSAllowsLocalNetworking</key>
-		<false/>
-	</dict>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>To save the result image to your gallery, you need to grant access to your photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
