@@ -48,7 +48,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     if (!_tfliteService.isModelLoaded || _isLoading) return;
 
     // 전면광고 호출 - 이미지 선택 전에 표시
-    // AdmobHandler().showInterstitialAd();
+    AdmobHandler().showInterstitialAd();
 
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(
@@ -240,39 +240,6 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
     // 언어별 연령대 그룹 정의
     final Map<String, List<String>> localizedAgeGroups = {
-      'de': [
-        'Exception', // Exception (0)
-        'Geschätztes Alter: in den Zehnern',
-        'Geschätztes Alter: in den Zwanzigern',
-        'Geschätztes Alter: in den Dreißigern',
-        'Geschätztes Alter: in den Vierzigern',
-        'Geschätztes Alter: in den Fünfzigern',
-        'Geschätztes Alter: in den Sechzigern',
-        'Geschätztes Alter: in den Siebzigern',
-        'Childhood', // Childhood (8)
-      ],
-      'fr': [
-        'Exception', // Exception (0)
-        'Âge estimé: dans l\'adolescence', // 10s (1)
-        'Âge estimé: dans la vingtaine', // 20s (2)
-        'Âge estimé: dans la trentaine', // 30s (3)
-        'Âge estimé: dans la quarantaine', // 40s (4)
-        'Âge estimé: dans la cinquantaine', // 50s (5)
-        'Âge estimé: dans la soixantaine', // 60s (6)
-        'Âge estimé: dans les soixante-dix ans', // 70s (7)
-        'Childhood', // Childhood (8)
-      ],
-      'es': [
-        'Exception', // Exception (0)
-        'Edad estimada: en la adolescencia', // 10s (1)
-        'Edad estimada: en la veintena', // 20s (2)
-        'Edad estimada: en la treintena', // 30s (3)
-        'Edad estimada: en la cuarentena', // 40s (4)
-        'Edad estimada: en la cincuentena', // 50s (5)
-        'Edad estimada: en la sesentena', // 60s (6)
-        'Edad estimada: en la setentena', // 70s (7)
-        'Childhood', // Childhood (8)
-      ],
       'vi': [
         'Exception', // Exception (0)
         'Tuổi ước tính: tuổi vị thành niên', // 10s (1)
