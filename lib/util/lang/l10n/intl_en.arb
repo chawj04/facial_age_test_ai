@@ -58,6 +58,6 @@
   "allowFileSize": "The maximum file size has been exceeded. \nPlease select a new image.",
   "invalidFile": "Invalid image file.",
   "invalidImageFormat": "Invalid image format. Please select a valid JPG or PNG file.",
-  "errorModelLoad": "Failed to load AI model. Please restart the app.",
+  "errorModelLoad": "Memory is running low. Please close other apps and try again.",
   "errorImageAnalysis": "An error occurred during image analysis. Please select another image."
 }
