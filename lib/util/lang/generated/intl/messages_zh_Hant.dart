@@ -45,7 +45,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "在圖片分析期間發生錯誤。請選擇另一張圖片。",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "載入 AI 模型失敗。請重新啟動應用程式。",
+      "記憶體不足。 請關閉其他應用程式後再試一次。",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("預估年齡"),
     "invalidFile": MessageLookupByLibrary.simpleMessage("無效的圖片檔案。"),
@@ -59,7 +59,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "請選擇另一張照片。\n\n不預估嬰幼兒的年齡。",
     ),
-    "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage("請選擇另一張照片。"),
+    "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage(
+      "臉部分析有困難。\n請選擇一張明亮、清晰的正面照片。",
+    ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
       "請選擇另一張照片。\n\n提供的影像不適合分析。",
     ),

@@ -47,7 +47,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Đã xảy ra lỗi trong quá trình phân tích hình ảnh. Vui lòng chọn một hình ảnh khác.",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "Không thể tải mô hình AI. Vui lòng khởi động lại ứng dụng.",
+      "Bộ nhớ đang thấp. Vui lòng đóng các ứng dụng khác và thử lại.",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("Tuổi ước tính"),
     "invalidFile": MessageLookupByLibrary.simpleMessage(
@@ -70,7 +70,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Vui lòng chọn một ảnh khác. \n\nKhông ước tính tuổi trẻ sơ sinh và trẻ nhỏ.",
     ),
     "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage(
-      "Vui lòng chọn một ảnh khác.",
+      "Thật khó để phân tích khuôn mặt. \nVui lòng chọn một bức ảnh chính diện sáng và rõ nét.",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
       "Vui lòng chọn một ảnh khác. \n\nẢnh được cung cấp không phù hợp để phân tích.",

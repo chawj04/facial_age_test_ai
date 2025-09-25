@@ -47,7 +47,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "이미지 분석 중 오류가 발생했습니다. 다른 이미지를 선택해주세요.",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "AI 모델을 불러오는 데 실패했습니다. 앱을 다시 시작해주세요.",
+      "메모리가 부족합니다. 사용하지 않는 다른 앱을 종료하고 다시 시도해 주세요.",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("추정 나이"),
     "invalidFile": MessageLookupByLibrary.simpleMessage("유효하지 않은 이미지 파일입니다."),
@@ -66,7 +66,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "사진을 다시 선택해주세요. \n\n영유아의 나이는 추정되지 않습니다.",
     ),
     "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage(
-      "사진을 다시 선택해주세요.",
+      "얼굴 분석이 어려워요. \n밝고 선명한 정면 사진을 선택해주세요",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
       "사진을 다시 선택해주세요. \n\n제공된 이미지는 분석에 적합하지 않습니다.",

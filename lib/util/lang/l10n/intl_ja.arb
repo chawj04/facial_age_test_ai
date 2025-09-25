@@ -18,7 +18,7 @@
   "estimatedAge": "推定年齢",
   "plsAnotherPicForNature": "別の写真を選んでください。 \n\n提供された画像は分析に適していません。",
   "plsAnotherPicForBaby": "別の写真を選んでください。 \n\n乳幼児の年齢は推定できません。",
-  "plsAnotherPicForEtc": "別の写真を選んでください。",
+  "plsAnotherPicForEtc": "顔の分析が難しいです。\n明るくて鮮明な正面の写真を選んでください。",
   "confirm": "確認",
   "openSetting": "設定を開く",
   "permitMsg": "画像をギャラリーに保存するには、\n権限が必要です。",

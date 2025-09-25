@@ -18,7 +18,7 @@
   "estimatedAge": "추정 나이",
   "plsAnotherPicForNature": "사진을 다시 선택해주세요. \n\n제공된 이미지는 분석에 적합하지 않습니다.",
   "plsAnotherPicForBaby": "사진을 다시 선택해주세요. \n\n영유아의 나이는 추정되지 않습니다.",
-  "plsAnotherPicForEtc": "사진을 다시 선택해주세요.",
+  "plsAnotherPicForEtc": "얼굴 분석이 어려워요. \n밝고 선명한 정면 사진을 선택해주세요",
   "confirm": "확인",
   "openSetting": "설정 열기",
   "permitMsg": "갤러리에 이미지를 저장하려면 \n권한이 필요합니다.",

@@ -18,7 +18,7 @@
   "estimatedAge": "Estimated Age",
   "plsAnotherPicForNature": "Please select another photo. \n\nThe provided image is not suitable for analysis.",
   "plsAnotherPicForBaby": "Please select a different photo. \n\nInfant and toddler ages are not estimated.",
-  "plsAnotherPicForEtc": "Please select a different photo.",
+  "plsAnotherPicForEtc": "It's difficult to analyze the face. \nPlease select a bright and clear frontal photo.",
   "confirm": "Confirm",
   "openSetting": "Settings",
   "permitMsg": "To save the image to the gallery, \npermission is required.",

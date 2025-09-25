@@ -47,7 +47,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "An error occurred during image analysis. Please select another image.",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "Failed to load AI model. Please restart the app.",
+      "Memory is running low. Please close other apps and try again.",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("Estimated Age"),
     "invalidFile": MessageLookupByLibrary.simpleMessage("Invalid image file."),
@@ -66,7 +66,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please select a different photo. \n\nInfant and toddler ages are not estimated.",
     ),
     "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage(
-      "Please select a different photo.",
+      "It\'s difficult to analyze the face. \nPlease select a bright and clear frontal photo.",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
       "Please select another photo. \n\nThe provided image is not suitable for analysis.",

@@ -18,7 +18,7 @@
   "estimatedAge": "預估年齡",
   "plsAnotherPicForNature": "請選擇另一張照片。\n\n提供的影像不適合分析。",
   "plsAnotherPicForBaby": "請選擇另一張照片。\n\n不預估嬰幼兒的年齡。",
-  "plsAnotherPicForEtc": "請選擇另一張照片。",
+  "plsAnotherPicForEtc": "臉部分析有困難。\n請選擇一張明亮、清晰的正面照片。",
   "confirm": "確認",
   "openSetting": "設定",
   "permitMsg": "若要將影像儲存到相簿，\n需要授權。",

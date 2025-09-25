@@ -45,7 +45,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "画像分析中にエラーが発生しました。別の画像を選択してください。",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "AIモデルの読み込みに失敗しました。アプリを再起動してください。",
+      "メモリが不足しています。 他のアプリを終了してから、再度お試しください。",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("推定年齢"),
     "invalidFile": MessageLookupByLibrary.simpleMessage("無効な画像ファイルです。"),
@@ -64,7 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "別の写真を選んでください。 \n\n乳幼児の年齢は推定できません。",
     ),
     "plsAnotherPicForEtc": MessageLookupByLibrary.simpleMessage(
-      "別の写真を選んでください。",
+      "顔の分析が難しいです。\n明るくて鮮明な正面の写真を選んでください。",
     ),
     "plsAnotherPicForNature": MessageLookupByLibrary.simpleMessage(
       "別の写真を選んでください。 \n\n提供された画像は分析に適していません。",

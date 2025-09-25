@@ -219,10 +219,10 @@ class S {
     );
   }
 
-  /// `Please select a different photo.`
+  /// `It's difficult to analyze the face. \nPlease select a bright and clear frontal photo.`
   String get plsAnotherPicForEtc {
     return Intl.message(
-      'Please select a different photo.',
+      'It\'s difficult to analyze the face. \nPlease select a bright and clear frontal photo.',
       name: 'plsAnotherPicForEtc',
       desc: '',
       args: [],
@@ -609,10 +609,10 @@ class S {
     );
   }
 
-  /// `Failed to load AI model. Please restart the app.`
+  /// `Memory is running low. Please close other apps and try again.`
   String get errorModelLoad {
     return Intl.message(
-      'Failed to load AI model. Please restart the app.',
+      'Memory is running low. Please close other apps and try again.',
       name: 'errorModelLoad',
       desc: '',
       args: [],
