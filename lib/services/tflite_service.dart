@@ -8,22 +8,63 @@ import 'package:image/image.dart' as img;
 import 'dart:math';
 import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 
-class TFLiteService {
+class TFLiteService with WidgetsBindingObserver {
   late Interpreter _interpreter;
   late List<String> _labels;
   bool _isModelLoaded = false;
 
   bool get isModelLoaded => _isModelLoaded;
+  //
+  void checkMemoryUsage(String operation) {
+    if (kDebugMode) {
+      final rss = ProcessInfo.currentRss;
+      print(
+        'Memory after $operation: ${(rss / 1024 / 1024).toStringAsFixed(2)} MB',
+      );
+    }
+  }
+  //
+
+  TFLiteService() {
+    WidgetsBinding.instance.addObserver(this);
+  }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.detached) {
+      dispose(); // 메모리 해제
+    }
+  }
 
   // 모델과 레이블 파일을 로드합니다.
-  Future<String> loadModel(BuildContext context) async {
+  Future<String> loadModel(BuildContext context, {int retryCount = 0}) async {
+    // //
+    // checkMemoryUsage("loadModel start");
+    // //
+    if (_isModelLoaded) {
+      _interpreter.close();
+      _isModelLoaded = false;
+    }
+
     try {
-      _interpreter = await Interpreter.fromAsset('assets/model_unquant.tflite');
+      // _interpreter = await Interpreter.fromAsset('assets/model_unquant.tflite');
+      final options = InterpreterOptions()..threads = 1;
+      _interpreter = await Interpreter.fromAsset(
+        'assets/model_unquant.tflite',
+        options: options,
+      );
+
       _labels = await _loadLabels(context);
       _isModelLoaded = true;
+      // //
+      // checkMemoryUsage("loadModel success");
+      // //
       return "AI model is ready!";
     } catch (e) {
+      // //
+      // checkMemoryUsage("loadModel failed");
+      // //
       _isModelLoaded = false;
+
       if (kDebugMode) {
         print("Failed to load model: $e");
       }
@@ -48,14 +89,18 @@ class TFLiteService {
     File imageFile,
     BuildContext context,
   ) async {
+    Float32List? inputTensor; // 변수 선언 추가
+    Float32List? outputData; // 변수 선언 추가
     try {
-      final inputTensor = await _preProcessImage(imageFile, context);
-
+      // 1. 이미지 전처리
+      inputTensor = await _preProcessImage(imageFile, context);
+      // 2. 텐서 reshape
       final reshapedInput = inputTensor.reshape([1, 224, 224, 3]);
-
       final outputTensor = _interpreter.getOutputTensor(0);
       final outputShape = outputTensor.shape;
-      final outputData = Float32List(outputShape[0] * outputShape[1]);
+
+      // 3. 출력 버퍼 생성
+      outputData = Float32List(outputShape[0] * outputShape[1]);
 
       final inputs = [reshapedInput];
       final outputs = {0: outputData.buffer};
@@ -64,7 +109,7 @@ class TFLiteService {
 
       final List<double> output = outputData.buffer.asFloat32List();
       if (kDebugMode) {
-        print("Model output: $output");
+        // print("Model output: $output");
       }
 
       final int maxIndex = output.indexOf(
@@ -101,6 +146,13 @@ class TFLiteService {
         print("Recognition error: $e");
       }
       throw Exception(S.of(context)!.errorImageAnalysis);
+    } finally {
+      // 메모리 즉시 해제
+      inputTensor = null;
+      outputData = null;
+
+      // checkMemoryUsage("runInference cleanup");
+      // //
     }
   }
 
@@ -111,7 +163,9 @@ class TFLiteService {
   ) async {
     img.Image? rawImage;
     try {
-      rawImage = img.decodeImage(imageFile.readAsBytesSync());
+      // rawImage = img.decodeImage(imageFile.readAsBytesSync());
+      final imageBytes = await imageFile.readAsBytes();
+      rawImage = img.decodeImage(imageBytes);
       if (rawImage == null) throw Exception(S.of(context)!.invalidImageFormat);
     } catch (e) {
       throw Exception(S.of(context)!.invalidImageFormat);
@@ -137,9 +191,21 @@ class TFLiteService {
     return convertedBytes;
   }
 
+  // 기존 dispose 메서드 수정
+  @override
   void dispose() {
+    // //
+    // checkMemoryUsage("dispose start");
+    // //
+
+    WidgetsBinding.instance.removeObserver(this);
+
     if (_isModelLoaded) {
       _interpreter.close();
+      _isModelLoaded = false; // 상태 업데이트
     }
+    // //
+    // checkMemoryUsage("dispose end");
+    // //
   }
 }
