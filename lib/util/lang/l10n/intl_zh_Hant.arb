@@ -58,6 +58,6 @@
   "allowFileSize": "已超過可處理的檔案大小。請選擇另一張圖片。",
   "invalidFile": "無效的圖片檔案。",
   "invalidImageFormat": "無效的圖片格式。請選擇有效的 JPG 或 PNG 檔案。",
-  "errorModelLoad": "載入 AI 模型失敗。請重新啟動應用程式。",
+  "errorModelLoad": "記憶體不足。 請關閉其他應用程式後再試一次。",
   "errorImageAnalysis": "在圖片分析期間發生錯誤。請選擇另一張圖片。"
 }
