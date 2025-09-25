@@ -58,6 +58,6 @@
   "allowFileSize": "Đã vượt quá dung lượng xử lý. \nVui lòng chọn một hình ảnh khác.",
   "invalidFile": "Tệp hình ảnh không hợp lệ.",
   "invalidImageFormat": "Định dạng hình ảnh không hợp lệ. Vui lòng chọn một tệp JPG hoặc PNG hợp lệ.",
-  "errorModelLoad": "Không thể tải mô hình AI. Vui lòng khởi động lại ứng dụng.",
+  "errorModelLoad": "Bộ nhớ đang thấp. Vui lòng đóng các ứng dụng khác và thử lại.",
   "errorImageAnalysis": "Đã xảy ra lỗi trong quá trình phân tích hình ảnh. Vui lòng chọn một hình ảnh khác."
 }
