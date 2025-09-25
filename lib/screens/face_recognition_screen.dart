@@ -205,10 +205,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
           } else if (confidence > 0.4) {
             final decade = int.parse(ageGroups[maxIndex].substring(0, 2));
             final estimatedAge = decade + randomDigit;
+            // _resultText ="${ageGroups[maxIndex]}${S.of(context)!.predictAgeRange}"; //"대로 추정됩니다.",
             _resultText =
-                // "${ageGroups[maxIndex]}${S.of(context)!.predictAgeRange}"; //"대로 추정됩니다.",
-                _resultText =
-                    "${getLocalizedAgeGroup(maxIndex, ageGroups, context)}${S.of(context)!.predictAgeRange}";
+                "${getLocalizedAgeGroup(maxIndex, ageGroups, context)}${S.of(context)!.predictAgeRange}";
             _agePopupText = "$estimatedAge${S.of(context)!.age}"; //"살"
           } else {
             _resultText =
@@ -223,7 +222,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     } catch (e) {
       setState(() {
         _resultText = "${S.of(context)!.errorImageAnalysis}";
-        ;
+
         _isLoading = false;
       });
     }
