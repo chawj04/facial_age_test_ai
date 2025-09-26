@@ -48,7 +48,11 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     if (!_tfliteService.isModelLoaded || _isLoading) return;
 
     // 전면광고 호출 - 이미지 선택 전에 표시
-    AdmobHandler().showInterstitialAd();
+    // AdmobHandler().showInterstitialAd();
+    if (_isImageSelected) {
+      // 이미 이미지가 선택된 상태에서만
+      AdmobHandler().showInterstitialAd();
+    }
 
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(

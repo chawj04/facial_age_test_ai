@@ -44,15 +44,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Results are for reference only, \nand may differ from reality. \n\n(Not for medical use)",
     ),
     "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
-      "An error occurred during image analysis. Please select another image.",
+      "An error occurred during image analysis. \nPlease select another image.",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "Memory is running low. Please close other apps and try again.",
+      "Memory is running low. \nPlease close other apps and try again.",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("Estimated Age"),
     "invalidFile": MessageLookupByLibrary.simpleMessage("Invalid image file."),
     "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
-      "Invalid image format. Please select a valid JPG or PNG file.",
+      "Invalid image format. \nPlease select a valid JPG or PNG file.",
     ),
     "mainButton": MessageLookupByLibrary.simpleMessage("Analyze My Facial Age"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(

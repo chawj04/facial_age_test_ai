@@ -44,17 +44,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "Kết quả chỉ mang tính tham khảo, \nvà có thể khác với thực tế. \n\n(Không dùng trong y tế)",
     ),
     "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
-      "Đã xảy ra lỗi trong quá trình phân tích hình ảnh. Vui lòng chọn một hình ảnh khác.",
+      "Đã xảy ra lỗi trong quá trình phân tích hình ảnh. \nVui lòng chọn một hình ảnh khác.",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "Bộ nhớ đang thấp. Vui lòng đóng các ứng dụng khác và thử lại.",
+      "Bộ nhớ đang thấp. \nVui lòng đóng các ứng dụng khác và thử lại.",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("Tuổi ước tính"),
     "invalidFile": MessageLookupByLibrary.simpleMessage(
       "Tệp hình ảnh không hợp lệ.",
     ),
     "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
-      "Định dạng hình ảnh không hợp lệ. Vui lòng chọn một tệp JPG hoặc PNG hợp lệ.",
+      "Định dạng hình ảnh không hợp lệ. \nVui lòng chọn một tệp JPG hoặc PNG hợp lệ.",
     ),
     "mainButton": MessageLookupByLibrary.simpleMessage(
       "Phân tích tuổi khuôn mặt của tôi.",

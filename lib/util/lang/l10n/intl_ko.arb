@@ -57,7 +57,7 @@
   "allowFiles": "JPG, JPEG, PNG 파일만 허용됩니다.",
   "allowFileSize": "처리 가능한 용량을 초과했습니다. \n\n다른 이미지를 선택해주세요.",
   "invalidFile": "유효하지 않은 이미지 파일입니다.",
-  "invalidImageFormat": "유효하지 않은 이미지 형식입니다. 올바른 JPG 또는 PNG 파일을 선택해주세요.",
-  "errorModelLoad": "메모리가 부족합니다. 사용하지 않는 다른 앱을 종료하고 다시 시도해 주세요.",
-  "errorImageAnalysis": "이미지 분석 중 오류가 발생했습니다. 다른 이미지를 선택해주세요."
+  "invalidImageFormat": "유효하지 않은 이미지 형식입니다. \n올바른 JPG 또는 PNG 파일을 선택해주세요.",
+  "errorModelLoad": "메모리가 부족합니다. \n사용하지 않는 다른 앱을 종료하고 다시 시도해 주세요.",
+  "errorImageAnalysis": "이미지 분석 중 오류가 발생했습니다. \n다른 이미지를 선택해주세요."
 }

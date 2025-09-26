@@ -57,7 +57,7 @@
   "allowFiles": "Chỉ cho phép các tệp JPG, JPEG và PNG.",
   "allowFileSize": "Đã vượt quá dung lượng xử lý. \nVui lòng chọn một hình ảnh khác.",
   "invalidFile": "Tệp hình ảnh không hợp lệ.",
-  "invalidImageFormat": "Định dạng hình ảnh không hợp lệ. Vui lòng chọn một tệp JPG hoặc PNG hợp lệ.",
-  "errorModelLoad": "Bộ nhớ đang thấp. Vui lòng đóng các ứng dụng khác và thử lại.",
-  "errorImageAnalysis": "Đã xảy ra lỗi trong quá trình phân tích hình ảnh. Vui lòng chọn một hình ảnh khác."
+  "invalidImageFormat": "Định dạng hình ảnh không hợp lệ. \nVui lòng chọn một tệp JPG hoặc PNG hợp lệ.",
+  "errorModelLoad": "Bộ nhớ đang thấp. \nVui lòng đóng các ứng dụng khác và thử lại.",
+  "errorImageAnalysis": "Đã xảy ra lỗi trong quá trình phân tích hình ảnh. \nVui lòng chọn một hình ảnh khác."
 }

@@ -127,7 +127,7 @@ class AdmobHandler {
       adUnitId: _bannerAdUnitId,
       listener: BannerAdListener(
         onAdLoaded: (ad) {
-          debugPrint('배너 광고 로드 완료');
+          // debugPrint('배너 광고 로드 완료');
           _notifyBannerStateChanged(); // 상태 변경 알림
         },
         onAdFailedToLoad: (ad, error) {

@@ -42,15 +42,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "結果は参考としてご利用ください。               \n\n(医療用ではありません)",
     ),
     "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
-      "画像分析中にエラーが発生しました。別の画像を選択してください。",
+      "画像分析中にエラーが発生しました。\n別の画像を選択してください。",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "メモリが不足しています。 他のアプリを終了してから、再度お試しください。",
+      "メモリが不足しています。 \n他のアプリを終了してから、再度お試しください。",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("推定年齢"),
     "invalidFile": MessageLookupByLibrary.simpleMessage("無効な画像ファイルです。"),
     "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
-      "無効な画像形式です。有効なJPGまたはPNGファイルを選択してください。",
+      "無効な画像形式です。\n有効なJPGまたはPNGファイルを選択してください。",
     ),
     "mainButton": MessageLookupByLibrary.simpleMessage("顔年齢を診断する"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(

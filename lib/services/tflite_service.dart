@@ -1,3 +1,4 @@
+import 'package:facial_age_test_ai/main.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,29 +8,30 @@ import 'dart:typed_data';
 import 'package:image/image.dart' as img;
 import 'dart:math';
 import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
+import 'package:facial_age_test_ai/screens/intro_screen.dart';
 
 class TFLiteService with WidgetsBindingObserver {
   late Interpreter _interpreter;
   late List<String> _labels;
   bool _isModelLoaded = false;
+  bool _hasLoadError = false;
 
   bool get isModelLoaded => _isModelLoaded;
-  //
-  void checkMemoryUsage(String operation) {
-    if (kDebugMode) {
-      final rss = ProcessInfo.currentRss;
-      print(
-        'Memory after $operation: ${(rss / 1024 / 1024).toStringAsFixed(2)} MB',
-      );
-    }
-  }
-  //
 
   TFLiteService() {
     WidgetsBinding.instance.addObserver(this);
   }
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    debugPrint('AppLifecycleState: $state');
+    if (_hasLoadError && state == AppLifecycleState.resumed) {
+      final currentRoute = MyApp.navigatorKey.currentState?.overlay?.context;
+
+      if (currentRoute != null) {
+        MyApp.navigatorKey.currentState?.popUntil((route) => route.isFirst);
+      }
+    }
+
     if (state == AppLifecycleState.detached) {
       dispose(); // 메모리 해제
     }
@@ -37,14 +39,10 @@ class TFLiteService with WidgetsBindingObserver {
 
   // 모델과 레이블 파일을 로드합니다.
   Future<String> loadModel(BuildContext context, {int retryCount = 0}) async {
-    // //
-    // checkMemoryUsage("loadModel start");
-    // //
     if (_isModelLoaded) {
       _interpreter.close();
       _isModelLoaded = false;
     }
-
     try {
       // _interpreter = await Interpreter.fromAsset('assets/model_unquant.tflite');
       final options = InterpreterOptions()..threads = 1;
@@ -55,14 +53,10 @@ class TFLiteService with WidgetsBindingObserver {
 
       _labels = await _loadLabels(context);
       _isModelLoaded = true;
-      // //
-      // checkMemoryUsage("loadModel success");
-      // //
+      _hasLoadError = false;
       return "AI model is ready!";
     } catch (e) {
-      // //
-      // checkMemoryUsage("loadModel failed");
-      // //
+      _hasLoadError = true;
       _isModelLoaded = false;
 
       if (kDebugMode) {
@@ -130,7 +124,6 @@ class TFLiteService with WidgetsBindingObserver {
       ];
 
       final random = Random();
-      // final randomDigit = random.nextInt(10);
       final randomDigit = (random.nextInt(10) < 2)
           ? random.nextInt(2) + 8
           : random.nextInt(6) + 2;
@@ -150,9 +143,6 @@ class TFLiteService with WidgetsBindingObserver {
       // 메모리 즉시 해제
       inputTensor = null;
       outputData = null;
-
-      // checkMemoryUsage("runInference cleanup");
-      // //
     }
   }
 
@@ -163,7 +153,6 @@ class TFLiteService with WidgetsBindingObserver {
   ) async {
     img.Image? rawImage;
     try {
-      // rawImage = img.decodeImage(imageFile.readAsBytesSync());
       final imageBytes = await imageFile.readAsBytes();
       rawImage = img.decodeImage(imageBytes);
       if (rawImage == null) throw Exception(S.of(context)!.invalidImageFormat);
@@ -194,18 +183,11 @@ class TFLiteService with WidgetsBindingObserver {
   // 기존 dispose 메서드 수정
   @override
   void dispose() {
-    // //
-    // checkMemoryUsage("dispose start");
-    // //
-
     WidgetsBinding.instance.removeObserver(this);
 
     if (_isModelLoaded) {
       _interpreter.close();
       _isModelLoaded = false; // 상태 업데이트
     }
-    // //
-    // checkMemoryUsage("dispose end");
-    // //
   }
 }

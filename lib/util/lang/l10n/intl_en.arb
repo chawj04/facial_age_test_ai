@@ -57,7 +57,7 @@
   "allowFiles": "Only JPG, JPEG, and PNG files are allowed.",
   "allowFileSize": "The maximum file size has been exceeded. \nPlease select a new image.",
   "invalidFile": "Invalid image file.",
-  "invalidImageFormat": "Invalid image format. Please select a valid JPG or PNG file.",
-  "errorModelLoad": "Memory is running low. Please close other apps and try again.",
-  "errorImageAnalysis": "An error occurred during image analysis. Please select another image."
+  "invalidImageFormat": "Invalid image format. \nPlease select a valid JPG or PNG file.",
+  "errorModelLoad": "Memory is running low. \nPlease close other apps and try again.",
+  "errorImageAnalysis": "An error occurred during image analysis. \nPlease select another image."
 }

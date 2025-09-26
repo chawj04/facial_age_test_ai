@@ -599,30 +599,30 @@ class S {
     );
   }
 
-  /// `Invalid image format. Please select a valid JPG or PNG file.`
+  /// `Invalid image format. \nPlease select a valid JPG or PNG file.`
   String get invalidImageFormat {
     return Intl.message(
-      'Invalid image format. Please select a valid JPG or PNG file.',
+      'Invalid image format. \nPlease select a valid JPG or PNG file.',
       name: 'invalidImageFormat',
       desc: '',
       args: [],
     );
   }
 
-  /// `Memory is running low. Please close other apps and try again.`
+  /// `Memory is running low. \nPlease close other apps and try again.`
   String get errorModelLoad {
     return Intl.message(
-      'Memory is running low. Please close other apps and try again.',
+      'Memory is running low. \nPlease close other apps and try again.',
       name: 'errorModelLoad',
       desc: '',
       args: [],
     );
   }
 
-  /// `An error occurred during image analysis. Please select another image.`
+  /// `An error occurred during image analysis. \nPlease select another image.`
   String get errorImageAnalysis {
     return Intl.message(
-      'An error occurred during image analysis. Please select another image.',
+      'An error occurred during image analysis. \nPlease select another image.',
       name: 'errorImageAnalysis',
       desc: '',
       args: [],

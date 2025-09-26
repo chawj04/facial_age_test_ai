@@ -44,15 +44,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "결과는 참고용이며 실제와 차이가 있을 수 있습니다.\n\n(의료 목적으로 사용 불가)",
     ),
     "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
-      "이미지 분석 중 오류가 발생했습니다. 다른 이미지를 선택해주세요.",
+      "이미지 분석 중 오류가 발생했습니다. \n다른 이미지를 선택해주세요.",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "메모리가 부족합니다. 사용하지 않는 다른 앱을 종료하고 다시 시도해 주세요.",
+      "메모리가 부족합니다. \n사용하지 않는 다른 앱을 종료하고 다시 시도해 주세요.",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("추정 나이"),
     "invalidFile": MessageLookupByLibrary.simpleMessage("유효하지 않은 이미지 파일입니다."),
     "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
-      "유효하지 않은 이미지 형식입니다. 올바른 JPG 또는 PNG 파일을 선택해주세요.",
+      "유효하지 않은 이미지 형식입니다. \n올바른 JPG 또는 PNG 파일을 선택해주세요.",
     ),
     "mainButton": MessageLookupByLibrary.simpleMessage("나의 외모 나이 알아보기"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(

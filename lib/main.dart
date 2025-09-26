@@ -29,7 +29,8 @@ void main() async {
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
-
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
   @override
   State<MyApp> createState() => _MyAppState();
 }
@@ -58,6 +59,8 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      //naviatorKey
+      navigatorKey: MyApp.navigatorKey,
       //debug_Mode_check
       debugShowCheckedModeBanner: false,
       // 다국어 설정

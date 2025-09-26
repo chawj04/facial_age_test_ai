@@ -42,15 +42,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "結果僅供參考，\n可能與實際情況不同。\n\n(非醫療用途)",
     ),
     "errorImageAnalysis": MessageLookupByLibrary.simpleMessage(
-      "在圖片分析期間發生錯誤。請選擇另一張圖片。",
+      "在圖片分析期間發生錯誤。\n請選擇另一張圖片。",
     ),
     "errorModelLoad": MessageLookupByLibrary.simpleMessage(
-      "記憶體不足。 請關閉其他應用程式後再試一次。",
+      "記憶體不足。 \n請關閉其他應用程式後再試一次。",
     ),
     "estimatedAge": MessageLookupByLibrary.simpleMessage("預估年齡"),
     "invalidFile": MessageLookupByLibrary.simpleMessage("無效的圖片檔案。"),
     "invalidImageFormat": MessageLookupByLibrary.simpleMessage(
-      "無效的圖片格式。請選擇有效的 JPG 或 PNG 檔案。",
+      "無效的圖片格式。\n請選擇有效的 JPG 或 PNG 檔案。",
     ),
     "mainButton": MessageLookupByLibrary.simpleMessage("分析我的臉部年齡。"),
     "mainCaution": MessageLookupByLibrary.simpleMessage("*照片僅在裝置上處理。"),
