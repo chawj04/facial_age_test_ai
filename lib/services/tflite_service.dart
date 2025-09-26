@@ -8,7 +8,6 @@ import 'dart:typed_data';
 import 'package:image/image.dart' as img;
 import 'dart:math';
 import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
-import 'package:facial_age_test_ai/screens/intro_screen.dart';
 
 class TFLiteService with WidgetsBindingObserver {
   Interpreter? _interpreter;
@@ -18,17 +17,16 @@ class TFLiteService with WidgetsBindingObserver {
 
   bool get isModelLoaded => _isModelLoaded;
 
-  ///
-  void checkMemory(String operation) {
-    if (kDebugMode) {
-      Future.delayed(Duration(milliseconds: 500), () {
-        final rss = ProcessInfo.currentRss;
-        print('$operation: ${(rss / 1024 / 1024).toStringAsFixed(2)} MB');
-      });
-    }
-  }
-
-  ///
+  //
+  // void checkMemory(String operation) {
+  //   if (kDebugMode) {
+  //     Future.delayed(Duration(milliseconds: 100), () {
+  //       final rss = ProcessInfo.currentRss;
+  //       print('$operation: ${(rss / 1024 / 1024).toStringAsFixed(2)} MB');
+  //     });
+  //   }
+  // }
+  //
 
   TFLiteService() {
     WidgetsBinding.instance.addObserver(this);
@@ -45,7 +43,7 @@ class TFLiteService with WidgetsBindingObserver {
       }
     }
 
-    //에러시 화면이동 확인_로직
+    // 에러시 화면이동 확인_로직
     // if (state == AppLifecycleState.resumed) {
     //   final currentRoute = MyApp.navigatorKey.currentState?.overlay?.context;
     //   if (currentRoute != null) {
@@ -60,11 +58,14 @@ class TFLiteService with WidgetsBindingObserver {
 
   // 모델과 레이블 파일을 로드합니다.
   Future<String> loadModel(BuildContext context, {int retryCount = 0}) async {
-    if (_isModelLoaded) {
+    // if (_isModelLoaded) {
+    //   _interpreter?.close();
+    //   _isModelLoaded = false;
+    // }
+    if (_interpreter != null) {
       _interpreter?.close();
-      _isModelLoaded = false;
+      _interpreter = null;
     }
-
     try {
       // _interpreter = await Interpreter.fromAsset('assets/model_unquant.tflite');
       final options = InterpreterOptions()..threads = 1;
