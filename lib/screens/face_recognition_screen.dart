@@ -43,6 +43,17 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       _resultText = result;
     });
   }
+  // 100번마다 상태 업데이트테스트
+  // Future<void> _loadModel() async {
+  //   for (int i = 1; i <= 3000; i++) {
+  //     final result = await _tfliteService.loadModel(context);
+  //     if (i % 100 == 0) {
+  //       setState(() {
+  //         _resultText = '$result ($i/3000 완료)';
+  //       });
+  //     }
+  //   }
+  // }
 
   Future<void> _pickImageAndRunInference() async {
     if (!_tfliteService.isModelLoaded || _isLoading) return;

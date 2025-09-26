@@ -11,19 +11,32 @@ import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 import 'package:facial_age_test_ai/screens/intro_screen.dart';
 
 class TFLiteService with WidgetsBindingObserver {
-  late Interpreter _interpreter;
-  late List<String> _labels;
+  Interpreter? _interpreter;
+  List<String>? _labels;
   bool _isModelLoaded = false;
   bool _hasLoadError = false;
 
   bool get isModelLoaded => _isModelLoaded;
+
+  ///
+  void checkMemory(String operation) {
+    if (kDebugMode) {
+      Future.delayed(Duration(milliseconds: 500), () {
+        final rss = ProcessInfo.currentRss;
+        print('$operation: ${(rss / 1024 / 1024).toStringAsFixed(2)} MB');
+      });
+    }
+  }
+
+  ///
 
   TFLiteService() {
     WidgetsBinding.instance.addObserver(this);
   }
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    debugPrint('AppLifecycleState: $state');
+    // debugPrint('AppLifecycleState: $state');
+
     if (_hasLoadError && state == AppLifecycleState.resumed) {
       final currentRoute = MyApp.navigatorKey.currentState?.overlay?.context;
 
@@ -31,6 +44,14 @@ class TFLiteService with WidgetsBindingObserver {
         MyApp.navigatorKey.currentState?.popUntil((route) => route.isFirst);
       }
     }
+
+    //에러시 화면이동 확인_로직
+    // if (state == AppLifecycleState.resumed) {
+    //   final currentRoute = MyApp.navigatorKey.currentState?.overlay?.context;
+    //   if (currentRoute != null) {
+    //     MyApp.navigatorKey.currentState?.popUntil((route) => route.isFirst);
+    //   }
+    // }
 
     if (state == AppLifecycleState.detached) {
       dispose(); // 메모리 해제
@@ -40,9 +61,10 @@ class TFLiteService with WidgetsBindingObserver {
   // 모델과 레이블 파일을 로드합니다.
   Future<String> loadModel(BuildContext context, {int retryCount = 0}) async {
     if (_isModelLoaded) {
-      _interpreter.close();
+      _interpreter?.close();
       _isModelLoaded = false;
     }
+
     try {
       // _interpreter = await Interpreter.fromAsset('assets/model_unquant.tflite');
       final options = InterpreterOptions()..threads = 1;
@@ -54,10 +76,13 @@ class TFLiteService with WidgetsBindingObserver {
       _labels = await _loadLabels(context);
       _isModelLoaded = true;
       _hasLoadError = false;
+      //
+      // checkMemory("model");
+      //
       return "AI model is ready!";
     } catch (e) {
-      _hasLoadError = true;
       _isModelLoaded = false;
+      _hasLoadError = true;
 
       if (kDebugMode) {
         print("Failed to load model: $e");
@@ -90,8 +115,8 @@ class TFLiteService with WidgetsBindingObserver {
       inputTensor = await _preProcessImage(imageFile, context);
       // 2. 텐서 reshape
       final reshapedInput = inputTensor.reshape([1, 224, 224, 3]);
-      final outputTensor = _interpreter.getOutputTensor(0);
-      final outputShape = outputTensor.shape;
+      final outputTensor = _interpreter?.getOutputTensor(0);
+      final outputShape = outputTensor!.shape;
 
       // 3. 출력 버퍼 생성
       outputData = Float32List(outputShape[0] * outputShape[1]);
@@ -99,7 +124,7 @@ class TFLiteService with WidgetsBindingObserver {
       final inputs = [reshapedInput];
       final outputs = {0: outputData.buffer};
 
-      _interpreter.runForMultipleInputs(inputs, outputs);
+      _interpreter?.runForMultipleInputs(inputs, outputs);
 
       final List<double> output = outputData.buffer.asFloat32List();
       if (kDebugMode) {
@@ -143,6 +168,9 @@ class TFLiteService with WidgetsBindingObserver {
       // 메모리 즉시 해제
       inputTensor = null;
       outputData = null;
+      //
+      // checkMemory("image");
+      //
     }
   }
 
@@ -186,8 +214,14 @@ class TFLiteService with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
 
     if (_isModelLoaded) {
-      _interpreter.close();
+      _interpreter?.close();
       _isModelLoaded = false; // 상태 업데이트
+      _labels?.clear();
+      _interpreter = null;
+      _labels = null;
     }
+    //
+    // checkMemory("dispose");
+    //
   }
 }
