@@ -17,9 +17,13 @@ void main() async {
     DeviceOrientation.portraitUp, // 세로 방향으로 고정
   ]);
 
-  final AdmobHandler admobHandler = AdmobHandler();
-  await admobHandler.initialize();
-  await admobHandler.loadInterstitialAd();
+  try {
+    final AdmobHandler admobHandler = AdmobHandler();
+    await admobHandler.initialize();
+  } catch (e) {
+    // AdMob 초기화 실패해도 앱은 계속 실행
+    debugPrint('AdMob 초기화 실패: $e');
+  }
 
   runApp(const MyApp());
 

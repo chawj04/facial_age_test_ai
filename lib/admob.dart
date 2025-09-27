@@ -122,6 +122,11 @@ class AdmobHandler {
 
   // 배너 광고 로드
   void _loadBannerAd() {
+    // 이전 배너 광고가 있으면 정리
+    if (_bannerAd != null) {
+      _bannerAd?.dispose();
+      _bannerAd = null;
+    }
     _bannerAd = BannerAd(
       size: AdSize.banner,
       adUnitId: _bannerAdUnitId,
@@ -146,6 +151,13 @@ class AdmobHandler {
   // 전면 광고 로드
   Future<void> loadInterstitialAd() async {
     if (!isAdEnabled) return;
+
+    // 이전 광고가 있으면 정리
+    if (_interstitialAd != null) {
+      _interstitialAd?.dispose();
+      _interstitialAd = null;
+      _isInterstitialAdLoaded = false;
+    }
 
     final completer = Completer<void>();
 
@@ -198,12 +210,22 @@ class AdmobHandler {
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         _isInterstitialAdLoaded = false;
-        preloadNextAd(); // 다음 광고 미리 로드 (non-blocking)
+        // 참조 완전 제거
+        _interstitialAd = null;
+        // 메모리 정리 강화
+        PaintingBinding.instance.imageCache.clear();
+
+        // preloadNextAd(); // 다음 광고 미리 로드 (non-blocking)
       },
       onAdFailedToShowFullScreenContent: (ad, error) {
         ad.dispose();
         _isInterstitialAdLoaded = false;
-        preloadNextAd(); // 실패해도 다음 광고 미리 로드
+        // 참조 완전 제거
+        _interstitialAd = null;
+        // 메모리 정리 강화
+        PaintingBinding.instance.imageCache.clear();
+
+        // preloadNextAd(); // 실패해도 다음 광고 미리 로드
       },
     );
 
@@ -212,7 +234,27 @@ class AdmobHandler {
 
   // 리소스 정리
   void dispose() {
-    _interstitialAd?.dispose();
-    _bannerAd?.dispose();
+    // _interstitialAd?.dispose();
+    // _bannerAd?.dispose();
+
+    // 전면 광고 정리
+    if (_interstitialAd != null) {
+      _interstitialAd?.dispose();
+      _interstitialAd = null;
+    }
+    _isInterstitialAdLoaded = false;
+
+    // 배너 광고 정리
+    if (_bannerAd != null) {
+      _bannerAd?.dispose();
+      _bannerAd = null;
+    }
+
+    // 콜백 정리
+    _onBannerStateChanged = null;
+
+    // 이미지 캐시 정리
+    PaintingBinding.instance.imageCache.clear();
+    PaintingBinding.instance.imageCache.clearLiveImages();
   }
 }

@@ -232,6 +232,11 @@ class TFLiteService with WidgetsBindingObserver {
       rawImage = null;
       resizedImage?.clear();
       resizedImage = null;
+
+      // 이미지 처리 후 시스템 캐시 정리
+      if (context.mounted) {
+        PaintingBinding.instance.imageCache.clearLiveImages();
+      }
     }
   }
 
@@ -252,6 +257,9 @@ class TFLiteService with WidgetsBindingObserver {
       _staticLabels?.clear();
       _staticInterpreter = null;
       _staticLabels = null;
+
+      // 에러 상태도 초기화
+      _staticHasLoadError = false;
     }
   }
 }

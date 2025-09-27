@@ -52,14 +52,6 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   Future<void> _pickImageAndRunInference() async {
     if (!_tfliteService.isModelLoaded || _isLoading) return;
 
-    // 전면광고 호출 - 이미지 선택 전에 표시
-    // AdmobHandler().showInterstitialAd();
-
-    if (_isImageSelected) {
-      // 이미 이미지가 선택된 상태에서만
-      AdmobHandler().showInterstitialAd();
-    }
-
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(
       source: ImageSource.gallery,
@@ -172,7 +164,12 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       }
       return;
     }
-
+    // 이전 이미지가 있으면 메모리에서 정리
+    if (_image != null) {
+      _image = null;
+      // 이미지 캐시 정리
+      PaintingBinding.instance.imageCache.clearLiveImages();
+    }
     setState(() {
       _image = imageFile;
       _resultText = 'Recognizing...';
@@ -183,8 +180,25 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       _canShareScreenshot = false; // 새로운 이미지 선택 시 스크린샷 공유 불가능으로 설정
     });
 
+    // 잠깐 로딩 시작하는 모습 보여주기
+    for (int i = 1; i <= 4; i++) {
+      await Future.delayed(Duration(milliseconds: 500));
+      if (!mounted) return;
+      setState(() {
+        _loadingProgress = i / 60;
+      });
+    }
+    //전면광고 사진선택 -> 분석 로딩바 -> 광고 -> 다시 분석 로딩바
+    final admobHandler = AdmobHandler();
+    await admobHandler.loadInterstitialAd();
+    await admobHandler.showInterstitialAd();
+
+    // 광고 후 추가 메모리 정리
+    PaintingBinding.instance.imageCache.clear();
+    PaintingBinding.instance.imageCache.clearLiveImages();
+
     // 로딩 진행률을 0.45초마다 2~3%씩 업데이트하여 100%까지 채웁니다.
-    for (int i = 1; i <= 40; i++) {
+    for (int i = 4; i <= 40; i++) {
       await Future.delayed(const Duration(milliseconds: 450));
       if (!mounted) return;
       setState(() {
@@ -356,6 +370,20 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
   @override
   void dispose() {
+    // _tfliteService.dispose();
+    // super.dispose();
+
+    // 이미지 파일 참조 정리
+    _image = null;
+
+    // 텍스트 데이터 정리
+    _resultText = '';
+    _agePopupText = null;
+
+    // 이미지 캐시 정리
+    PaintingBinding.instance.imageCache.clear();
+    PaintingBinding.instance.imageCache.clearLiveImages();
+
     _tfliteService.dispose();
     super.dispose();
   }
