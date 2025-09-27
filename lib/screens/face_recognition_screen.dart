@@ -23,6 +23,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   double _loadingProgress = 0.0; // 로딩 진행률을 관리하는 변수
   bool _isImageSelected = false; // 이미지 선택 상태를 관리하는 변수 추가
   bool _canShareScreenshot = false; // 스크린샷 공유 가능 여부를 관리하는 변수
+  static int _imageProcessCount = 0; // 광고횟수 조절 +static(앱 전체 유지)
 
   // 허용된 확장자를 정적 Set으로 정의 (성능 최적화)
   static const Set<String> _allowedExtensions = {'jpg', 'jpeg', 'png'};
@@ -189,9 +190,14 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
       });
     }
     //전면광고 사진선택 -> 분석 로딩바 -> 광고 -> 다시 분석 로딩바
-    final admobHandler = AdmobHandler();
-    await admobHandler.loadInterstitialAd();
-    await admobHandler.showInterstitialAd();
+    //광고는 분석 3회당 1회
+    _imageProcessCount++;
+    if (_imageProcessCount % 3 == 0) {
+      final admobHandler = AdmobHandler();
+      await admobHandler.loadInterstitialAd();
+      await admobHandler.showInterstitialAd();
+      _imageProcessCount = 0;
+    }
 
     // 광고 후 추가 메모리 정리
     PaintingBinding.instance.imageCache.clear();

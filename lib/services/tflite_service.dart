@@ -28,14 +28,15 @@ class TFLiteService with WidgetsBindingObserver {
 
   bool get isModelLoaded => _staticIsModelLoaded;
 
-  //
+  // 메모리 테스트
+  // static double? _previousMemory;
   // void checkMemory(String operation) {
-  //   if (kDebugMode) {
-  //     Future.delayed(Duration(milliseconds: 100), () {
-  //       final rss = ProcessInfo.currentRss;
-  //       debugPrint('$operation: ${(rss / 1024 / 1024).toStringAsFixed(2)} MB');
-  //     });
-  //   }
+  //   final current = ProcessInfo.currentRss / 1024 / 1024;
+  //   final change = _previousMemory != null ? current - _previousMemory! : 0;
+  //   debugPrint(
+  //     '$operation: ${current.toStringAsFixed(2)}MB (${change > 0 ? "+" : ""}${change.toStringAsFixed(2)}MB)',
+  //   );
+  //   _previousMemory = current;
   // }
   //
 
@@ -52,6 +53,8 @@ class TFLiteService with WidgetsBindingObserver {
       if (currentRoute != null) {
         MyApp.navigatorKey.currentState?.popUntil((route) => route.isFirst);
       }
+      // 인스턴스 먼저 해제
+      dispose();
       // 에러 상황에서는 static 모델도 완전히 초기화
       TFLiteService.disposeModel();
     }
@@ -62,14 +65,17 @@ class TFLiteService with WidgetsBindingObserver {
     //   if (currentRoute != null) {
     //     MyApp.navigatorKey.currentState?.popUntil((route) => route.isFirst);
     //   }
-    //   // // 에러 상황에서는 static 모델도 완전히 초기화
+    //   // 인스턴스 먼저 해제
+    //   dispose();
+    //   // 에러 상황에서는 static 모델도 완전히 초기화
     //   TFLiteService.disposeModel();
     // }
 
     if (state == AppLifecycleState.detached) {
+      // 인스턴스 먼저 해제
+      dispose();
       // 앱이 완전히 종료될 때만 static 모델 해제
       TFLiteService.disposeModel();
-      dispose(); // 인스턴스 해제
     }
   }
 
@@ -80,10 +86,11 @@ class TFLiteService with WidgetsBindingObserver {
     }
 
     // 기존 모델이 있으면 해제 (첫 번째 로딩 실패 등의 경우)
-    if (_interpreter != null) {
+    if (_interpreter != null && !_isModelLoaded) {
       _interpreter?.close();
       _interpreter = null;
     }
+
     try {
       // _interpreter = await Interpreter.fromAsset('assets/model_unquant.tflite');
       final options = InterpreterOptions()..threads = 1;
@@ -187,6 +194,10 @@ class TFLiteService with WidgetsBindingObserver {
       // 메모리 즉시 해제
       inputTensor = null;
       outputData = null;
+
+      // iOS에서 강제 메모리 정리
+      PaintingBinding.instance.imageCache.clear();
+      PaintingBinding.instance.imageCache.clearLiveImages();
       //
       // checkMemory("image");
       //
@@ -251,15 +262,17 @@ class TFLiteService with WidgetsBindingObserver {
 
   // 앱 종료시에만 호출할 정적 메서드
   static void disposeModel() {
-    if (_staticIsModelLoaded && _staticInterpreter != null) {
-      _staticInterpreter?.close();
-      _staticIsModelLoaded = false;
-      _staticLabels?.clear();
-      _staticInterpreter = null;
-      _staticLabels = null;
+    _staticInterpreter?.close();
+    _staticIsModelLoaded = false;
+    _staticLabels?.clear();
+    _staticInterpreter = null;
+    _staticLabels = null;
 
-      // 에러 상태도 초기화
-      _staticHasLoadError = false;
-    }
+    // 에러 상태도 초기화
+    _staticHasLoadError = false;
+
+    // iOS 메모리 강제 정리
+    PaintingBinding.instance.imageCache.clear();
+    PaintingBinding.instance.imageCache.clearLiveImages();
   }
 }
