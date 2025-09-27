@@ -44,7 +44,7 @@ class TFLiteService with WidgetsBindingObserver {
   }
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    debugPrint('AppLifecycleState: $state');
+    // debugPrint('AppLifecycleState: $state');
 
     if (_hasLoadError && state == AppLifecycleState.resumed) {
       final currentRoute = MyApp.navigatorKey.currentState?.overlay?.context;
