@@ -40,26 +40,21 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   Future<void> _loadModel() async {
     final result = await _tfliteService.loadModel(context);
     setState(() {
-      _resultText = result;
+      // "AI model is already ready!" 메시지는 사용자에게 표시하지 않음
+      if (result == "AI model is already ready!") {
+        _resultText = "";
+      } else {
+        _resultText = result;
+      }
     });
   }
-  // 100번마다 상태 업데이트테스트
-  // Future<void> _loadModel() async {
-  //   for (int i = 1; i <= 3000; i++) {
-  //     final result = await _tfliteService.loadModel(context);
-  //     if (i % 100 == 0) {
-  //       setState(() {
-  //         _resultText = '$result ($i/3000 완료)';
-  //       });
-  //     }
-  //   }
-  // }
 
   Future<void> _pickImageAndRunInference() async {
     if (!_tfliteService.isModelLoaded || _isLoading) return;
 
     // 전면광고 호출 - 이미지 선택 전에 표시
     // AdmobHandler().showInterstitialAd();
+
     if (_isImageSelected) {
       // 이미 이미지가 선택된 상태에서만
       AdmobHandler().showInterstitialAd();
@@ -68,8 +63,8 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(
       source: ImageSource.gallery,
-      maxWidth: 1024, // 최대 가로 1024px
-      maxHeight: 1024, // 최대 세로 1024px
+      maxWidth: 512, // 최대 가로 512px
+      maxHeight: 512, // 최대 세로 512px
       imageQuality: 85, // JPEG 품질 85% (크기 vs 품질 균형)
     );
     if (pickedFile == null) return;
@@ -557,7 +552,8 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                           ),
                         )
                       else if (_resultText != "AI model is ready!" &&
-                          _resultText != "Loading model...")
+                          _resultText != "Loading model..." &&
+                          _resultText.isNotEmpty)
                         ConstrainedBox(
                           constraints: BoxConstraints(
                             maxHeight: 240 * scaleFactor, // 결과 카드 높이 제한 추가 증가

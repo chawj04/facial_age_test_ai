@@ -1,7 +1,6 @@
 import 'package:facial_age_test_ai/main.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'dart:io';
 import 'dart:typed_data';
@@ -10,19 +9,31 @@ import 'dart:math';
 import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 
 class TFLiteService with WidgetsBindingObserver {
-  Interpreter? _interpreter;
-  List<String>? _labels;
-  bool _isModelLoaded = false;
-  bool _hasLoadError = false;
+  static Interpreter? _staticInterpreter;
+  static List<String>? _staticLabels;
+  static bool _staticIsModelLoaded = false;
+  static bool _staticHasLoadError = false;
 
-  bool get isModelLoaded => _isModelLoaded;
+  Interpreter? get _interpreter => _staticInterpreter;
+  set _interpreter(Interpreter? value) => _staticInterpreter = value;
+
+  List<String>? get _labels => _staticLabels;
+  set _labels(List<String>? value) => _staticLabels = value;
+
+  bool get _isModelLoaded => _staticIsModelLoaded;
+  set _isModelLoaded(bool value) => _staticIsModelLoaded = value;
+
+  bool get _hasLoadError => _staticHasLoadError;
+  set _hasLoadError(bool value) => _staticHasLoadError = value;
+
+  bool get isModelLoaded => _staticIsModelLoaded;
 
   //
   // void checkMemory(String operation) {
   //   if (kDebugMode) {
   //     Future.delayed(Duration(milliseconds: 100), () {
   //       final rss = ProcessInfo.currentRss;
-  //       print('$operation: ${(rss / 1024 / 1024).toStringAsFixed(2)} MB');
+  //       debugPrint('$operation: ${(rss / 1024 / 1024).toStringAsFixed(2)} MB');
   //     });
   //   }
   // }
@@ -33,7 +44,7 @@ class TFLiteService with WidgetsBindingObserver {
   }
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // debugPrint('AppLifecycleState: $state');
+    debugPrint('AppLifecycleState: $state');
 
     if (_hasLoadError && state == AppLifecycleState.resumed) {
       final currentRoute = MyApp.navigatorKey.currentState?.overlay?.context;
@@ -41,27 +52,34 @@ class TFLiteService with WidgetsBindingObserver {
       if (currentRoute != null) {
         MyApp.navigatorKey.currentState?.popUntil((route) => route.isFirst);
       }
+      // 에러 상황에서는 static 모델도 완전히 초기화
+      TFLiteService.disposeModel();
     }
 
-    // 에러시 화면이동 확인_로직
+    // // 에러시 화면이동 확인_로직
     // if (state == AppLifecycleState.resumed) {
     //   final currentRoute = MyApp.navigatorKey.currentState?.overlay?.context;
     //   if (currentRoute != null) {
     //     MyApp.navigatorKey.currentState?.popUntil((route) => route.isFirst);
     //   }
+    //   // // 에러 상황에서는 static 모델도 완전히 초기화
+    //   TFLiteService.disposeModel();
     // }
 
     if (state == AppLifecycleState.detached) {
-      dispose(); // 메모리 해제
+      // 앱이 완전히 종료될 때만 static 모델 해제
+      TFLiteService.disposeModel();
+      dispose(); // 인스턴스 해제
     }
   }
 
   // 모델과 레이블 파일을 로드합니다.
   Future<String> loadModel(BuildContext context, {int retryCount = 0}) async {
-    // if (_isModelLoaded) {
-    //   _interpreter?.close();
-    //   _isModelLoaded = false;
-    // }
+    if (_isModelLoaded && _interpreter != null) {
+      return "AI model is already ready!";
+    }
+
+    // 기존 모델이 있으면 해제 (첫 번째 로딩 실패 등의 경우)
     if (_interpreter != null) {
       _interpreter?.close();
       _interpreter = null;
@@ -86,9 +104,9 @@ class TFLiteService with WidgetsBindingObserver {
       _hasLoadError = true;
 
       if (kDebugMode) {
-        print("Failed to load model: $e");
+        debugPrint("Failed to load model: $e");
       }
-      return S.of(context)!.errorModelLoad;
+      return S.of(context).errorModelLoad;
     }
   }
 
@@ -129,7 +147,7 @@ class TFLiteService with WidgetsBindingObserver {
 
       final List<double> output = outputData.buffer.asFloat32List();
       if (kDebugMode) {
-        // print("Model output: $output");
+        // debugPrint("Model output: $output");
       }
 
       final int maxIndex = output.indexOf(
@@ -162,9 +180,9 @@ class TFLiteService with WidgetsBindingObserver {
       };
     } catch (e) {
       if (kDebugMode) {
-        print("Recognition error: $e");
+        debugPrint("Recognition error: $e");
       }
-      throw Exception(S.of(context)!.errorImageAnalysis);
+      throw Exception(S.of(context).errorImageAnalysis);
     } finally {
       // 메모리 즉시 해제
       inputTensor = null;
@@ -181,48 +199,59 @@ class TFLiteService with WidgetsBindingObserver {
     BuildContext context,
   ) async {
     img.Image? rawImage;
+    img.Image? resizedImage;
     try {
       final imageBytes = await imageFile.readAsBytes();
       rawImage = img.decodeImage(imageBytes);
-      if (rawImage == null) throw Exception(S.of(context)!.invalidImageFormat);
-    } catch (e) {
-      throw Exception(S.of(context)!.invalidImageFormat);
-    }
+      if (rawImage == null) throw Exception(S.of(context).invalidImageFormat);
 
-    final resizedImage = img.copyResize(rawImage, width: 224, height: 224);
+      resizedImage = img.copyResize(rawImage, width: 224, height: 224);
+      rawImage?.clear();
+      rawImage = null;
 
-    final convertedBytes = Float32List(1 * 224 * 224 * 3);
-    int pixelIndex = 0;
+      final convertedBytes = Float32List(1 * 224 * 224 * 3);
 
-    final floatMean = 127.5;
-    final floatStd = 127.5;
+      int pixelIndex = 0;
 
-    for (int y = 0; y < 224; y++) {
-      for (int x = 0; x < 224; x++) {
-        final pixel = resizedImage.getPixel(x, y);
-        convertedBytes[pixelIndex++] = (pixel.r - floatMean) / floatStd;
-        convertedBytes[pixelIndex++] = (pixel.g - floatMean) / floatStd;
-        convertedBytes[pixelIndex++] = (pixel.b - floatMean) / floatStd;
+      final floatMean = 127.5;
+      final floatStd = 127.5;
+
+      for (int y = 0; y < 224; y++) {
+        for (int x = 0; x < 224; x++) {
+          final pixel = resizedImage.getPixel(x, y);
+          convertedBytes[pixelIndex++] = (pixel.r - floatMean) / floatStd;
+          convertedBytes[pixelIndex++] = (pixel.g - floatMean) / floatStd;
+          convertedBytes[pixelIndex++] = (pixel.b - floatMean) / floatStd;
+        }
       }
+      return convertedBytes;
+    } catch (e) {
+      throw Exception(S.of(context).invalidImageFormat);
+    } finally {
+      rawImage?.clear();
+      rawImage = null;
+      resizedImage?.clear();
+      resizedImage = null;
     }
-
-    return convertedBytes;
   }
 
   // 기존 dispose 메서드 수정
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-
-    if (_isModelLoaded) {
-      _interpreter?.close();
-      _isModelLoaded = false; // 상태 업데이트
-      _labels?.clear();
-      _interpreter = null;
-      _labels = null;
-    }
     //
     // checkMemory("dispose");
     //
+  }
+
+  // 앱 종료시에만 호출할 정적 메서드
+  static void disposeModel() {
+    if (_staticIsModelLoaded && _staticInterpreter != null) {
+      _staticInterpreter?.close();
+      _staticIsModelLoaded = false;
+      _staticLabels?.clear();
+      _staticInterpreter = null;
+      _staticLabels = null;
+    }
   }
 }
