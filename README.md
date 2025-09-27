@@ -21,7 +21,7 @@ This app uses machine learning to estimate a person's age from facial photograph
 - **ML Engine**: TensorFlow Lite (tflite_flutter 0.11.0)
 - **Platform**: iOS 14.5+ (with App Tracking Transparency)
 - **Monetization**: Google Mobile Ads 6.0.0
-- **Image Processing**: Custom preprocessing with validation
+- **Image Processing**: Memory-optimized preprocessing with resolution scaling and validation
 - **Internationalization**: flutter_intl with ARB files
 
 ## Architecture Highlights
@@ -29,12 +29,15 @@ This app uses machine learning to estimate a person's age from facial photograph
 ### Static Model Management
 - TensorFlow Lite model loaded once and retained in memory
 - Prevents memory leaks from repeated model loading/unloading
-- Optimized for iOS memory constraints (stable at 590-600MB)
+- Optimized for iOS memory constraints (stable at 430-450MB)
 
 ### Memory Optimization
-- Automatic cache clearing after image processing
-- Lifecycle-aware resource management
-- GC-friendly object disposal patterns
+- **Resolution optimization**: Reduced tensor size from 224×224 to 112×112 (75% memory reduction)
+- **Input image optimization**: Limited to 320×320 pixels for efficient processing
+- **Automatic cache clearing**: Image cache cleanup after each processing cycle
+- **Lifecycle-aware resource management**: Proper disposal during app state changes
+- **GC-friendly object disposal patterns**: Immediate null assignment and cleanup
+- **Static model management**: Single model instance prevents memory accumulation
 
 ### Security Features
 - File system access restrictions via Info.plist
@@ -155,9 +158,9 @@ The app includes several iOS-specific configurations in `Info.plist`:
 
 ### Memory Usage
 - Initial load: ~370MB
-- With model: ~500MB
-- Processing peak: ~630MB (temporary spikes)
-- Stable operation: 590-600MB
+- With model: ~430-450MB
+- Processing peak: ~480-490MB (temporary spikes)
+- Stable operation: 430-450MB
 
 ### Processing Speed
 - Model loading: ~1-2 seconds (first time only)

@@ -56,9 +56,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(
       source: ImageSource.gallery,
-      maxWidth: 512, // 최대 가로 512px
-      maxHeight: 512, // 최대 세로 512px
-      imageQuality: 85, // JPEG 품질 85% (크기 vs 품질 균형)
+      maxWidth: 320, // 최대 가로 320px
+      maxHeight: 320, // 최대 세로 320px
+      imageQuality: 80, // JPEG 품질 80% (크기 vs 품질 균형)
     );
     if (pickedFile == null) return;
 
