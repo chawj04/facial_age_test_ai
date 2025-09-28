@@ -140,7 +140,7 @@ class TFLiteService with WidgetsBindingObserver {
       // 1. 이미지 전처리
       inputTensor = await _preProcessImage(imageFile, context);
       // 2. 텐서 reshape
-      final reshapedInput = inputTensor.reshape([1, 112, 112, 3]);
+      final reshapedInput = inputTensor.reshape([1, 224, 224, 3]);
       final outputTensor = _interpreter?.getOutputTensor(0);
       final outputShape = outputTensor!.shape;
 
@@ -216,19 +216,19 @@ class TFLiteService with WidgetsBindingObserver {
       rawImage = img.decodeImage(imageBytes);
       if (rawImage == null) throw Exception(S.of(context).invalidImageFormat);
 
-      resizedImage = img.copyResize(rawImage, width: 112, height: 112);
+      resizedImage = img.copyResize(rawImage, width: 224, height: 224);
       rawImage?.clear();
       rawImage = null;
 
-      final convertedBytes = Float32List(1 * 112 * 112 * 3);
+      final convertedBytes = Float32List(1 * 224 * 224 * 3);
 
       int pixelIndex = 0;
 
       final floatMean = 127.5;
       final floatStd = 127.5;
 
-      for (int y = 0; y < 112; y++) {
-        for (int x = 0; x < 112; x++) {
+      for (int y = 0; y < 224; y++) {
+        for (int x = 0; x < 224; x++) {
           final pixel = resizedImage.getPixel(x, y);
           convertedBytes[pixelIndex++] = (pixel.r - floatMean) / floatStd;
           convertedBytes[pixelIndex++] = (pixel.g - floatMean) / floatStd;
