@@ -8,21 +8,25 @@ This app uses machine learning to estimate a person's age from facial photograph
 
 ## Key Features
 
-- **AI-powered Age Estimation**: TensorFlow Lite model for accurate age prediction
+- **AI-powered Age Estimation**: TensorFlow Lite model for accurate age prediction from facial images
 - **Multi-language Support**: 5 languages (Korean, English, Japanese, Vietnamese, Traditional Chinese)
-- **Privacy-focused**: All image processing happens locally on device
-- **Memory Optimized**: Static model management for efficient resource usage
-- **AdMob Integration**: Revenue generation with policy-compliant ad frequency
-- **Security Hardened**: File access restrictions and image validation
+- **Privacy-focused**: All image processing happens locally on device - no data sent to external servers
+- **Static Model Management**: Optimized memory usage with single model instance across app lifecycle
+- **AdMob Integration**: Revenue generation with policy-compliant ad frequency (every 3rd analysis)
+- **App Tracking Transparency**: Full iOS 14.5+ compliance with user privacy controls
+- **Gallery Integration**: Save results to photo library with user permission
+- **Native Splash Screen**: Custom branding with flutter_native_splash integration
 
 ## Technical Stack
 
-- **Framework**: Flutter 3.8.1+
+- **Framework**: Flutter SDK 3.8.1+
 - **ML Engine**: TensorFlow Lite (tflite_flutter 0.11.0)
 - **Platform**: iOS 14.5+ (with App Tracking Transparency)
 - **Monetization**: Google Mobile Ads 6.0.0
-- **Image Processing**: Memory-optimized preprocessing with resolution scaling and validation
-- **Internationalization**: flutter_intl with ARB files
+- **Image Processing**: image 4.1.3 with memory-optimized preprocessing
+- **Gallery Access**: image_gallery_saver 2.0.3 + permission_handler 11.0.1
+- **Internationalization**: flutter_intl with ARB files for 5 languages
+- **UI Icons**: Cupertino Icons 1.0.8 for native iOS feel
 
 ## Architecture Highlights
 
@@ -72,7 +76,7 @@ assets/
 ### Prerequisites
 - macOS with Xcode 14.0+
 - Flutter SDK 3.8.1+
-- iOS Simulator or physical iOS device
+- iOS Simulator or physical iOS device (iOS 14.5+)
 - CocoaPods installed
 
 ### Installation
@@ -83,26 +87,43 @@ git clone [repository-url]
 cd facial_age_test_ai
 ```
 
-2. Install dependencies
+2. Install Flutter dependencies
 ```bash
 flutter pub get
+```
+
+3. Install iOS dependencies
+```bash
 cd ios && pod install && cd ..
 ```
 
-3. Configure AdMob (Optional)
+4. Configure AdMob (Optional for testing)
    - Update iOS app ID in `ios/Runner/Info.plist`
-   - Replace test ad unit IDs in `lib/admob.dart`
+   - Replace test ad unit IDs in `lib/admob.dart` with your production IDs
 
-4. Run the application
+5. Generate app icons and splash screen
+```bash
+flutter pub run flutter_launcher_icons
+flutter pub run flutter_native_splash:create
+```
+
+6. Run the application
 ```bash
 flutter run -d ios
 ```
 
-## iOS Build and Deployment
+### Internationalization Setup
+
+If adding new languages:
+```bash
+flutter packages pub run intl_utils:generate
+```
+
+## Build and Deployment
 
 ### Development Build
 ```bash
-flutter build ios --debug
+flutter build ios --debug --flavor dev
 ```
 
 ### Release Build
@@ -111,19 +132,28 @@ flutter build ipa --release
 ```
 
 ### App Store Deployment
-1. Open `ios/Runner.xcworkspace` in Xcode
-2. Configure signing certificates and provisioning profiles
-3. Update version numbers in `pubspec.yaml`
-4. Archive and upload through Xcode or Transporter
+1. Update version in `pubspec.yaml` (currently 1.1.0+1)
+2. Open `ios/Runner.xcworkspace` in Xcode
+3. Configure signing certificates and provisioning profiles
+4. Set deployment target to iOS 14.5+
+5. Archive and upload through Xcode or Transporter
 
-### Important iOS Configuration
+### Key iOS Configuration
 
-The app includes several iOS-specific configurations in `Info.plist`:
+The app includes critical iOS-specific configurations in `Info.plist`:
 
-- **UIFileSharingEnabled**: `false` - Prevents external file access
-- **ITSAppUsesNonExemptEncryption**: `false` - Simplifies App Store review
-- **NSUserTrackingUsageDescription**: Required for AdMob tracking
-- **NSPhotoLibraryUsageDescription**: Required for gallery save feature
+- **UIFileSharingEnabled**: `false` - Prevents external file access for security
+- **ITSAppUsesNonExemptEncryption**: `false` - Simplifies App Store review process
+- **NSUserTrackingUsageDescription**: Required for AdMob App Tracking Transparency
+- **NSPhotoLibraryUsageDescription**: Required for gallery save functionality
+- **LSSupportsOpeningDocumentsInPlace**: `false` - Additional security measure
+- **UIFileSharingEnabled**: `false` - Disables iTunes file sharing
+- **CFBundleLocalizations**: Declares supported languages (ko, en, ja, vi, zh-Hant)
+
+### Portrait-Only Orientation
+App is configured for portrait-only mode via:
+- `main.dart`: `SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp])`
+- iOS project settings: Portrait orientation only
 
 ## Memory Management Strategy
 
@@ -156,24 +186,37 @@ The app includes several iOS-specific configurations in `Info.plist`:
 
 ## Performance Characteristics
 
-### Memory Usage
-- Initial load: ~370MB
-- With model: ~430-450MB
-- Processing peak: ~480-490MB (temporary spikes)
-- Stable operation: 430-450MB
+### Memory Usage Profile
+- **Initial load**: ~370MB (baseline Flutter app)
+- **With TensorFlow Lite model**: ~430-450MB (model loaded once)
+- **Processing peak**: ~480-490MB (temporary image processing spikes)
+- **Stable operation**: 430-450MB (consistent across app lifecycle)
+- **Memory optimization**: 75% reduction via 112×112 tensor size vs 224×224
 
-### Processing Speed
-- Model loading: ~1-2 seconds (first time only)
-- Image inference: ~500ms-1s
-- UI responsiveness: Maintained through async processing
+### Processing Performance
+- **Model initialization**: ~1-2 seconds (one-time per app session)
+- **Image preprocessing**: ~200-300ms (resize + normalize)
+- **ML inference**: ~300-500ms (age prediction)
+- **Total processing time**: ~500ms-1s per image
+- **UI responsiveness**: Maintained through async processing with progress indicators
 
-## Ad Integration
+### Static Model Benefits
+- **Memory stability**: No memory leaks from repeated model loading
+- **Performance consistency**: Predictable response times after initial load
+- **Resource efficiency**: Single model instance shared across all predictions
 
-### Policy Compliance
-- Ad frequency: Every 3rd image analysis
-- User control: No forced ad viewing
-- Memory cleanup: Automatic after ad display
-- Test/Production: Separate ad unit configurations
+## AdMob Integration
+
+### Revenue Strategy
+- **Ad frequency**: Every 3rd image analysis (33% monetization rate)
+- **Ad format**: Banner and interstitial ads
+- **User experience**: Non-intrusive ad placement with skip options
+- **Memory management**: Automatic ad instance cleanup after display
+
+### Privacy Compliance
+- **App Tracking Transparency**: Full iOS 14.5+ compliance
+- **User consent**: Explicit tracking permission request
+- **Test/Production modes**: Separate ad unit configurations for development
 
 ## Security Considerations
 
@@ -188,20 +231,51 @@ The app includes several iOS-specific configurations in `Info.plist`:
 - Size limits enforced
 - Malformed file rejection
 
+## Project Assets
+
+### TensorFlow Lite Model
+- **File**: `assets/model_unquant.tflite` - Unquantized TensorFlow Lite model for age prediction
+- **Labels**: `assets/labels.txt` - Age group classification labels
+- **Model Type**: Image classification for facial age estimation
+
+### Visual Assets
+- **App Icon**: `assets/images/app_icon.png` - iOS app launcher icon
+- **Splash Screen**: `assets/images/splash_icon.png` - Native splash screen branding
+- **Logo**: `assets/images/logo.png` - In-app branding element
+
+### Splash Screen Configuration
+- **Background Color**: #402100 (custom brown theme)
+- **Content Mode**: Center positioning for iOS
+- **Fullscreen**: Disabled for status bar visibility
+
+## Development Dependencies
+
+### Build Tools
+- **flutter_launcher_icons 0.13.1**: Automated icon generation for iOS
+- **flutter_native_splash 2.3.13**: Native splash screen generation
+- **flutter_lints 5.0.0**: Code quality and style enforcement
+- **flutter_test**: Built-in testing framework
+
 ## License
 
 This project is privately developed and not intended for redistribution. All rights reserved.
 
 ## Development Notes
 
-### Known Limitations
-- iOS only (no Android support)
-- Requires iOS 14.5+ for full functionality
-- Model accuracy varies with image quality
-- English and Korean are primary supported languages
+### Current Limitations
+- **Platform Support**: iOS only (no Android implementation)
+- **iOS Version**: Requires iOS 14.5+ for full App Tracking Transparency functionality
+- **Model Accuracy**: Varies with image quality, lighting, and face positioning
+- **Language Priority**: Korean and English are primary supported languages
 
-### Future Considerations
-- Model accuracy improvements
-- Additional language support
-- Performance optimizations
-- Enhanced error recovery
+### Technical Constraints
+- **Portrait Mode Only**: Fixed orientation for optimal user experience
+- **Memory Requirements**: ~450MB stable operation (consider device limits)
+- **Offline Operation**: No network required for core functionality (AdMob requires network)
+
+### Future Development Opportunities
+- **Model Enhancement**: Improved accuracy with updated TensorFlow Lite models
+- **Language Expansion**: Additional internationalization beyond current 5 languages
+- **Performance Optimization**: Further memory usage reduction techniques
+- **Error Recovery**: Enhanced user experience during processing failures
+- **Android Port**: Cross-platform expansion possibility
