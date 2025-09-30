@@ -41,9 +41,9 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>To save the result image to your gallery, you need to grant access to your photos.</string>
+	<string>This app needs access to save the age estimation result image to your gallery. No additional face data processing occurs during this saving.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Access to your photo gallery is required to select a picture for age analysis. The selected photo is processed only on your device and is not transmitted externally.</string>
+	<string>Access your photo gallery to select a facial image for AI analysis. The image is processed only in device memory, is immediately deleted, and is never sent or stored externally.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIFileSharingEnabled</key>

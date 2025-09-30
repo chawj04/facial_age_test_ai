@@ -6,6 +6,6 @@
   
 */
 "CFBundleDisplayName" = "내가 몇 살이더라?";
-"NSPhotoLibraryUsageDescription" = "나이 분석을 위해 사진을 선택할 때 갤러리 접근이 필요합니다. 선택한 사진은 기기에서만 처리되고 외부로 전송되지 않습니다.";
-"NSPhotoLibraryAddUsageDescription"="결과 이미지를 갤러리에 저장하려면\n사진 접근 권한이 필요합니다.";
-"NSUserTrackingUsageDescription"="이 앱은 사용자 활동 데이터를 사용하여 더 관련성 높은 광고를 제공합니다.";
+"NSPhotoLibraryUsageDescription" = "AI 분석을 위해 갤러리에서 얼굴 이미지를 선택합니다.\n얼굴 이미지는 기기 메모리에서만 처리되며, 즉시 삭제되고 외부로 전송되거나 저장되지 않습니다.";
+"NSPhotoLibraryAddUsageDescription" = "나이 예측 결과 이미지를 갤러리에 저장하기 위해 접근 권한이 필요합니다. \n저장 시에는 추가적인 얼굴 데이터 처리가 발생하지 않습니다.";
+"NSUserTrackingUsageDescription" = "이 앱은 사용자 활동 데이터를 사용하여 더 관련성 높은 광고를 제공합니다.";

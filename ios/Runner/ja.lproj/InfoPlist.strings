@@ -6,6 +6,6 @@
   
 */
 "CFBundleDisplayName" = "私は何歳だっけ？";
-"NSPhotoLibraryUsageDescription" = "年齢分析のために写真を選択する際にギャラリーへのアクセスが必要です。選択された写真は端末内でのみ処理され、外部には送信されません。";
-"NSPhotoLibraryAddUsageDescription"="結果の画像をギャラリーに保存するには、\n写真へのアクセス権が必要です。";
-"NSUserTrackingUsageDescription"="このアプリは、ユーザーの活動データを使用して、より関連性の高い広告を提供します。";
+"NSPhotoLibraryUsageDescription" = "AI分析のためギャラリーから顔画像を選択します。\n画像はデバイスのメモリでのみ処理され、即座に削除されます。外部に送信・保存されることはありません。";
+"NSPhotoLibraryAddUsageDescription" = "年齢予測の結果画像をギャラリーに保存するためにアクセスが必要です。\n保存中に追加の顔データ処理は行われません。";
+"NSUserTrackingUsageDescription" = "このアプリは、ユーザーの活動データを使用して、より関連性の高い広告を提供します。";

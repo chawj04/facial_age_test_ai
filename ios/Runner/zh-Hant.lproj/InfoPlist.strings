@@ -6,6 +6,6 @@
   
 */
 "CFBundleDisplayName" = "我幾歲了？";
-"NSPhotoLibraryUsageDescription" = "需要取用您的照片圖庫，以選擇用於年齡分析的照片。選取的照片僅在您的裝置上處理，且不會向外傳輸。";
-"NSPhotoLibraryAddUsageDescription" = "若要將結果影像儲存到您的圖庫，需要授權取用您的照片。";
-"NSUserTrackingUsageDescription"="本應用程式會使用使用者活動資料，以提供更相關的廣告。";
+"NSPhotoLibraryUsageDescription" = "應用程式需要存取您的相簿，以選擇臉部影像進行AI分析。\n影像僅會在裝置記憶體中處理，會立即刪除，且絕不會傳送或儲存至外部。";
+"NSPhotoLibraryAddUsageDescription" = "應用程式需要存取權限才能將年齡估算結果影像儲存到您的相簿。\n在此儲存過程中，不會進行額外的臉部資料處理。";
+"NSUserTrackingUsageDescription" = "本應用程式會使用使用者活動資料，以提供更相關的廣告。";

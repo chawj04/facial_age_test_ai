@@ -6,6 +6,6 @@
   
 */
 "CFBundleDisplayName" = "How old am I?";
-"NSPhotoLibraryUsageDescription" = "Access to your photo gallery is required to select a picture for age analysis. The selected photo is processed only on your device and is not transmitted externally.";
-"NSPhotoLibraryAddUsageDescription"="To save the result image to your gallery, you need to grant access to your photos.";
-"NSUserTrackingUsageDescription"="This app uses user activity data to provide more relevant ads.";
+"NSPhotoLibraryUsageDescription" = "Access your photo gallery to select a facial image for AI analysis. \nThe image is processed only in device memory, is immediately deleted, and is never sent or stored externally.";
+"NSPhotoLibraryAddUsageDescription" = "This app needs access to save the age estimation result image to your gallery. \nNo additional face data processing occurs during this saving.";
+"NSUserTrackingUsageDescription" = "This app uses user activity data to provide more relevant ads.";
