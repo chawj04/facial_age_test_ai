@@ -28,18 +28,6 @@ class TFLiteService with WidgetsBindingObserver {
 
   bool get isModelLoaded => _staticIsModelLoaded;
 
-  // 메모리 테스트
-  // static double? _previousMemory;
-  // void checkMemory(String operation) {
-  //   final current = ProcessInfo.currentRss / 1024 / 1024;
-  //   final change = _previousMemory != null ? current - _previousMemory! : 0;
-  //   debugPrint(
-  //     '$operation: ${current.toStringAsFixed(2)}MB (${change > 0 ? "+" : ""}${change.toStringAsFixed(2)}MB)',
-  //   );
-  //   _previousMemory = current;
-  // }
-  //
-
   TFLiteService() {
     WidgetsBinding.instance.addObserver(this);
   }
@@ -102,9 +90,7 @@ class TFLiteService with WidgetsBindingObserver {
       _labels = await _loadLabels(context);
       _isModelLoaded = true;
       _hasLoadError = false;
-      //
-      // checkMemory("model");
-      //
+
       return "AI model is ready!";
     } catch (e) {
       _isModelLoaded = false;
@@ -198,9 +184,6 @@ class TFLiteService with WidgetsBindingObserver {
       // iOS에서 강제 메모리 정리
       PaintingBinding.instance.imageCache.clear();
       PaintingBinding.instance.imageCache.clearLiveImages();
-      //
-      // checkMemory("image");
-      //
     }
   }
 
@@ -255,9 +238,6 @@ class TFLiteService with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    //
-    // checkMemory("dispose");
-    //
   }
 
   // 앱 종료시에만 호출할 정적 메서드
