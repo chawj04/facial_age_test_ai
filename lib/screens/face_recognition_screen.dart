@@ -191,13 +191,13 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     }
     //전면광고 사진선택 -> 분석 로딩바 -> 광고 -> 다시 분석 로딩바
     //광고는 분석 3회당 1회
-    // _imageProcessCount++;
-    // if (_imageProcessCount % 3 == 0) {
-    //   final admobHandler = AdmobHandler();
-    //   await admobHandler.loadInterstitialAd();
-    //   await admobHandler.showInterstitialAd();
-    //   _imageProcessCount = 0;
-    // }
+    _imageProcessCount++;
+    if (_imageProcessCount % 3 == 0) {
+      final admobHandler = AdmobHandler();
+      await admobHandler.loadInterstitialAd();
+      await admobHandler.showInterstitialAd();
+      _imageProcessCount = 0;
+    }
 
     // 광고 후 추가 메모리 정리
     PaintingBinding.instance.imageCache.clear();
@@ -864,7 +864,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                   S.of(context)!.bottomCaution,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: const Color.fromARGB(255, 81, 34, 13),
-                    fontSize: 13 * scaleFactor, // 폰트 크기 줄임
+                    fontSize: 12 * scaleFactor, // 폰트 크기 줄임
                   ),
                   textAlign: TextAlign.center,
                 ),
