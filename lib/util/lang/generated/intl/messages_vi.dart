@@ -37,7 +37,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appTitle": MessageLookupByLibrary.simpleMessage("Tôi bao nhiêu tuổi rồi?"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
-      "*Ứng dụng sử dụng mô hình AI đã được huấn luyện, \nnên ảnh không được lưu lại.",
+      "*Ảnh khuôn mặt được xử lý chỉ trên thiết bị của bạn. \nKhông có việc lưu trữ hay gửi đến máy chủ.",
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("Xác nhận."),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
@@ -60,11 +60,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Phân tích tuổi khuôn mặt của tôi.",
     ),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
-      "*Ảnh chỉ được xử lý trên thiết bị.",
+      "*Ảnh khuôn mặt được xử lý chỉ trên thiết bị \nvà không được lưu trữ riêng biệt.",
     ),
     "openSetting": MessageLookupByLibrary.simpleMessage("Cài đặt."),
     "permitMsg": MessageLookupByLibrary.simpleMessage(
-      "Để lưu ảnh vào thư viện, \nquyền truy cập là cần thiết.",
+      "Cần có quyền truy cập để lưu \nmàn hình kết quả phân tích tuổi \nvào thư viện ảnh của bạn.",
     ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "Vui lòng chọn một ảnh khác. \n\nKhông ước tính tuổi trẻ sơ sinh và trẻ nhỏ.",
@@ -76,9 +76,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Vui lòng chọn một ảnh khác. \n\nẢnh được cung cấp không phù hợp để phân tích.",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage(""),
+    "privacyNoticeContent": MessageLookupByLibrary.simpleMessage(
+      "Ảnh khuôn mặt đã được xóa ngay lập tức khỏi bộ nhớ dùng để phân tích. Để thuận tiện cho bạn, ảnh khuôn mặt và kết quả chỉ hiển thị trên màn hình thiết bị.",
+    ),
+    "privacyNoticeTitle": MessageLookupByLibrary.simpleMessage(
+      "Thông báo về quyền riêng tư",
+    ),
     "savePic": MessageLookupByLibrary.simpleMessage("Lưu ảnh."),
     "savePicMsg": MessageLookupByLibrary.simpleMessage(
-      "Ảnh đã được lưu vào thư viện.",
+      "Ảnh kết quả phân tích đã được lưu \nvào thư viện của bạn.",
     ),
     "selectAgainPic": MessageLookupByLibrary.simpleMessage("Chọn một ảnh khác"),
     "selectPicture": MessageLookupByLibrary.simpleMessage(

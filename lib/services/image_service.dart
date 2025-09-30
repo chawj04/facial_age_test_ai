@@ -49,7 +49,7 @@ class ImageService {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        fontSize: 16 * scaleFactor,
+                        fontSize: 11 * scaleFactor,
                       ),
                     ),
                     backgroundColor: Color.fromARGB(255, 255, 165, 0), // 주황색
@@ -76,7 +76,9 @@ class ImageService {
             );
           }
         } else {
-          throw Exception(S.of(context)!.permitMsg);
+          throw Exception(
+            Text(S.of(context)!.permitMsg, style: TextStyle(fontSize: 12)),
+          );
         }
       }
     } catch (e) {

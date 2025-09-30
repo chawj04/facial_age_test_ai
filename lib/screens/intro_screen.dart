@@ -150,6 +150,7 @@ class IntroScreen extends StatelessWidget {
                         color: const Color.fromARGB(255, 81, 34, 13),
                         fontWeight: FontWeight.w500,
                       ),
+                      textAlign: TextAlign.center,
                     ),
                   ],
                 ),

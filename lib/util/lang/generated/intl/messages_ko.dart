@@ -37,7 +37,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appTitle": MessageLookupByLibrary.simpleMessage("내가 몇 살이더라?"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
-      "*최종 학습된 AI 모델을 사용하므로 사진은 저장되지 않습니다.",
+      "*얼굴 사진은 오직 기기 내에서만 처리됩니다. \n저장되거나 서버로 전송되는 일은 없습니다.",
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("확인"),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
@@ -56,11 +56,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "mainButton": MessageLookupByLibrary.simpleMessage("나의 외모 나이 알아보기"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
-      "*사진은 기기에서만 처리되며 별도로 저장되지 않습니다.",
+      "*얼굴 사진은 기기에서만 처리되며 별도로 저장되지 않습니다.",
     ),
     "openSetting": MessageLookupByLibrary.simpleMessage("설정 열기"),
     "permitMsg": MessageLookupByLibrary.simpleMessage(
-      "갤러리에 이미지를 저장하려면 \n권한이 필요합니다.",
+      "연령 분석 결과 화면을 갤러리에 저장하려면 \n사진 저장 권한이 필요합니다.",
     ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "사진을 다시 선택해주세요. \n\n영유아의 나이는 추정되지 않습니다.",
@@ -72,8 +72,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "사진을 다시 선택해주세요. \n\n제공된 이미지는 분석에 적합하지 않습니다.",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage("대로 추정됩니다."),
+    "privacyNoticeContent": MessageLookupByLibrary.simpleMessage(
+      "분석에 사용된 얼굴 사진이 메모리에서 즉시 삭제되었습니다. 사용자 편의를 위해서, 기기 화면에서만 얼굴 사진과 결과가 표시됩니다.",
+    ),
+    "privacyNoticeTitle": MessageLookupByLibrary.simpleMessage("개인정보 처리 안내"),
     "savePic": MessageLookupByLibrary.simpleMessage("결과 이미지 저장"),
-    "savePicMsg": MessageLookupByLibrary.simpleMessage("이미지가 갤러리에 저장되었습니다."),
+    "savePicMsg": MessageLookupByLibrary.simpleMessage(
+      "분석 결과 이미지가 갤러리에 저장되었습니다.",
+    ),
     "selectAgainPic": MessageLookupByLibrary.simpleMessage("사진 다시 선택하기"),
     "selectPicture": MessageLookupByLibrary.simpleMessage("사진을 선택해주세요."),
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(터치하여 선택)"),

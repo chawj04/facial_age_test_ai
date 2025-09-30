@@ -35,7 +35,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appTitle": MessageLookupByLibrary.simpleMessage("我幾歲了？"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
-      "*由於使用最終訓練的AI模型，\n照片不會被儲存。",
+      "*臉部照片僅在您的裝置上處理。 \n不會被儲存或傳輸到任何伺服器。",
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("確認"),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
@@ -53,9 +53,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "無效的圖片格式。\n請選擇有效的 JPG 或 PNG 檔案。",
     ),
     "mainButton": MessageLookupByLibrary.simpleMessage("分析我的臉部年齡。"),
-    "mainCaution": MessageLookupByLibrary.simpleMessage("*照片僅在裝置上處理。"),
+    "mainCaution": MessageLookupByLibrary.simpleMessage(
+      "*臉部照片僅在您的裝置上處理，不會被另外儲存。",
+    ),
     "openSetting": MessageLookupByLibrary.simpleMessage("設定"),
-    "permitMsg": MessageLookupByLibrary.simpleMessage("若要將影像儲存到相簿，\n需要授權。"),
+    "permitMsg": MessageLookupByLibrary.simpleMessage(
+      "若要將年齡分析結果畫面儲存到相簿，\n需要開啟照片儲存權限。",
+    ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "請選擇另一張照片。\n\n不預估嬰幼兒的年齡。",
     ),
@@ -66,8 +70,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "請選擇另一張照片。\n\n提供的影像不適合分析。",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage(""),
+    "privacyNoticeContent": MessageLookupByLibrary.simpleMessage(
+      "用於分析的臉部照片已從記憶體中立即刪除。為您的方便，臉部照片和結果僅顯示在裝置螢幕上。",
+    ),
+    "privacyNoticeTitle": MessageLookupByLibrary.simpleMessage("個人資訊處理說明"),
     "savePic": MessageLookupByLibrary.simpleMessage("儲存影像"),
-    "savePicMsg": MessageLookupByLibrary.simpleMessage("影像已儲存至相簿。"),
+    "savePicMsg": MessageLookupByLibrary.simpleMessage("分析結果圖片已儲存至您的相簿中。"),
     "selectAgainPic": MessageLookupByLibrary.simpleMessage("選擇另一張照片"),
     "selectPicture": MessageLookupByLibrary.simpleMessage("請選擇一張照片。"),
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(輕點以選擇)"),

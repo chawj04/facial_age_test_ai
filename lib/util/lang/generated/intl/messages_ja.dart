@@ -35,7 +35,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appTitle": MessageLookupByLibrary.simpleMessage("私は何歳だっけ？"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
-      "*最終的に学習されたAIモデルを使用するため、\n写真が保存されることはありません。",
+      "*顔写真はお使いの端末内でのみ処理されます。 \n保存されたり、サーバーに送信されることはありません。",
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("確認"),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
@@ -54,11 +54,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "mainButton": MessageLookupByLibrary.simpleMessage("顔年齢を診断する"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
-      "*お写真は端末で処理され、他には保存されません。",
+      "*顔写真は端末でのみ処理され、\n他に保存されることはありません。",
     ),
     "openSetting": MessageLookupByLibrary.simpleMessage("設定を開く"),
     "permitMsg": MessageLookupByLibrary.simpleMessage(
-      "画像をギャラリーに保存するには、\n権限が必要です。",
+      "年齢分析の結果画面を\nギャラリーに保存するには、\n写真の保存権限が必要です。",
     ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "別の写真を選んでください。 \n\n乳幼児の年齢は推定できません。",
@@ -70,8 +70,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "別の写真を選んでください。 \n\n提供された画像は分析に適していません。",
     ),
     "predictAgeRange": MessageLookupByLibrary.simpleMessage("代と診断されました。"),
+    "privacyNoticeContent": MessageLookupByLibrary.simpleMessage(
+      "分析に使用された顔写真はメモリから直ちに削除されました。お客様の利便性のため、顔写真と結果は端末画面にのみ表示されます。",
+    ),
+    "privacyNoticeTitle": MessageLookupByLibrary.simpleMessage("個人情報取扱いのご案内"),
     "savePic": MessageLookupByLibrary.simpleMessage("画像を保存"),
-    "savePicMsg": MessageLookupByLibrary.simpleMessage("ギャラリーに保存しました。"),
+    "savePicMsg": MessageLookupByLibrary.simpleMessage(
+      "分析結果の画像が\nギャラリーに保存されました。",
+    ),
     "selectAgainPic": MessageLookupByLibrary.simpleMessage("写真をもう一度選択"),
     "selectPicture": MessageLookupByLibrary.simpleMessage("写真を選んでください。"),
     "selectPictureDesc": MessageLookupByLibrary.simpleMessage("(タップして選択)"),

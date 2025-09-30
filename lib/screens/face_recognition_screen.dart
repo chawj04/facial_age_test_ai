@@ -191,13 +191,13 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     }
     //전면광고 사진선택 -> 분석 로딩바 -> 광고 -> 다시 분석 로딩바
     //광고는 분석 3회당 1회
-    _imageProcessCount++;
-    if (_imageProcessCount % 3 == 0) {
-      final admobHandler = AdmobHandler();
-      await admobHandler.loadInterstitialAd();
-      await admobHandler.showInterstitialAd();
-      _imageProcessCount = 0;
-    }
+    // _imageProcessCount++;
+    // if (_imageProcessCount % 3 == 0) {
+    //   final admobHandler = AdmobHandler();
+    //   await admobHandler.loadInterstitialAd();
+    //   await admobHandler.showInterstitialAd();
+    //   _imageProcessCount = 0;
+    // }
 
     // 광고 후 추가 메모리 정리
     PaintingBinding.instance.imageCache.clear();
@@ -239,6 +239,13 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             _resultText =
                 "${getLocalizedAgeGroup(maxIndex, ageGroups, context)}${S.of(context)!.predictAgeRange}";
             _agePopupText = "$estimatedAge${S.of(context)!.age}"; //"살"
+
+            // 분석 완료 후 개인정보 안내 모달만 표시
+            Future.delayed(Duration(milliseconds: 300), () {
+              if (mounted) {
+                _showPrivacyNoticeDialog(context);
+              }
+            });
           } else {
             _resultText =
                 "${S.of(context)!.plsAnotherPicForEtc}"; //etc-사진을 다시 선택해주세요!
@@ -295,6 +302,71 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
     // 현재 언어의 번역이 있으면 사용, 없으면 기본값(영어) 사용
     return localizedAgeGroups[currentLocale]?[maxIndex] ?? ageGroups[maxIndex];
+  }
+
+  // 개인정보 처리 안내 모달 표시
+  Future<void> _showPrivacyNoticeDialog(BuildContext context) async {
+    final size = MediaQuery.of(context).size;
+    final aspectRatio = size.width / size.height;
+    final isSquarish = aspectRatio > 0.56;
+    final scaleFactor = isSquarish ? 0.8 : 1.0;
+
+    await showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(
+            S.of(context)!.privacyNoticeTitle,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 22 * scaleFactor,
+              fontWeight: FontWeight.bold,
+              color: const Color.fromARGB(255, 81, 34, 13),
+            ),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.privacy_tip_outlined,
+                size: 40 * scaleFactor,
+                color: const Color.fromARGB(255, 81, 34, 13),
+              ),
+              SizedBox(height: 15 * scaleFactor),
+              Text(
+                S.of(context)!.privacyNoticeContent,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16 * scaleFactor, height: 1.5),
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                TextButton(
+                  child: Text(
+                    S.of(context)!.confirm,
+                    style: TextStyle(
+                      fontSize: 14 * scaleFactor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color.fromARGB(255, 244, 222, 22),
+                    foregroundColor: const Color.fromARGB(255, 81, 34, 13),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
   }
 
   // 나이 다이얼로그 표시
@@ -785,7 +857,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                   ),
                 ],
 
-                SizedBox(height: 12 * scaleFactor), // 간격 줄임
+                SizedBox(height: 10 * scaleFactor), // 간격 줄임
                 // 하단 안내 문구
                 Text(
                   //"*최종 학습된 AI 모델을 사용하므로 사진은 저장되지 않습니다."

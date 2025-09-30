@@ -37,7 +37,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "appTitle": MessageLookupByLibrary.simpleMessage("How old am I?"),
     "bottomCaution": MessageLookupByLibrary.simpleMessage(
-      "*The final trained AI model is used, \nso the photo is not saved.",
+      "*Your facial photo is processed on your device only. \nIt is not saved or sent to any server.",
     ),
     "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
     "dscriptCaution": MessageLookupByLibrary.simpleMessage(
@@ -56,11 +56,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "mainButton": MessageLookupByLibrary.simpleMessage("Analyze My Facial Age"),
     "mainCaution": MessageLookupByLibrary.simpleMessage(
-      "*Photos are processed on device only.",
+      "*Your facial photo is processed on your device only \nand is not stored separately.",
     ),
     "openSetting": MessageLookupByLibrary.simpleMessage("Settings"),
     "permitMsg": MessageLookupByLibrary.simpleMessage(
-      "To save the image to the gallery, \npermission is required.",
+      "To save the age analysis \nresult screen to your gallery, \nphoto saving permission is required.",
     ),
     "plsAnotherPicForBaby": MessageLookupByLibrary.simpleMessage(
       "Please select a different photo. \n\nInfant and toddler ages are not estimated.",
@@ -74,9 +74,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "predictAgeRange": MessageLookupByLibrary.simpleMessage(
       "s - Estimated Age",
     ),
+    "privacyNoticeContent": MessageLookupByLibrary.simpleMessage(
+      "The facial photo used for analysis was immediately deleted from memory. For your convenience, the facial photo and results are displayed on your device screen only.",
+    ),
+    "privacyNoticeTitle": MessageLookupByLibrary.simpleMessage(
+      "Privacy Notice",
+    ),
     "savePic": MessageLookupByLibrary.simpleMessage("Save image"),
     "savePicMsg": MessageLookupByLibrary.simpleMessage(
-      "Image saved to gallery.",
+      "The analysis result image \nhas been saved to your gallery.",
     ),
     "selectAgainPic": MessageLookupByLibrary.simpleMessage(
       "Select another photo",

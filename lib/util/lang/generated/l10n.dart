@@ -59,20 +59,20 @@ class S {
     return Intl.message('How old am I?', name: 'appTitle', desc: '', args: []);
   }
 
-  /// `*Photos are processed on device only.`
+  /// `*Your facial photo is processed on your device only \nand is not stored separately.`
   String get mainCaution {
     return Intl.message(
-      '*Photos are processed on device only.',
+      '*Your facial photo is processed on your device only \nand is not stored separately.',
       name: 'mainCaution',
       desc: '',
       args: [],
     );
   }
 
-  /// `*The final trained AI model is used, \nso the photo is not saved.`
+  /// `*Your facial photo is processed on your device only. \nIt is not saved or sent to any server.`
   String get bottomCaution {
     return Intl.message(
-      '*The final trained AI model is used, \nso the photo is not saved.',
+      '*Your facial photo is processed on your device only. \nIt is not saved or sent to any server.',
       name: 'bottomCaution',
       desc: '',
       args: [],
@@ -179,10 +179,10 @@ class S {
     return Intl.message('Save image', name: 'savePic', desc: '', args: []);
   }
 
-  /// `Image saved to gallery.`
+  /// `The analysis result image \nhas been saved to your gallery.`
   String get savePicMsg {
     return Intl.message(
-      'Image saved to gallery.',
+      'The analysis result image \nhas been saved to your gallery.',
       name: 'savePicMsg',
       desc: '',
       args: [],
@@ -239,10 +239,10 @@ class S {
     return Intl.message('Settings', name: 'openSetting', desc: '', args: []);
   }
 
-  /// `To save the image to the gallery, \npermission is required.`
+  /// `To save the age analysis \nresult screen to your gallery, \nphoto saving permission is required.`
   String get permitMsg {
     return Intl.message(
-      'To save the image to the gallery, \npermission is required.',
+      'To save the age analysis \nresult screen to your gallery, \nphoto saving permission is required.',
       name: 'permitMsg',
       desc: '',
       args: [],
@@ -624,6 +624,26 @@ class S {
     return Intl.message(
       'An error occurred during image analysis. \nPlease select another image.',
       name: 'errorImageAnalysis',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Privacy Notice`
+  String get privacyNoticeTitle {
+    return Intl.message(
+      'Privacy Notice',
+      name: 'privacyNoticeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The facial photo used for analysis was immediately deleted from memory. For your convenience, the facial photo and results are displayed on your device screen only.`
+  String get privacyNoticeContent {
+    return Intl.message(
+      'The facial photo used for analysis was immediately deleted from memory. For your convenience, the facial photo and results are displayed on your device screen only.',
+      name: 'privacyNoticeContent',
       desc: '',
       args: [],
     );

@@ -1,8 +1,8 @@
 {
   "@@locale": "en",
   "appTitle": "How old am I?",
-  "mainCaution": "*Photos are processed on device only.",
-  "bottomCaution": "*The final trained AI model is used, \nso the photo is not saved.",
+  "mainCaution": "*Your facial photo is processed on your device only \nand is not stored separately.",
+  "bottomCaution": "*Your facial photo is processed on your device only. \nIt is not saved or sent to any server.",
   "dscriptCaution": "Results are for reference only, \nand may differ from reality. \n\n(Not for medical use)",
   "subTitle": "AI-Based Age Estimation Service.",
   "mainButton": "Analyze My Facial Age",
@@ -14,14 +14,14 @@
   "specificAgeButton": "Learn More",
   "selectAgainPic": "Select another photo",
   "savePic": "Save image",
-  "savePicMsg": "Image saved to gallery.",
+  "savePicMsg": "The analysis result image \nhas been saved to your gallery.",
   "estimatedAge": "Estimated Age",
   "plsAnotherPicForNature": "Please select another photo. \n\nThe provided image is not suitable for analysis.",
   "plsAnotherPicForBaby": "Please select a different photo. \n\nInfant and toddler ages are not estimated.",
   "plsAnotherPicForEtc": "It's difficult to analyze the face. \nPlease select a bright and clear frontal photo.",
   "confirm": "Confirm",
   "openSetting": "Settings",
-  "permitMsg": "To save the image to the gallery, \npermission is required.",
+  "permitMsg": "To save the age analysis \nresult screen to your gallery, \nphoto saving permission is required.",
   "warning": "This app does not analyze inappropriate content (e.g., adult, violent, or hateful) for user safety. ",
   "adviceMsg": "For a more accurate age estimate, please crop or zoom in on the face in your photo.",
   "wiseSaying_1": "We do not grow old. We grow riper.",
@@ -59,5 +59,7 @@
   "invalidFile": "Invalid image file.",
   "invalidImageFormat": "Invalid image format. \nPlease select a valid JPG or PNG file.",
   "errorModelLoad": "Memory is running low. \nPlease close other apps and try again.",
-  "errorImageAnalysis": "An error occurred during image analysis. \nPlease select another image."
+  "errorImageAnalysis": "An error occurred during image analysis. \nPlease select another image.",
+  "privacyNoticeTitle": "Privacy Notice",
+  "privacyNoticeContent": "The facial photo used for analysis was immediately deleted from memory. For your convenience, the facial photo and results are displayed on your device screen only."
 }
