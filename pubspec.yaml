@@ -67,15 +67,23 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 
 flutter_launcher_icons:
-  android: "launcher_icon"
+  android: true
   ios: true
   image_path: "assets/images/app_icon.png"
+  adaptive_icon_background: "#402100"
+  adaptive_icon_foreground: "assets/images/splash_icon.png"
+  min_sdk_android: 21
 
 flutter_native_splash:
   color: "#402100"
   image: "assets/images/splash_icon.png"
   ios: true
+  android: true
+  android_12:
+    color: "#402100"
+    image: "assets/images/splash_icon.png"
   fullscreen: false
+  android_gravity: center
   ios_content_mode: center
   web: false
 
