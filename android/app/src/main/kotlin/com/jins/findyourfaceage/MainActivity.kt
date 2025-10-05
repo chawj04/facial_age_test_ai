@@ -1,4 +1,4 @@
-package com.example.facial_age_test_ai
+package com.jins.findyourfaceage
 
 import io.flutter.embedding.android.FlutterActivity
 

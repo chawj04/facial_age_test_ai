@@ -35,7 +35,7 @@ class AdmobHandler {
 
     if (kDebugMode) {
       if (Platform.isAndroid) {
-        return '';
+        return 'ca-app-pub-3940256099942544/9214589741';
       }
       if (Platform.isIOS) {
         return 'ca-app-pub-3940256099942544/2435281174';
@@ -43,7 +43,9 @@ class AdmobHandler {
     }
 
     if (Platform.isAndroid) {
-      return 'Android_배너_광고단위_아이디';
+      //테스트: 테스트_배너_광고단위_아이디      / ca-app-pub-3940256099942544/9214589741
+      //배포:  실제_배너_광고단위_아이디        / ca-app-pub-6004614919746716/5019867970
+      return 'ca-app-pub-3940256099942544/9214589741';
     }
     if (Platform.isIOS) {
       //테스트: 테스트 배너_광고 단위 ID 입력   /  ca-app-pub-3940256099942544/2435281174
@@ -62,7 +64,7 @@ class AdmobHandler {
 
     if (kDebugMode) {
       if (Platform.isAndroid) {
-        return '';
+        return 'ca-app-pub-3940256099942544/1033173712';
       }
       if (Platform.isIOS) {
         return 'ca-app-pub-3940256099942544/4411468910';
@@ -70,7 +72,9 @@ class AdmobHandler {
     }
 
     if (Platform.isAndroid) {
-      return 'Android_전면_광고단위_아이디';
+      //테스트: 테스트_전면_광고단위_아이디      / ca-app-pub-3940256099942544/1033173712
+      //배포:  실제_전면_광고단위_아이디        / ca-app-pub-6004614919746716/3179354457
+      return 'ca-app-pub-3940256099942544/1033173712';
     }
     if (Platform.isIOS) {
       //테스트: 테스트 전면_광고 단위 ID 입력    / ca-app-pub-3940256099942544/4411468910
