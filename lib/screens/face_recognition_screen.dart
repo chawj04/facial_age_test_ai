@@ -194,8 +194,12 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     _imageProcessCount++;
     if (_imageProcessCount % 3 == 0) {
       final admobHandler = AdmobHandler();
-      await admobHandler.loadInterstitialAd();
-      await admobHandler.showInterstitialAd();
+      try {
+        await admobHandler.loadInterstitialAd();
+        await admobHandler.showInterstitialAd();
+      } catch (e) {
+        debugPrint('광고 로드 실패: $e');
+      }
       _imageProcessCount = 0;
     }
 
