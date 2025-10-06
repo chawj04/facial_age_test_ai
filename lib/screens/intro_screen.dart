@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 import 'package:facial_age_test_ai/screens/face_recognition_screen.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // 메인 화면
 class IntroScreen extends StatelessWidget {
@@ -110,14 +111,28 @@ class IntroScreen extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
-                    onPressed: () {
+                    onPressed: () async {
                       HapticFeedback.lightImpact();
+
+                      // 최초 실행 여부 확인
+                      final prefs = await SharedPreferences.getInstance();
+                      final isFirstLaunch = prefs.getBool('isFirstLaunch') ?? true;
+
+                      if (!context.mounted) return;
+
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const FaceRecognitionScreen(),
+                          builder: (context) => FaceRecognitionScreen(
+                            showAdviceOnStart: isFirstLaunch,
+                          ),
                         ),
                       );
+
+                      // 최초 실행 완료 표시
+                      if (isFirstLaunch) {
+                        await prefs.setBool('isFirstLaunch', false);
+                      }
                     },
                     // icon: const Icon(Icons.camera_alt),
                     label: Text(

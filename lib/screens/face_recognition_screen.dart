@@ -9,7 +9,12 @@ import 'package:facial_age_test_ai/widgets/age_dialog.dart';
 import 'package:flutter/services.dart';
 
 class FaceRecognitionScreen extends StatefulWidget {
-  const FaceRecognitionScreen({super.key});
+  final bool showAdviceOnStart;
+
+  const FaceRecognitionScreen({
+    super.key,
+    this.showAdviceOnStart = false,
+  });
 
   @override
   State<FaceRecognitionScreen> createState() => _FaceRecognitionScreenState();
@@ -36,6 +41,13 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   void initState() {
     super.initState();
     _loadModel();
+
+    // 최초 실행 시 advice dialog 표시
+    if (widget.showAdviceOnStart) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _showInfoDialog(context);
+      });
+    }
   }
 
   // 모델 로딩
