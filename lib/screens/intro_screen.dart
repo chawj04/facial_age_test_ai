@@ -2,6 +2,7 @@ import 'package:facial_age_test_ai/admob.dart';
 import 'package:flutter/material.dart';
 import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 import 'package:facial_age_test_ai/screens/face_recognition_screen.dart';
+import 'package:flutter/services.dart';
 
 // 메인 화면
 class IntroScreen extends StatelessWidget {
@@ -110,6 +111,7 @@ class IntroScreen extends StatelessWidget {
                   width: double.infinity,
                   child: FilledButton.icon(
                     onPressed: () {
+                      HapticFeedback.lightImpact();
                       Navigator.push(
                         context,
                         MaterialPageRoute(

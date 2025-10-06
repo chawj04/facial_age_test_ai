@@ -6,6 +6,7 @@ import 'package:facial_age_test_ai/util/lang/generated/l10n.dart';
 import 'package:facial_age_test_ai/services/tflite_service.dart';
 import 'package:facial_age_test_ai/services/image_service.dart';
 import 'package:facial_age_test_ai/widgets/age_dialog.dart';
+import 'package:flutter/services.dart';
 
 class FaceRecognitionScreen extends StatefulWidget {
   const FaceRecognitionScreen({super.key});
@@ -226,6 +227,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
       setState(() {
         _isLoading = false; // 로딩 종료
+        HapticFeedback.mediumImpact(); // 햅틱추가
 
         if (maxIndex >= 0 && maxIndex < ageGroups.length) {
           if (maxIndex == 0) {
@@ -538,7 +540,10 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                           clipBehavior: Clip.antiAlias,
                           child: InkWell(
                             onTap: _tfliteService.isModelLoaded && !_isLoading
-                                ? _pickImageAndRunInference
+                                ? () {
+                                    HapticFeedback.selectionClick();
+                                    _pickImageAndRunInference();
+                                  }
                                 : null,
                             child: Container(
                               height: 180 * scaleFactor, // 높이 줄임
@@ -721,8 +726,10 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                             22,
                                           ),
                                         ),
-                                        onPressed: () =>
-                                            _showAgeDialog(context),
+                                        onPressed: () {
+                                          HapticFeedback.lightImpact();
+                                          _showAgeDialog(context);
+                                        },
                                         label: Text(
                                           S
                                               .of(context)!
@@ -819,7 +826,10 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                     width: double.infinity,
                     child: FilledButton.icon(
                       onPressed: _tfliteService.isModelLoaded && !_isLoading
-                          ? _pickImageAndRunInference
+                          ? () {
+                              HapticFeedback.lightImpact(); // ← 햅틱 추가!
+                              _pickImageAndRunInference();
+                            }
                           : null,
                       icon: const Icon(Icons.refresh),
                       label: Text(
