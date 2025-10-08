@@ -7,14 +7,12 @@ import 'package:facial_age_test_ai/services/tflite_service.dart';
 import 'package:facial_age_test_ai/services/image_service.dart';
 import 'package:facial_age_test_ai/widgets/age_dialog.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FaceRecognitionScreen extends StatefulWidget {
   final bool showAdviceOnStart;
 
-  const FaceRecognitionScreen({
-    super.key,
-    this.showAdviceOnStart = false,
-  });
+  const FaceRecognitionScreen({super.key, this.showAdviceOnStart = false});
 
   @override
   State<FaceRecognitionScreen> createState() => _FaceRecognitionScreenState();
@@ -30,6 +28,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   bool _isImageSelected = false; // 이미지 선택 상태를 관리하는 변수 추가
   bool _canShareScreenshot = false; // 스크린샷 공유 가능 여부를 관리하는 변수
   static int _imageProcessCount = 0; // 광고횟수 조절 +static(앱 전체 유지)
+  static int _totalAnalysisCount = 0; // 총 조회 횟수 카운터 +static(앱 전체 유지)
 
   // 허용된 확장자를 정적 Set으로 정의 (성능 최적화)
   static const Set<String> _allowedExtensions = {'jpg', 'jpeg', 'png'};
@@ -41,6 +40,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   void initState() {
     super.initState();
     _loadModel();
+    _loadAnalysisCount(); // 저장된 조회 횟수 불러오기
 
     // 최초 실행 시 advice dialog 표시
     if (widget.showAdviceOnStart) {
@@ -48,6 +48,21 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         _showInfoDialog(context);
       });
     }
+  }
+
+  // 저장된 조회 횟수 불러오기
+  Future<void> _loadAnalysisCount() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _totalAnalysisCount = prefs.getInt('totalAnalysisCount') ?? 0;
+    });
+  }
+
+  // 조회 횟수 증가 및 저장
+  Future<void> _incrementAndSaveCount() async {
+    _totalAnalysisCount++;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('totalAnalysisCount', _totalAnalysisCount);
   }
 
   // 모델 로딩
@@ -258,6 +273,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                 "${getLocalizedAgeGroup(maxIndex, ageGroups, context)}${S.of(context)!.predictAgeRange}";
             _agePopupText = "$estimatedAge${S.of(context)!.age}"; //"살"
 
+            // 성공한 분석만 카운트 증가 및 저장
+            _incrementAndSaveCount();
+
             // 분석 완료 후 개인정보 안내 모달만 표시
             Future.delayed(Duration(milliseconds: 300), () {
               if (mounted) {
@@ -390,7 +408,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   // 나이 다이얼로그 표시
   Future<void> _showAgeDialog(BuildContext context) async {
     if (_agePopupText != null) {
-      await AgeDialog.showAgeDialog(context, _agePopupText!);
+      await AgeDialog.showAgeDialog(context, _agePopupText!, _totalAnalysisCount);
 
       // 모달창이 닫힌 후, _resultText를 구체적인 나이로 업데이트하고 스크린샷 공유 가능으로 설정
       setState(() {
@@ -707,18 +725,17 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
                                   SizedBox(height: 12 * scaleFactor), // 간격 줄임
                                   Text(
                                     _resultText,
-                                    style: theme.textTheme.titleMedium
-                                        ?.copyWith(
-                                          // titleLarge에서 변경
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 18 * scaleFactor,
-                                          color: const Color.fromARGB(
-                                            255,
-                                            81,
-                                            34,
-                                            13,
-                                          ),
-                                        ),
+                                    style: theme.textTheme.titleMedium?.copyWith(
+                                      // titleLarge에서 변경
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 18 * scaleFactor,
+                                      color: const Color.fromARGB(
+                                        255,
+                                        81,
+                                        34,
+                                        13,
+                                      ),
+                                    ),
                                     textAlign: TextAlign.center,
                                   ),
                                   if (_agePopupText != null) ...[

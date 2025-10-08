@@ -7,6 +7,7 @@ class AgeDialog {
   static Future<void> showAgeDialog(
     BuildContext context,
     String agePopupText,
+    int totalCount,
   ) async {
     if (agePopupText.isNotEmpty) {
       // 10개의 명언 리스트를 정의합니다.
@@ -62,15 +63,52 @@ class AgeDialog {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
             ),
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            title: Stack(
               children: [
-                // Icon(Icons.cake, color: theme.colorScheme.shadow, size: 24),
-                Text(
-                  S.of(context)!.estimatedAge,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 23 * scaleFactor,
+                // 중앙: "추정 나이"
+                Center(
+                  child: Text(
+                    S.of(context)!.estimatedAge,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 23 * scaleFactor,
+                    ),
+                  ),
+                ),
+                // 오른쪽 상단: 조회 횟수 배지
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10 * scaleFactor,
+                      vertical: 6 * scaleFactor,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color.fromARGB(255, 29, 10, 0),
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.15),
+                          blurRadius: 4,
+                          offset: Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(width: 4 * scaleFactor),
+                        Text(
+                          'No. $totalCount',
+                          style: TextStyle(
+                            fontSize: 12 * scaleFactor,
+                            fontWeight: FontWeight.bold,
+                            color: const Color.fromARGB(255, 255, 255, 255),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
